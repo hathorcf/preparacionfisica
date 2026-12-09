@@ -1084,6 +1084,71 @@ var DATOS = {
               "detalle": "3x8"
             }
           ]
+        },
+        "2026-12-23": {
+          "titulo": "MMII",
+          "ejercicios": [
+            {
+              "tipo": "circuito",
+              "nombre": "C1",
+              "detalle": "3 series",
+              "ejercicios": [
+                {
+                  "nombre": "Peso muerto rumano",
+                  "detalle": "4x2",
+                  "familia": "PESO MUERTO"
+                },
+                {
+                  "nombre": "Saltos horizontales",
+                  "detalle": "x6",
+                  "familia": "PLIOMETRÍA"
+                },
+                {
+                  "nombre": "Puente glúteo en banco drop catch",
+                  "detalle": "x4/lado",
+                  "familia": "EXCÉNTRICO"
+                },
+                {
+                  "nombre": "Toes to bar",
+                  "detalle": "x10",
+                  "video": "https://youtube.com/shorts/0oKdbxDBbYc?si=VYOB1ihSJPG-qTwT",
+                  "familia": "CORE"
+                }
+              ]
+            },
+            {
+              "tipo": "circuito",
+              "nombre": "C2",
+              "detalle": "3 series",
+              "ejercicios": [
+                {
+                  "nombre": "Sentadilla en hexagonal",
+                  "detalle": "4x2",
+                  "video": "https://youtube.com/shorts/JfhNkNz59lI?si=sw2BjajrflQXCp0_",
+                  "familia": "SENTADILLA"
+                },
+                {
+                  "nombre": "Saltos cargados drop catch",
+                  "detalle": "x6",
+                  "familia": "EXCÉNTRICO"
+                },
+                {
+                  "nombre": "Deadbug con mancuernas",
+                  "detalle": "x10/lado"
+                }
+              ]
+            },
+            {
+              "nombre": "Rotaciones en polea",
+              "detalle": "3x10/lado",
+              "familia": "CORE"
+            },
+            {
+              "nombre": "Cinta de correr",
+              "detalle": "1 km a 4:30 mins/km / 1 min descanso / x3",
+              "familia": "CARDIO"
+            }
+          ]
         }
       },
       "mensaje": "Semana de carga."
