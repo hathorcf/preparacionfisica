@@ -799,7 +799,8 @@ var DATOS = {
                 },
                 {
                   "nombre": "Press militar boca abajo isométrico",
-                  "detalle": "x30s"
+                  "detalle": "x30s",
+                  "familia": "ISOMÉTRICO"
                 },
                 {
                   "nombre": "Remoergómetro",
@@ -823,7 +824,7 @@ var DATOS = {
                   "nombre": "Remo invertido isométrico",
                   "detalle": "x30s",
                   "video": "https://www.youtube.com/shorts/w4SEzz_FTrw?feature=share",
-                  "familia": "PLIOMETRÍA"
+                  "familia": "ISOMÉTRICO"
                 },
                 {
                   "nombre": "Flexiones isométricas a 90º",
@@ -852,7 +853,8 @@ var DATOS = {
                 {
                   "nombre": "Snatch balance",
                   "detalle": "x2",
-                  "video": "https://youtu.be/u_5v9C6b1m4"
+                  "video": "https://youtu.be/u_5v9C6b1m4",
+                  "familia": "HALTEROFILIA"
                 }
               ]
             }
