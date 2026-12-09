@@ -756,6 +756,26 @@ var DATOS = {
               "familia": "CARDIO"
             }
           ]
+        },
+        "2026-12-24": {
+          "titulo": "Descanso",
+          "ejercicios": [],
+          "descanso": true
+        },
+        "2026-12-25": {
+          "titulo": "Descanso",
+          "ejercicios": [],
+          "descanso": true
+        },
+        "2026-12-31": {
+          "titulo": "Descanso",
+          "ejercicios": [],
+          "descanso": true
+        },
+        "2027-01-01": {
+          "titulo": "Descanso",
+          "ejercicios": [],
+          "descanso": true
         }
       },
       "mensaje": "Semana de estímulo concéntrico."
