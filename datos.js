@@ -686,6 +686,76 @@ var DATOS = {
               "familia": "CARDIO"
             }
           ]
+        },
+        "2026-12-21": {
+          "titulo": "MMII",
+          "ejercicios": [
+            {
+              "tipo": "circuito",
+              "nombre": "C1",
+              "detalle": "3 series",
+              "ejercicios": [
+                {
+                  "nombre": "Sentadilla trasera",
+                  "detalle": "4x2",
+                  "familia": "SENTADILLA"
+                },
+                {
+                  "nombre": "Salto al cajón",
+                  "detalle": "https://www.youtube.com/shorts/8LstYuM2UoM?feature=share",
+                  "video": "x6",
+                  "familia": "PLIOMETRÍA"
+                },
+                {
+                  "nombre": "Power clean con pausa en tibia",
+                  "detalle": "x6",
+                  "video": "https://youtube.com/shorts/e9ABzaEkWi8?si=OjRaCSjRcZpLWiPm",
+                  "familia": "HALTEROFILIA"
+                },
+                {
+                  "nombre": "Plancha moviendo kettlebell",
+                  "detalle": "x30s",
+                  "video": "https://www.youtube.com/shorts/odo0h50hfwY?feature=share",
+                  "familia": "CORE"
+                }
+              ]
+            },
+            {
+              "tipo": "circuito",
+              "nombre": "C2",
+              "detalle": "3 series",
+              "ejercicios": [
+                {
+                  "nombre": "Peso muerto unilateral en landmine",
+                  "detalle": "x4/lado",
+                  "video": "https://youtu.be/DAl7YiMe8DM",
+                  "familia": "PESO MUERTO"
+                },
+                {
+                  "nombre": "Salto horizontal unilateral",
+                  "detalle": "x6/lado",
+                  "video": "https://youtube.com/shorts/OBmP9ZIZs7g?si=jjmFc3c0gaq9B0Gu",
+                  "familia": "PLIOMETRÍA"
+                },
+                {
+                  "nombre": "Femoral isométrico con fitball",
+                  "detalle": "x30s/lado",
+                  "video": "https://youtu.be/IVxsq-0GqhU"
+                },
+                {
+                  "nombre": "Landmine twist",
+                  "detalle": "x10/lado",
+                  "video": "https://youtube.com/shorts/-iEsKYDdi0E?si=J2N1ubfHzHU5ZQjx",
+                  "familia": "Core"
+                }
+              ]
+            },
+            {
+              "nombre": "Cinta de correr",
+              "detalle": "5 km a 5:30 mins/km",
+              "familia": "CARDIO"
+            }
+          ]
         }
       },
       "mensaje": "Semana de estímulo concéntrico."
