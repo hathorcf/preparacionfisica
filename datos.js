@@ -1013,6 +1013,77 @@ var DATOS = {
               ]
             }
           ]
+        },
+        "2026-12-22": {
+          "titulo": "Entrenamiento",
+          "ejercicios": [
+            {
+              "tipo": "circuito",
+              "nombre": "C1",
+              "detalle": "3 series",
+              "ejercicios": [
+                {
+                  "nombre": "Press banca",
+                  "detalle": "4x2",
+                  "video": "https://youtube.com/shorts/HzkHpIIo4IA?si=3Mvj4CUKPKtBXTFJ",
+                  "familia": "PRESS BANCA"
+                },
+                {
+                  "nombre": "Empuje balístico con barra",
+                  "detalle": "x6",
+                  "video": "https://www.youtube.com/shorts/pZ37oadcV2w?feature=share",
+                  "familia": "PLIOMETRÍA"
+                },
+                {
+                  "nombre": "Flexiones isométricas a 90º",
+                  "detalle": "x30s",
+                  "video": "https://www.youtube.com/shorts/nZ3ikpE-djc?feature=share",
+                  "familia": "ISOMÉTRICO"
+                },
+                {
+                  "nombre": "Airbike",
+                  "detalle": "[20s a 600 watts + 20s descanso] x3",
+                  "familia": "Cardio"
+                }
+              ]
+            },
+            {
+              "tipo": "circuito",
+              "nombre": "C2",
+              "detalle": "3 series",
+              "ejercicios": [
+                {
+                  "nombre": "Push press barra",
+                  "detalle": "4x2",
+                  "familia": "HALTEROFILIA"
+                },
+                {
+                  "nombre": "Snatch con mancuerna",
+                  "detalle": "x6/lado",
+                  "video": "https://youtu.be/xA_DpewzL7c?si=-VswuGCnzrUbli1t",
+                  "familia": "HALTEROFILIA"
+                },
+                {
+                  "nombre": "Ángel boca abajo en Y",
+                  "detalle": "x30s",
+                  "familia": "ISOMÉTRICO"
+                },
+                {
+                  "nombre": "Airbike",
+                  "detalle": "[30s a 500 watts + 30s descanso] x2",
+                  "familia": "Cardio"
+                }
+              ]
+            },
+            {
+              "nombre": "Remo gironda",
+              "detalle": "3x8"
+            },
+            {
+              "nombre": "Pullover en polea",
+              "detalle": "3x8"
+            }
+          ]
         }
       },
       "mensaje": "Semana de carga."
