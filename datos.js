@@ -1149,6 +1149,58 @@ var DATOS = {
               "familia": "CARDIO"
             }
           ]
+        },
+        "2026-12-26": {
+          "titulo": "MMSS",
+          "ejercicios": [
+            {
+              "tipo": "circuito",
+              "nombre": "C1",
+              "detalle": "3 series",
+              "ejercicios": [
+                {
+                  "nombre": "Press banca",
+                  "detalle": "4x2",
+                  "video": "https://youtube.com/shorts/HzkHpIIo4IA?si=3Mvj4CUKPKtBXTFJ",
+                  "familia": "PRESS BANCA"
+                },
+                {
+                  "nombre": "Flexiones balísticas sobre discos",
+                  "detalle": "x6",
+                  "video": "https://youtube.com/shorts/ypYDcHXSlFw?si=Xktzk8jdlmEZJP2r",
+                  "familia": "PLIOMETRÍA"
+                },
+                {
+                  "nombre": "Remo gorila con kettlebell",
+                  "detalle": "x8",
+                  "familia": "REMO"
+                },
+                {
+                  "nombre": "Press militar unilateral landmine",
+                  "detalle": "x8/lado",
+                  "familia": "PRESS MILITAR"
+                }
+              ]
+            },
+            {
+              "tipo": "circuito",
+              "nombre": "C2",
+              "detalle": "3 series",
+              "ejercicios": [
+                {
+                  "nombre": "Dominadas isométricas",
+                  "detalle": "x30s",
+                  "familia": "DOMINADAS"
+                },
+                {
+                  "nombre": "Ball slam",
+                  "detalle": "x6",
+                  "video": "https://youtube.com/shorts/reIpHeafMuc?si=krg1ULWzmw-Cb9ZK",
+                  "familia": "PLIOMETRÍA"
+                }
+              ]
+            }
+          ]
         }
       },
       "mensaje": "Semana de carga."
