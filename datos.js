@@ -616,6 +616,11 @@ var DATOS = {
               "detalle": "3x10"
             }
           ]
+        },
+        "2026-12-14": {
+          "titulo": "Descanso",
+          "ejercicios": [],
+          "descanso": true
         }
       },
       "mensaje": "Semana de estímulo concéntrico."
