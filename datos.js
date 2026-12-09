@@ -1015,7 +1015,7 @@ var DATOS = {
           ]
         },
         "2026-12-22": {
-          "titulo": "Entrenamiento",
+          "titulo": "MMSS",
           "ejercicios": [
             {
               "tipo": "circuito",
