@@ -1015,7 +1015,7 @@ var DATOS = {
           ]
         }
       },
-      "mensaje": "Semana de estímulo concéntrico."
+      "mensaje": "Semana de carga."
     },
     {
       "id": "mwamtikc9z6q",
