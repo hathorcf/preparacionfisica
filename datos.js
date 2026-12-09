@@ -864,6 +864,77 @@ var DATOS = {
           "titulo": "Descanso",
           "ejercicios": [],
           "descanso": true
+        },
+        "2026-12-17": {
+          "titulo": "MMII",
+          "ejercicios": [
+            {
+              "tipo": "circuito",
+              "nombre": "C1",
+              "detalle": "3 series",
+              "ejercicios": [
+                {
+                  "nombre": "Front squat",
+                  "detalle": "x6",
+                  "familia": "SENTADILLA"
+                },
+                {
+                  "nombre": "Squat jerk",
+                  "detalle": "x6",
+                  "video": "https://www.youtube.com/shorts/aDIOCi2fuI0?feature=share",
+                  "familia": "HALTEROFILIA"
+                },
+                {
+                  "nombre": "Pogos asistidos con goma",
+                  "detalle": "x8",
+                  "video": "https://youtube.com/shorts/SmIq7V8WUGs?si=nmimfVxSvO-ZM20s",
+                  "familia": "PLIOMETRÍA"
+                },
+                {
+                  "nombre": "Zancada drop catch",
+                  "detalle": "x4/lado",
+                  "video": "https://youtu.be/LUY0VJ3XVtA",
+                  "familia": "EXCÉNTRICO"
+                }
+              ]
+            },
+            {
+              "tipo": "circuito",
+              "nombre": "C2",
+              "detalle": "3 series",
+              "ejercicios": [
+                {
+                  "nombre": "Peso muerto convencional",
+                  "detalle": "x6",
+                  "video": "https://youtube.com/shorts/4He_PO_ppKI?si=bhOpXT_XcRJkTtQF",
+                  "familia": "PESO MUERTO"
+                },
+                {
+                  "nombre": "Empuje de trineo",
+                  "detalle": "2 sprints - 80kg",
+                  "familia": "PLIOMETRÍA"
+                },
+                {
+                  "nombre": "Curl nórdico",
+                  "detalle": "x6",
+                  "video": "https://www.youtube.com/shorts/GzxNzNRy9T0?feature=share",
+                  "familia": "EXCÉNTRICO"
+                },
+                {
+                  "nombre": "Deadbug con disco",
+                  "detalle": "x10/lado",
+                  "video": "https://youtube.com/shorts/qwQOTaw-yoI?si=K6b7lSX3pZ-xcuzD",
+                  "familia": "CORE"
+                }
+              ]
+            },
+            {
+              "nombre": "Press pallof jerk",
+              "detalle": "x10/lado",
+              "video": "https://youtube.com/shorts/5B2viiO9xgg?si=fqr69tvs8GY1hnyD",
+              "familia": "Core"
+            }
+          ]
         }
       },
       "mensaje": "Semana de estímulo concéntrico."
