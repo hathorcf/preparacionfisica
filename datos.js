@@ -618,9 +618,74 @@ var DATOS = {
           ]
         },
         "2026-12-14": {
-          "titulo": "Descanso",
-          "ejercicios": [],
-          "descanso": true
+          "titulo": "MMII",
+          "ejercicios": [
+            {
+              "tipo": "circuito",
+              "nombre": "C1",
+              "detalle": "3 series",
+              "ejercicios": [
+                {
+                  "nombre": "Sentadilla trasera",
+                  "detalle": "x6",
+                  "familia": "SENTADILLA"
+                },
+                {
+                  "nombre": "Drop jump + 2 saltos horizontales",
+                  "detalle": "x3",
+                  "video": "https://youtube.com/shorts/oTzM1xerX8Q?si=nkbjWq1GEX-x6gT3",
+                  "familia": "Pliometría"
+                },
+                {
+                  "nombre": "Hang power clean",
+                  "detalle": "x6",
+                  "video": "https://www.youtube.com/shorts/7KMYH9gyeEM?feature=share",
+                  "familia": "HALTEROFILIA"
+                },
+                {
+                  "nombre": "Russian twist",
+                  "detalle": "x10/lado",
+                  "familia": "CORE"
+                }
+              ]
+            },
+            {
+              "tipo": "circuito",
+              "nombre": "C2",
+              "detalle": "3 series",
+              "ejercicios": [
+                {
+                  "nombre": "Hip thrust con barra",
+                  "detalle": "x6",
+                  "video": "https://youtube.com/shorts/rVMsqygXtG4?si=D_8fGlzDqQrKdsr3",
+                  "familia": "HIP THRUST"
+                },
+                {
+                  "nombre": "Drop jump + 2 saltos horizontales",
+                  "detalle": "x3",
+                  "video": "https://youtube.com/shorts/oTzM1xerX8Q?si=nkbjWq1GEX-x6gT3",
+                  "familia": "Pliometría"
+                },
+                {
+                  "nombre": "Femoral isométrico en banco",
+                  "detalle": "x30s/lado",
+                  "video": "https://www.youtube.com/shorts/ay0KSLRCvoc?feature=share",
+                  "familia": "ISOMÉTRICO"
+                },
+                {
+                  "nombre": "ABS completos con disco",
+                  "detalle": "x10",
+                  "video": "https://www.youtube.com/shorts/zEuaVsqJFcA?feature=share",
+                  "familia": "CORE"
+                }
+              ]
+            },
+            {
+              "nombre": "Cinta de correr",
+              "detalle": "4 km a 6 mins/km",
+              "familia": "CARDIO"
+            }
+          ]
         }
       },
       "mensaje": "Semana de estímulo concéntrico."
