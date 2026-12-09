@@ -776,6 +776,87 @@ var DATOS = {
           "titulo": "Descanso",
           "ejercicios": [],
           "descanso": true
+        },
+        "2026-12-15": {
+          "titulo": "MMSS",
+          "ejercicios": [
+            {
+              "tipo": "circuito",
+              "nombre": "C1",
+              "detalle": "3 series",
+              "ejercicios": [
+                {
+                  "nombre": "Press banca",
+                  "detalle": "x6",
+                  "video": "https://youtube.com/shorts/HzkHpIIo4IA?si=3Mvj4CUKPKtBXTFJ",
+                  "familia": "PRESS BANCA"
+                },
+                {
+                  "nombre": "Ball slam",
+                  "detalle": "x6",
+                  "video": "https://youtube.com/shorts/reIpHeafMuc?si=krg1ULWzmw-Cb9ZK",
+                  "familia": "PLIOMETRÍA"
+                },
+                {
+                  "nombre": "Press militar boca abajo isométrico",
+                  "detalle": "x30s"
+                },
+                {
+                  "nombre": "Remoergómetro",
+                  "detalle": "500 m en 3 mins",
+                  "familia": "CARDIO"
+                }
+              ]
+            },
+            {
+              "tipo": "circuito",
+              "nombre": "C2",
+              "detalle": "3 series",
+              "ejercicios": [
+                {
+                  "nombre": "Remo pendlay",
+                  "detalle": "x6",
+                  "video": "https://youtu.be/1zT1iugHBvo",
+                  "familia": "REMO"
+                },
+                {
+                  "nombre": "Remo invertido isométrico",
+                  "detalle": "x30s",
+                  "video": "https://www.youtube.com/shorts/w4SEzz_FTrw?feature=share",
+                  "familia": "PLIOMETRÍA"
+                },
+                {
+                  "nombre": "Flexiones isométricas a 90º",
+                  "detalle": "x6",
+                  "video": "https://www.youtube.com/shorts/nZ3ikpE-djc?feature=share",
+                  "familia": "ISOMÉTRICO"
+                },
+                {
+                  "nombre": "Remoergómetro",
+                  "detalle": "250 m en 1:30 mins",
+                  "familia": "CARDIO"
+                }
+              ]
+            },
+            {
+              "tipo": "circuito",
+              "nombre": "COMPLEX",
+              "detalle": "4 rondas",
+              "ejercicios": [
+                {
+                  "nombre": "Hang power snatch",
+                  "detalle": "x2",
+                  "video": "https://youtu.be/z1j2QMBJF6c",
+                  "familia": "HALTEROFILIA"
+                },
+                {
+                  "nombre": "Snatch balance",
+                  "detalle": "x2",
+                  "video": "https://youtu.be/u_5v9C6b1m4"
+                }
+              ]
+            }
+          ]
         }
       },
       "mensaje": "Semana de estímulo concéntrico."
