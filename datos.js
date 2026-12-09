@@ -935,6 +935,84 @@ var DATOS = {
               "familia": "Core"
             }
           ]
+        },
+        "2026-12-18": {
+          "titulo": "MMSS",
+          "ejercicios": [
+            {
+              "tipo": "circuito",
+              "nombre": "Complex",
+              "detalle": "4 series",
+              "ejercicios": [
+                {
+                  "nombre": "Hang snatch",
+                  "detalle": "x2",
+                  "video": "https://youtu.be/Bo9dza4AD9Q",
+                  "familia": "HALTEROFILIA"
+                },
+                {
+                  "nombre": "Hang power snatch",
+                  "detalle": "x2",
+                  "video": "https://youtu.be/z1j2QMBJF6c",
+                  "familia": "HALTEROFILIA"
+                },
+                {
+                  "nombre": "Hang muscle snatch + push press",
+                  "detalle": "x2 + x2",
+                  "video": "https://youtu.be/XvSeutUEydo",
+                  "familia": "HALTEROFILIA"
+                }
+              ]
+            },
+            {
+              "tipo": "circuito",
+              "nombre": "C2",
+              "detalle": "3 series",
+              "ejercicios": [
+                {
+                  "nombre": "Press inclinado con mancuernas",
+                  "detalle": "x6",
+                  "familia": "PRESS BANCA"
+                },
+                {
+                  "nombre": "Lanzamiento de balón medicinal frontal",
+                  "detalle": "x6",
+                  "video": "https://youtube.com/shorts/PH0HKU36zpY?si=htS7o40rhulirPaA",
+                  "familia": "PLIOMETRÍA"
+                },
+                {
+                  "nombre": "Flexiones drop",
+                  "detalle": "x4",
+                  "video": "https://youtube.com/shorts/vzNdwxM_REA?si=0K4Ftus0hDsVvftK",
+                  "familia": "Excéntrico"
+                }
+              ]
+            },
+            {
+              "tipo": "circuito",
+              "nombre": "C2",
+              "detalle": "3 series",
+              "ejercicios": [
+                {
+                  "nombre": "Dominadas",
+                  "detalle": "x6",
+                  "familia": "DOMINADAS"
+                },
+                {
+                  "nombre": "Remo invertido drop catch",
+                  "detalle": "x6",
+                  "video": "https://www.youtube.com/shorts/MqmxywNVDjo?feature=share",
+                  "familia": "EXCÉNTRICO"
+                },
+                {
+                  "nombre": "Remo birddog banco",
+                  "detalle": "x6/lado",
+                  "video": "https://youtube.com/shorts/p7UbGdv49Vc?si=9eVnK0oBZjlVRp-M",
+                  "familia": "REMO"
+                }
+              ]
+            }
+          ]
         }
       },
       "mensaje": "Semana de estímulo concéntrico."
