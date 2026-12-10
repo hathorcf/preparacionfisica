@@ -332,7 +332,7 @@ var DATOS = {
                   "familia": "PLIOMETRÍA"
                 },
                 {
-                  "nombre": "Sentadilla pistol desde banco",
+                  "nombre": "Goblet pistol squat desde banco",
                   "detalle": "x6/lado",
                   "video": "https://youtube.com/shorts/TEYYLes8I78?si=wubXSJsy7dxEmFbW"
                 },
@@ -1672,7 +1672,7 @@ var DATOS = {
     },
     {
       "nombre": "Goblet pistol squat",
-      "familia": "",
+      "familia": "SENTADILLA",
       "video": "https://www.youtube.com/shorts/zWCs8-f-3Ks?feature=share"
     },
     {
@@ -1741,8 +1741,8 @@ var DATOS = {
       "video": "https://youtube.com/shorts/7_JEt_f1jFI?si=9ZU-cyFons571fjg"
     },
     {
-      "nombre": "Sentadilla pistol desde banco",
-      "familia": "",
+      "nombre": "Goblet pistol squat desde banco",
+      "familia": "SENTADILLA",
       "video": "https://youtube.com/shorts/TEYYLes8I78?si=wubXSJsy7dxEmFbW"
     },
     {
@@ -1802,7 +1802,7 @@ var DATOS = {
     },
     {
       "nombre": "Belt squat",
-      "familia": "",
+      "familia": "SENTADILLA",
       "video": "https://youtube.com/shorts/9fEloOw3hTo?si=ryv82xVEU1wBdOt4"
     },
     {
@@ -2139,6 +2139,71 @@ var DATOS = {
       "nombre": "Flexiones asistidas con goma",
       "familia": "Empuje",
       "video": "https://youtube.com/shorts/k0kdexV6wNU?si=Ot7VqcrrnD-B1nhP"
+    },
+    {
+      "nombre": "Anderson back squat",
+      "familia": "SENTADILLA",
+      "video": "https://www.youtube.com/shorts/Nuy0r8NdgBs?feature=share"
+    },
+    {
+      "nombre": "Anderson front squat",
+      "familia": "SENTADILLA",
+      "video": "https://www.youtube.com/shorts/7JOu1y8rl2I?feature=share"
+    },
+    {
+      "nombre": "Peso muerto unilateral con kettlebell",
+      "familia": "PESO MUERTO",
+      "video": "https://www.youtube.com/shorts/Z3TRkamr5jA?feature=share"
+    },
+    {
+      "nombre": "Peso muerto unilateral con barra",
+      "familia": "PESO MUERTO",
+      "video": "https://www.youtube.com/shorts/2hYWunfUHtI?feature=share"
+    },
+    {
+      "nombre": "Peso muerto sumo con barra",
+      "familia": "PESO MUERTO",
+      "video": "https://www.youtube.com/shorts/EFfmRof0RZw?feature=share"
+    },
+    {
+      "nombre": "Peso muerto en split con barra",
+      "familia": "PESO MUERTO",
+      "video": "https://www.youtube.com/shorts/hbvyUrVTYBI?feature=share"
+    },
+    {
+      "nombre": "Peso muerto asimétrico en hexagonal",
+      "familia": "PESO MUERTO",
+      "video": "https://www.youtube.com/shorts/Pvi3or1Y4f8?feature=share"
+    },
+    {
+      "nombre": "Goblet squat con kettlebell/mancuerna",
+      "familia": "SENTADILLA",
+      "video": "https://www.youtube.com/shorts/yTDROg8zZsU?feature=share"
+    },
+    {
+      "nombre": "Front squat con kettlebell/mancuernas",
+      "familia": "SENTADILLA",
+      "video": "https://www.youtube.com/shorts/m0XB3nIX8e4?feature=share"
+    },
+    {
+      "nombre": "Bulgarian squat con kettlebell/mancuernas",
+      "familia": "SENTADILLA",
+      "video": "https://www.youtube.com/shorts/cytfxsIK_Hk?feature=share"
+    },
+    {
+      "nombre": "Bulgarian goblet squat con kettlebell/mancuerna",
+      "familia": "SENTADILLA",
+      "video": "https://www.youtube.com/shorts/leTeZp4ljeo?feature=share"
+    },
+    {
+      "nombre": "Bulgarian squat con barra",
+      "familia": "SENTADILLA",
+      "video": "https://www.youtube.com/shorts/1MaNpHX_zFg?feature=share"
+    },
+    {
+      "nombre": "Landmine front squat",
+      "familia": "SENTADILLA",
+      "video": "https://youtu.be/oRVwUtJXLIQ"
     }
   ]
 };
