@@ -977,6 +977,7 @@ var DATOS = {
                 {
                   "nombre": "Press inclinado con mancuernas",
                   "detalle": "x6",
+                  "video": "https://www.youtube.com/shorts/LDEHmb9DpO8?feature=share",
                   "familia": "PRESS BANCA"
                 },
                 {
@@ -1001,6 +1002,7 @@ var DATOS = {
                 {
                   "nombre": "Dominadas",
                   "detalle": "x6",
+                  "video": "https://www.youtube.com/shorts/MPbRERVWkbg?feature=share",
                   "familia": "DOMINADAS"
                 },
                 {
