@@ -2448,6 +2448,71 @@ var DATOS = {
       "nombre": "Press banca drop catch",
       "familia": "EXCÉNTRICO",
       "video": "https://www.youtube.com/shorts/wGvWAkJWAww?feature=share"
+    },
+    {
+      "nombre": "Landmine twist en caballero",
+      "familia": "CORE",
+      "video": ""
+    },
+    {
+      "nombre": "Intervalos máximos airbike",
+      "familia": "CORE",
+      "video": ""
+    },
+    {
+      "nombre": "Press inclinado con mancuernas y pausa",
+      "familia": "",
+      "video": ""
+    },
+    {
+      "nombre": "Press hombro boca abajo",
+      "familia": "",
+      "video": "https://youtu.be/ujnlXhIMcKc"
+    },
+    {
+      "nombre": "Floor slam con balón medicinal",
+      "familia": "PLIOMETRÍA",
+      "video": "https://www.youtube.com/shorts/Ie8TJwDue40?feature=share"
+    },
+    {
+      "nombre": "Ángel boca abajo en colchoneta",
+      "familia": "",
+      "video": ""
+    },
+    {
+      "nombre": "Press inclinado con mancuernas (y pausa)",
+      "familia": "",
+      "video": ""
+    },
+    {
+      "nombre": "Dominadas agarre prono",
+      "familia": "DOMINADAS",
+      "video": ""
+    },
+    {
+      "nombre": "Flexión-extensión cervical",
+      "familia": "Movilidad",
+      "video": ""
+    },
+    {
+      "nombre": "Rotación cervical",
+      "familia": "Movilidad",
+      "video": ""
+    },
+    {
+      "nombre": "Push press landmine unilateral",
+      "familia": "Empuje",
+      "video": "https://youtube.com/shorts/kmAo1GxDJ6g?si=juq2hkZo3Oyc74lu"
+    },
+    {
+      "nombre": "Medicinal ball slam",
+      "familia": "Empuje",
+      "video": "https://youtube.com/shorts/reIpHeafMuc?si=UG6a3gl16q2mgFCt"
+    },
+    {
+      "nombre": "Press militar sentado mancuernas",
+      "familia": "Empuje",
+      "video": "https://youtube.com/shorts/R0f2Of6Sl2A?si=XGvGDB8t_khdj-Rx"
     }
   ]
 };
