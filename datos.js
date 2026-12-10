@@ -1968,7 +1968,7 @@ var DATOS = {
     {
       "nombre": "Remo gironda",
       "familia": "REMO",
-      "video": ""
+      "video": "https://www.youtube.com/shorts/P9Q5guZqhVo?feature=share"
     },
     {
       "nombre": "Pullover en polea",
@@ -2229,6 +2229,51 @@ var DATOS = {
       "nombre": "Hip thrust con mancuerna",
       "familia": "HIP THRUST",
       "video": "https://youtu.be/_DUsaQwJioc"
+    },
+    {
+      "nombre": "Sentadilla trasera con pausa",
+      "familia": "SENTADILLA",
+      "video": ""
+    },
+    {
+      "nombre": "Hip thrust",
+      "familia": "HIP THRUST",
+      "video": "https://www.youtube.com/shorts/9xJHFG11Sj8?feature=share"
+    },
+    {
+      "nombre": "Press plano con mancuernas",
+      "familia": "PRESS BANCA",
+      "video": "https://www.youtube.com/shorts/qW519gsE2M8?feature=share"
+    },
+    {
+      "nombre": "Press plano con mancuerna unilateral",
+      "familia": "PRESS BANCA",
+      "video": "https://www.youtube.com/shorts/Ofs7d07Aguo?feature=share"
+    },
+    {
+      "nombre": "Press plano en fitball",
+      "familia": "PRESS BANCA",
+      "video": "https://www.youtube.com/shorts/kT3C1iJu2eY?feature=share"
+    },
+    {
+      "nombre": "Floor press con mancuernas",
+      "familia": "PRESS BANCA",
+      "video": "https://www.youtube.com/shorts/TvPviMnKg6s?feature=share"
+    },
+    {
+      "nombre": "Floor press con barra",
+      "familia": "PRESS BANCA",
+      "video": "https://www.youtube.com/shorts/qGGf61GWXME?feature=share"
+    },
+    {
+      "nombre": "Floor press con puente glúteo",
+      "familia": "PRESS BANCA",
+      "video": "https://www.youtube.com/shorts/HguaVimsc5A?feature=share"
+    },
+    {
+      "nombre": "Press militar con mancuernas",
+      "familia": "PRESS MILITAR",
+      "video": "https://www.youtube.com/shorts/R0f2Of6Sl2A?feature=share"
     }
   ]
 };
