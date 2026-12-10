@@ -1063,6 +1063,7 @@ var DATOS = {
                 {
                   "nombre": "Push press barra",
                   "detalle": "4x2",
+                  "video": "https://www.youtube.com/shorts/XaSIn0cva7w?feature=share",
                   "familia": "HALTEROFILIA"
                 },
                 {
@@ -1074,6 +1075,7 @@ var DATOS = {
                 {
                   "nombre": "Ángel boca abajo en Y",
                   "detalle": "x30s",
+                  "video": "https://www.youtube.com/shorts/j9xOm9B7ty0?feature=share",
                   "familia": "ISOMÉTRICO"
                 },
                 {
@@ -1085,11 +1087,15 @@ var DATOS = {
             },
             {
               "nombre": "Remo gironda",
-              "detalle": "3x8"
+              "detalle": "3x8",
+              "video": "https://www.youtube.com/shorts/P9Q5guZqhVo?feature=share",
+              "familia": "REMO"
             },
             {
               "nombre": "Pullover en polea",
-              "detalle": "3x8"
+              "detalle": "3x8",
+              "video": "https://www.youtube.com/shorts/5cqIDziQ5Ko?feature=share",
+              "familia": "ACCESORIOS"
             }
           ]
         },
