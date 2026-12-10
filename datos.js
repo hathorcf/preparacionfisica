@@ -1238,7 +1238,20 @@ var DATOS = {
           ]
         }
       },
-      "mensaje": "Semana de carga."
+      "mensaje": "Semana de carga.",
+      "graficosVisibles": [
+        "Back squat con barra",
+        "Front squat con barra",
+        "Peso muerto convencional con barra",
+        "Peso muerto rumano con barra",
+        "Hip thrust con barra",
+        "Press banca con barra",
+        "Press militar con barra",
+        "Remo pendlay",
+        "Dominadas",
+        "Hang power clean",
+        "Hang power snatch"
+      ]
     },
     {
       "id": "mwamtikc9z6q",
