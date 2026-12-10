@@ -1194,11 +1194,13 @@ var DATOS = {
                 {
                   "nombre": "Remo gorila con kettlebell",
                   "detalle": "x8",
+                  "video": "https://www.youtube.com/shorts/gBDP1Pkkp2A?feature=share",
                   "familia": "REMO"
                 },
                 {
                   "nombre": "Press militar unilateral landmine",
                   "detalle": "x8/lado",
+                  "video": "https://youtu.be/J9rPiLnwj_E",
                   "familia": "PRESS MILITAR"
                 }
               ]
@@ -1218,8 +1220,20 @@ var DATOS = {
                   "detalle": "x6",
                   "video": "https://youtube.com/shorts/reIpHeafMuc?si=krg1ULWzmw-Cb9ZK",
                   "familia": "PLIOMETRÍA"
+                },
+                {
+                  "nombre": "Snatch con mancuerna",
+                  "detalle": "",
+                  "video": "https://youtu.be/xA_DpewzL7c?si=-VswuGCnzrUbli1t",
+                  "familia": "HALTEROFILIA"
                 }
               ]
+            },
+            {
+              "nombre": "Press plano en polea",
+              "detalle": "3x8",
+              "video": "https://www.youtube.com/shorts/dy69RXTvY3U?feature=share",
+              "familia": "ACCESORIOS"
             }
           ]
         }
@@ -2534,6 +2548,11 @@ var DATOS = {
       "nombre": "Press militar sentado mancuernas",
       "familia": "Empuje",
       "video": "https://youtube.com/shorts/R0f2Of6Sl2A?si=XGvGDB8t_khdj-Rx"
+    },
+    {
+      "nombre": "Press plano en polea",
+      "familia": "ACCESORIOS",
+      "video": "https://www.youtube.com/shorts/dy69RXTvY3U?feature=share"
     }
   ]
 };
