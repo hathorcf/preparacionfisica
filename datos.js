@@ -628,6 +628,7 @@ var DATOS = {
                 {
                   "nombre": "Back squat con barra",
                   "detalle": "x6",
+                  "video": "https://www.youtube.com/shorts/goIR8GJ0QuA?feature=share",
                   "familia": "SENTADILLA"
                 },
                 {
@@ -645,6 +646,7 @@ var DATOS = {
                 {
                   "nombre": "Russian twist",
                   "detalle": "x10/lado",
+                  "video": "https://www.youtube.com/shorts/uIGn2y3yBGI?feature=share",
                   "familia": "CORE"
                 }
               ]
@@ -1826,7 +1828,7 @@ var DATOS = {
     },
     {
       "nombre": "Drop jump + saltos horizontales",
-      "familia": "PLIOMETRÍA",
+      "familia": "Pliometría",
       "video": "https://youtube.com/shorts/oTzM1xerX8Q?si=nkbjWq1GEX-x6gT3"
     },
     {
