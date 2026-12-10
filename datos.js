@@ -30,7 +30,7 @@ var DATOS = {
                   "familia": "PLIOMETRÍA"
                 },
                 {
-                  "nombre": "Power clean con pausa en tibia",
+                  "nombre": "Power clean con pausa",
                   "detalle": "x4",
                   "video": "https://youtube.com/shorts/e9ABzaEkWi8?si=OjRaCSjRcZpLWiPm",
                   "familia": "HALTEROFILIA"
@@ -707,7 +707,7 @@ var DATOS = {
                   "familia": "PLIOMETRÍA"
                 },
                 {
-                  "nombre": "Power clean con pausa en tibia",
+                  "nombre": "Power clean con pausa",
                   "detalle": "x6",
                   "video": "https://youtube.com/shorts/e9ABzaEkWi8?si=OjRaCSjRcZpLWiPm",
                   "familia": "HALTEROFILIA"
@@ -1566,7 +1566,7 @@ var DATOS = {
       "video": "https://youtu.be/64OAo8kINPQ"
     },
     {
-      "nombre": "Power clean con pausa en tibia",
+      "nombre": "Power clean con pausa",
       "familia": "HALTEROFILIA",
       "video": "https://youtube.com/shorts/e9ABzaEkWi8?si=OjRaCSjRcZpLWiPm"
     },
@@ -1589,11 +1589,6 @@ var DATOS = {
       "nombre": "Femoral isométrico en banco",
       "familia": "ISOMÉTRICO",
       "video": "https://www.youtube.com/shorts/ay0KSLRCvoc?feature=share"
-    },
-    {
-      "nombre": "Landmine twist en caballero",
-      "familia": "CORE",
-      "video": ""
     },
     {
       "nombre": "Cinta de correr",
@@ -1663,7 +1658,7 @@ var DATOS = {
     {
       "nombre": "Russian twist",
       "familia": "CORE",
-      "video": ""
+      "video": "https://www.youtube.com/shorts/uIGn2y3yBGI?feature=share"
     },
     {
       "nombre": "Saltos verticales asistidos con goma",
@@ -1684,16 +1679,6 @@ var DATOS = {
       "nombre": "Máquina de cuádriceps unilateral isométrica",
       "familia": "ISOMÉTRICO",
       "video": "https://www.youtube.com/shorts/HQwNFQENCLA?feature=share"
-    },
-    {
-      "nombre": "Intervalos máximos airbike",
-      "familia": "CORE",
-      "video": ""
-    },
-    {
-      "nombre": "Press inclinado con mancuernas y pausa",
-      "familia": "",
-      "video": ""
     },
     {
       "nombre": "Flexiones isométricas a 90º",
@@ -1787,7 +1772,7 @@ var DATOS = {
     },
     {
       "nombre": "Hang power clean con pausa",
-      "familia": "Olímpicos",
+      "familia": "HALTEROFILIA",
       "video": "https://youtu.be/xuX2AlIl1zo?si=MGipFw5JO3GFadKo"
     },
     {
@@ -1812,7 +1797,7 @@ var DATOS = {
     },
     {
       "nombre": "Clean and press mancuerna",
-      "familia": "",
+      "familia": "HALTEROFILIA",
       "video": "https://youtube.com/shorts/Vybf1RohRlw?si=dJOUoar2VfupVS3a"
     },
     {
@@ -1826,18 +1811,13 @@ var DATOS = {
       "video": ""
     },
     {
-      "nombre": "Press inclinado con mancuernas (y pausa)",
-      "familia": "",
-      "video": ""
-    },
-    {
       "nombre": "Snatch con mancuerna",
       "familia": "Empuje",
       "video": "https://youtu.be/xA_DpewzL7c?si=-VswuGCnzrUbli1t"
     },
     {
       "nombre": "Push jerk landmine",
-      "familia": "",
+      "familia": "HALTEROFILIA",
       "video": "https://youtube.com/shorts/Et-M3yJin7Q?si=r_bZ-NKRhlZnP1_A"
     },
     {
@@ -2003,7 +1983,7 @@ var DATOS = {
     {
       "nombre": "Rotaciones en polea",
       "familia": "CORE",
-      "video": ""
+      "video": "https://www.youtube.com/shorts/xtPaToKA7EE?feature=share"
     },
     {
       "nombre": "Remo gorila con kettlebell",
@@ -2274,6 +2254,156 @@ var DATOS = {
       "nombre": "Press militar con mancuernas",
       "familia": "PRESS MILITAR",
       "video": "https://www.youtube.com/shorts/R0f2Of6Sl2A?feature=share"
+    },
+    {
+      "nombre": "Clean",
+      "familia": "HALTEROFILIA",
+      "video": "https://www.youtube.com/shorts/WVQ4XjXk3Gw?feature=share"
+    },
+    {
+      "nombre": "Power clean",
+      "familia": "HALTEROFILIA",
+      "video": "https://www.youtube.com/shorts/3T58k2X7Vu8?feature=share"
+    },
+    {
+      "nombre": "Hang clean",
+      "familia": "HALTEROFILIA",
+      "video": "https://youtu.be/U26hyI5gkfo"
+    },
+    {
+      "nombre": "Clean pull",
+      "familia": "HALTEROFILIA",
+      "video": "https://youtu.be/HXzCOkKG_Y8"
+    },
+    {
+      "nombre": "Hang clean pull",
+      "familia": "HALTEROFILIA",
+      "video": "https://youtu.be/oD-vky21IfM"
+    },
+    {
+      "nombre": "Clean con pausa",
+      "familia": "HALTEROFILIA",
+      "video": "https://www.youtube.com/shorts/IY3QwAKrkPw?feature=share"
+    },
+    {
+      "nombre": "Snatch",
+      "familia": "HALTEROFILIA",
+      "video": "https://youtu.be/EZYd4MMfHjE"
+    },
+    {
+      "nombre": "Power snatch",
+      "familia": "HALTEROFILIA",
+      "video": "https://youtu.be/Sh1PDnQf1Pw"
+    },
+    {
+      "nombre": "Muscle snatch",
+      "familia": "HALTEROFILIA",
+      "video": "https://youtu.be/hFb3l16PI4U"
+    },
+    {
+      "nombre": "Muscle clean",
+      "familia": "HALTEROFILIA",
+      "video": "https://youtu.be/DrkH2KxICc8"
+    },
+    {
+      "nombre": "Split jerk",
+      "familia": "HALTEROFILIA",
+      "video": "https://www.youtube.com/shorts/kf-lQamAAxs?feature=share"
+    },
+    {
+      "nombre": "Push jerk",
+      "familia": "HALTEROFILIA",
+      "video": "https://www.youtube.com/shorts/A2m2hKcvtk0?feature=share"
+    },
+    {
+      "nombre": "Snatch pull",
+      "familia": "HALTEROFILIA",
+      "video": "https://youtu.be/xZgYL4s8E1w"
+    },
+    {
+      "nombre": "Hang snatch pull",
+      "familia": "HALTEROFILIA",
+      "video": "https://youtu.be/B_dW8480CQ4"
+    },
+    {
+      "nombre": "Push press landmine",
+      "familia": "HALTEROFILIA",
+      "video": "https://youtu.be/3oS6Ibarb8Q"
+    },
+    {
+      "nombre": "Overhead squat",
+      "familia": "SENTADILLA",
+      "video": "https://www.youtube.com/shorts/sFBi347A118?feature=share"
+    },
+    {
+      "nombre": "Landmine overhead squat",
+      "familia": "SENTADILLA",
+      "video": "https://www.youtube.com/shorts/sFBi347A118?feature=share"
+    },
+    {
+      "nombre": "Thruster con barra",
+      "familia": "HALTEROFILIA",
+      "video": "https://www.youtube.com/shorts/RqRX_PfMJ5A?feature=share"
+    },
+    {
+      "nombre": "Thruster con mancuernas",
+      "familia": "HALTEROFILIA",
+      "video": "https://www.youtube.com/shorts/R_dbUKgKwJw?feature=share"
+    },
+    {
+      "nombre": "Landmine clean and jerk",
+      "familia": "HALTEROFILIA",
+      "video": "https://www.youtube.com/shorts/IY9Ksb_EReM?feature=share"
+    },
+    {
+      "nombre": "Press pallof",
+      "familia": "CORE",
+      "video": "https://www.youtube.com/shorts/Vp-4FQ742eU?feature=share"
+    },
+    {
+      "nombre": "Plancha escaladora",
+      "familia": "CORE",
+      "video": "https://www.youtube.com/shorts/Fb79R7IUwYE?feature=share"
+    },
+    {
+      "nombre": "Jalón al pecho",
+      "familia": "DOMINADAS",
+      "video": "https://www.youtube.com/shorts/sAYU5EvtXSo?feature=share"
+    },
+    {
+      "nombre": "Plancha con pies en fitball",
+      "familia": "CORE",
+      "video": "https://www.youtube.com/shorts/WCKulzFaoog?feature=share"
+    },
+    {
+      "nombre": "Plancha dinámica fitball",
+      "familia": "CORE",
+      "video": "https://www.youtube.com/shorts/_UYfhBr3JsA?feature=share"
+    },
+    {
+      "nombre": "Plancha lateral elevando mancuerna",
+      "familia": "CORE",
+      "video": "https://www.youtube.com/shorts/6FtI253o1rs?feature=share"
+    },
+    {
+      "nombre": "Plancha lateral",
+      "familia": "CORE",
+      "video": "https://www.youtube.com/shorts/sLazig0sm8Q?feature=share"
+    },
+    {
+      "nombre": "Plancha lateral con rotación",
+      "familia": "CORE",
+      "video": "https://www.youtube.com/shorts/8JCZfvZKA9A?feature=share"
+    },
+    {
+      "nombre": "Chop desde polea alta o baja",
+      "familia": "CORE",
+      "video": "https://www.youtube.com/shorts/i9Dapbh0Pmg?feature=share"
+    },
+    {
+      "nombre": "Chop con disco ascendente o descendente",
+      "familia": "CORE",
+      "video": "https://www.youtube.com/shorts/57mPABT0j-0?feature=share"
     }
   ]
 };
