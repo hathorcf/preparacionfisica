@@ -631,7 +631,7 @@ var DATOS = {
                   "familia": "SENTADILLA"
                 },
                 {
-                  "nombre": "Drop jump + 2 saltos horizontales",
+                  "nombre": "Drop jump + saltos horizontales",
                   "detalle": "x3",
                   "video": "https://youtube.com/shorts/oTzM1xerX8Q?si=nkbjWq1GEX-x6gT3",
                   "familia": "Pliometría"
@@ -661,7 +661,7 @@ var DATOS = {
                   "familia": "HIP THRUST"
                 },
                 {
-                  "nombre": "Drop jump + 2 saltos horizontales",
+                  "nombre": "Drop jump + saltos horizontales",
                   "detalle": "x3",
                   "video": "https://youtube.com/shorts/oTzM1xerX8Q?si=nkbjWq1GEX-x6gT3",
                   "familia": "Pliometría"
@@ -1104,7 +1104,7 @@ var DATOS = {
                   "familia": "PLIOMETRÍA"
                 },
                 {
-                  "nombre": "Puente glúteo en banco drop catch",
+                  "nombre": "Puente glúteo drop catch",
                   "detalle": "x4/lado",
                   "familia": "EXCÉNTRICO"
                 },
@@ -1128,7 +1128,7 @@ var DATOS = {
                   "familia": "SENTADILLA"
                 },
                 {
-                  "nombre": "Saltos cargados drop catch",
+                  "nombre": "Hexagonal drop catch",
                   "detalle": "x6",
                   "familia": "EXCÉNTRICO"
                 },
@@ -1288,7 +1288,7 @@ var DATOS = {
               "descripcion": "Las escápulas deben estar atrás y abajo. No encoger los hombros y que no se vayan hacia delante. No sacar \"chepa\"."
             },
             {
-              "nombre": "Rotación externa con goma",
+              "nombre": "Rotación externa/interna con goma o en polea",
               "detalle": "3x10/lado",
               "video": "https://youtu.be/wQdfeB80fqo",
               "familia": "Hombro",
@@ -1302,7 +1302,7 @@ var DATOS = {
               "descripcion": "Una pierna flexionada y la otra con la rodilla apoyada en el suelo, frente a una polea."
             },
             {
-              "nombre": "Prono Y-T-W",
+              "nombre": "Rotador en Y-T-W",
               "detalle": "2x10/letra",
               "video": "https://www.youtube.com/shorts/hZYrNpk-Glo?feature=share",
               "familia": "Hombro",
@@ -1377,7 +1377,7 @@ var DATOS = {
                   "familia": "Isquio"
                 },
                 {
-                  "nombre": "Drop jump + 2 saltos horizontales",
+                  "nombre": "Drop jump + saltos horizontales",
                   "detalle": "x3",
                   "video": "https://youtube.com/shorts/oTzM1xerX8Q?si=nkbjWq1GEX-x6gT3",
                   "familia": "Pliometría"
@@ -1408,7 +1408,7 @@ var DATOS = {
                   "familia": "Cuádriceps"
                 },
                 {
-                  "nombre": "Drop jump + 3 saltos verticales",
+                  "nombre": "Drop jump + saltos verticales",
                   "detalle": "x3",
                   "video": "https://youtube.com/shorts/kZSqQtL0l-Y?si=PdgF1PrANUGpUt-t",
                   "familia": "Pliometría"
@@ -1557,7 +1557,11 @@ var DATOS = {
     "CORE",
     "PLIOMETRÍA",
     "ISOMÉTRICO",
-    "EXCÉNTRICO"
+    "EXCÉNTRICO",
+    "CARDIO",
+    "Movilidad",
+    "Estiramiento",
+    "ACCESORIOS"
   ],
   "biblioteca": [
     {
@@ -1583,7 +1587,7 @@ var DATOS = {
     {
       "nombre": "Saltos horizontales",
       "familia": "PLIOMETRÍA",
-      "video": ""
+      "video": "https://www.youtube.com/shorts/kBVDrTVteqY?feature=share"
     },
     {
       "nombre": "Femoral isométrico en banco",
@@ -1638,7 +1642,7 @@ var DATOS = {
     {
       "nombre": "Elevación lateral isométrica",
       "familia": "ISOMÉTRICO",
-      "video": ""
+      "video": "https://www.youtube.com/shorts/EtmqAuGewlM?feature=share"
     },
     {
       "nombre": "Hip thrust con pausa",
@@ -1691,29 +1695,19 @@ var DATOS = {
       "video": "https://www.youtube.com/shorts/Xnccgl4FaRI?feature=share"
     },
     {
-      "nombre": "Press hombro boca abajo",
-      "familia": "",
-      "video": "https://youtu.be/ujnlXhIMcKc"
-    },
-    {
       "nombre": "Dominadas",
       "familia": "DOMINADAS",
       "video": "https://www.youtube.com/shorts/MPbRERVWkbg?feature=share"
     },
     {
       "nombre": "Remo invertido isométrico",
-      "familia": "PLIOMETRÍA",
+      "familia": "ISOMÉTRICO",
       "video": "https://www.youtube.com/shorts/w4SEzz_FTrw?feature=share"
     },
     {
       "nombre": "Press militar con barra",
       "familia": "PRESS MILITAR",
       "video": "https://www.youtube.com/shorts/0uye0_9wNiU?feature=share"
-    },
-    {
-      "nombre": "Floor slam con balón medicinal",
-      "familia": "PLIOMETRÍA",
-      "video": "https://www.youtube.com/shorts/Ie8TJwDue40?feature=share"
     },
     {
       "nombre": "Hang muscle snatch",
@@ -1782,8 +1776,8 @@ var DATOS = {
     },
     {
       "nombre": "Máquina de cuádriceps",
-      "familia": "",
-      "video": ""
+      "familia": "ACCESORIOS",
+      "video": "https://www.youtube.com/shorts/iNvPzf15KKA?feature=share"
     },
     {
       "nombre": "Belt squat",
@@ -1806,13 +1800,8 @@ var DATOS = {
       "video": "https://youtube.com/shorts/reIpHeafMuc?si=krg1ULWzmw-Cb9ZK"
     },
     {
-      "nombre": "Ángel boca abajo en colchoneta",
-      "familia": "",
-      "video": ""
-    },
-    {
       "nombre": "Snatch con mancuerna",
-      "familia": "Empuje",
+      "familia": "HALTEROFILIA",
       "video": "https://youtu.be/xA_DpewzL7c?si=-VswuGCnzrUbli1t"
     },
     {
@@ -1822,13 +1811,13 @@ var DATOS = {
     },
     {
       "nombre": "Bíceps en barra z",
-      "familia": "",
-      "video": ""
+      "familia": "ACCESORIOS",
+      "video": "https://www.youtube.com/shorts/pT-wvBPSMZU?feature=share"
     },
     {
       "nombre": "Tríceps en polea con cuerdas",
-      "familia": "",
-      "video": ""
+      "familia": "ACCESORIOS",
+      "video": "https://www.youtube.com/shorts/vqq2NowgTrk?feature=share"
     },
     {
       "nombre": "Back squat con barra",
@@ -1836,8 +1825,8 @@ var DATOS = {
       "video": "https://www.youtube.com/shorts/goIR8GJ0QuA?feature=share"
     },
     {
-      "nombre": "Drop jump + 2 saltos horizontales",
-      "familia": "Pliometría",
+      "nombre": "Drop jump + saltos horizontales",
+      "familia": "PLIOMETRÍA",
       "video": "https://youtube.com/shorts/oTzM1xerX8Q?si=nkbjWq1GEX-x6gT3"
     },
     {
@@ -1853,11 +1842,11 @@ var DATOS = {
     {
       "nombre": "Salto al cajón",
       "familia": "PLIOMETRÍA",
-      "video": "x6"
+      "video": "https://www.youtube.com/shorts/Usg0DmCPxmM?feature=share"
     },
     {
       "nombre": "Femoral isométrico con fitball",
-      "familia": "",
+      "familia": "ISOMÉTRICO",
       "video": "https://youtu.be/IVxsq-0GqhU"
     },
     {
@@ -1868,7 +1857,7 @@ var DATOS = {
     {
       "nombre": "Press militar boca abajo isométrico",
       "familia": "ISOMÉTRICO",
-      "video": ""
+      "video": "https://www.youtube.com/shorts/ghhvJFO9KQk?feature=share"
     },
     {
       "nombre": "Snatch balance",
@@ -1893,7 +1882,7 @@ var DATOS = {
     {
       "nombre": "Empuje de trineo",
       "familia": "PLIOMETRÍA",
-      "video": ""
+      "video": "https://www.youtube.com/shorts/i9vC-aPVRA0?feature=share"
     },
     {
       "nombre": "Curl nórdico",
@@ -1943,7 +1932,7 @@ var DATOS = {
     {
       "nombre": "Ángel boca abajo en Y",
       "familia": "ISOMÉTRICO",
-      "video": ""
+      "video": "https://www.youtube.com/shorts/j9xOm9B7ty0?feature=share"
     },
     {
       "nombre": "Remo gironda",
@@ -1952,8 +1941,8 @@ var DATOS = {
     },
     {
       "nombre": "Pullover en polea",
-      "familia": "",
-      "video": ""
+      "familia": "ACCESORIOS",
+      "video": "https://www.youtube.com/shorts/5cqIDziQ5Ko?feature=share"
     },
     {
       "nombre": "Peso muerto rumano con barra",
@@ -1961,9 +1950,9 @@ var DATOS = {
       "video": "https://www.youtube.com/shorts/9z6AYqXkBbY?feature=share"
     },
     {
-      "nombre": "Puente glúteo en banco drop catch",
+      "nombre": "Puente glúteo drop catch",
       "familia": "EXCÉNTRICO",
-      "video": ""
+      "video": "https://www.youtube.com/shorts/B-HCm0m8JR4?feature=share"
     },
     {
       "nombre": "Sentadilla en hexagonal",
@@ -1971,14 +1960,14 @@ var DATOS = {
       "video": "https://youtube.com/shorts/JfhNkNz59lI?si=sw2BjajrflQXCp0_"
     },
     {
-      "nombre": "Saltos cargados drop catch",
+      "nombre": "Hexagonal drop catch",
       "familia": "EXCÉNTRICO",
-      "video": ""
+      "video": "https://www.youtube.com/shorts/UVnZA5RkYD0?feature=share"
     },
     {
       "nombre": "Deadbug con mancuernas",
-      "familia": "",
-      "video": ""
+      "familia": "CORE",
+      "video": "https://www.youtube.com/shorts/VAVrsPX9GHY?feature=share"
     },
     {
       "nombre": "Rotaciones en polea",
@@ -2026,38 +2015,28 @@ var DATOS = {
       "video": "https://youtu.be/fcMWc-9Hijw"
     },
     {
-      "nombre": "Flexión-extensión cervical",
-      "familia": "Movilidad",
-      "video": ""
-    },
-    {
-      "nombre": "Rotación cervical",
-      "familia": "Movilidad",
-      "video": ""
-    },
-    {
       "nombre": "Remo en polea baja",
       "familia": "REMO",
       "video": "https://www.youtube.com/shorts/T_EChQwqWdc?feature=share"
     },
     {
-      "nombre": "Rotación externa con goma",
-      "familia": "Hombro",
+      "nombre": "Rotación externa/interna con goma o en polea",
+      "familia": "ACCESORIOS",
       "video": "https://youtu.be/wQdfeB80fqo"
     },
     {
       "nombre": "Face pull en posición de caballero",
-      "familia": "Hombro",
+      "familia": "ACCESORIOS",
       "video": "https://www.youtube.com/shorts/I41wK3wTZlo?feature=share"
     },
     {
-      "nombre": "Prono Y-T-W",
-      "familia": "Hombro",
+      "nombre": "Rotador en Y-T-W",
+      "familia": "ISOMÉTRICO",
       "video": "https://www.youtube.com/shorts/hZYrNpk-Glo?feature=share"
     },
     {
       "nombre": "Puente de cuello isométrico",
-      "familia": "Espalda",
+      "familia": "ISOMÉTRICO",
       "video": "https://www.youtube.com/shorts/ab_CyIDo1yE?feature=share"
     },
     {
@@ -2077,47 +2056,32 @@ var DATOS = {
     },
     {
       "nombre": "Estiramientos cervicales",
-      "familia": "Estiramientos",
+      "familia": "Estiramiento",
       "video": "https://youtu.be/stQ4yI44Law"
     },
     {
       "nombre": "Step up con barra",
-      "familia": "Isquio",
+      "familia": "SENTADILLA",
       "video": "https://youtube.com/shorts/AS5A0jk9SrA?si=77bkKcypFkX7TI-J"
     },
     {
-      "nombre": "Drop jump + 3 saltos verticales",
-      "familia": "Pliometría",
+      "nombre": "Drop jump + saltos verticales",
+      "familia": "PLIOMETRÍA",
       "video": "https://youtube.com/shorts/kZSqQtL0l-Y?si=PdgF1PrANUGpUt-t"
     },
     {
       "nombre": "Remo-press polea",
-      "familia": "Tracción",
+      "familia": "REMO",
       "video": "https://youtube.com/shorts/l6_bp6Bsfgs?si=k9TMtTLcrze9OKBt"
     },
     {
       "nombre": "Jalón al pecho cerrado isométrico",
-      "familia": "Tracción",
+      "familia": "DOMINADAS",
       "video": "https://youtube.com/shorts/Izif88851NM?si=cU6Av6uvbC9u-HoF"
     },
     {
-      "nombre": "Push press landmine unilateral",
-      "familia": "Empuje",
-      "video": "https://youtube.com/shorts/kmAo1GxDJ6g?si=juq2hkZo3Oyc74lu"
-    },
-    {
-      "nombre": "Medicinal ball slam",
-      "familia": "Empuje",
-      "video": "https://youtube.com/shorts/reIpHeafMuc?si=UG6a3gl16q2mgFCt"
-    },
-    {
-      "nombre": "Press militar sentado mancuernas",
-      "familia": "Empuje",
-      "video": "https://youtube.com/shorts/R0f2Of6Sl2A?si=XGvGDB8t_khdj-Rx"
-    },
-    {
       "nombre": "Flexiones asistidas con goma",
-      "familia": "Empuje",
+      "familia": "PLIOMETRÍA",
       "video": "https://youtube.com/shorts/k0kdexV6wNU?si=Ot7VqcrrnD-B1nhP"
     },
     {
@@ -2404,6 +2368,86 @@ var DATOS = {
       "nombre": "Chop con disco ascendente o descendente",
       "familia": "CORE",
       "video": "https://www.youtube.com/shorts/57mPABT0j-0?feature=share"
+    },
+    {
+      "nombre": "Plancha shoulder tap",
+      "familia": "CORE",
+      "video": "https://www.youtube.com/shorts/sleParFUUpo?feature=share"
+    },
+    {
+      "nombre": "Rueda abdominal",
+      "familia": "CORE",
+      "video": "https://www.youtube.com/shorts/pTOsnzYMiXc?feature=share"
+    },
+    {
+      "nombre": "Depth jump",
+      "familia": "PLIOMETRÍA",
+      "video": "https://www.youtube.com/shorts/zdTwJoGuhF0?feature=share"
+    },
+    {
+      "nombre": "Depth jump al cajón",
+      "familia": "PLIOMETRÍA",
+      "video": "https://www.youtube.com/shorts/bV6nDjPECf4?feature=share"
+    },
+    {
+      "nombre": "Pogos",
+      "familia": "PLIOMETRÍA",
+      "video": "https://www.youtube.com/shorts/SjHRwhGXBl8?feature=share"
+    },
+    {
+      "nombre": "CMJ",
+      "familia": "PLIOMETRÍA",
+      "video": "https://www.youtube.com/shorts/RgdJdh19emU?feature=share"
+    },
+    {
+      "nombre": "Salto horizontal resistido con goma",
+      "familia": "PLIOMETRÍA",
+      "video": "https://www.youtube.com/shorts/nnIZMfqHhR0?feature=share"
+    },
+    {
+      "nombre": "Saltos sobre disco en sentadilla búlgara",
+      "familia": "PLIOMETRÍA",
+      "video": "https://www.youtube.com/shorts/gVIP2E4vMKM?feature=share"
+    },
+    {
+      "nombre": "Búlgaras pliométricas",
+      "familia": "PLIOMETRÍA",
+      "video": "https://www.youtube.com/shorts/mS9BjWaig0M?feature=share"
+    },
+    {
+      "nombre": "Saltos laterales con disco",
+      "familia": "PLIOMETRÍA",
+      "video": "https://www.youtube.com/shorts/NeiujPgEn9g?feature=share"
+    },
+    {
+      "nombre": "Saltos laterales en cajón",
+      "familia": "PLIOMETRÍA",
+      "video": "https://www.youtube.com/shorts/aDif6-hp9wk?feature=share"
+    },
+    {
+      "nombre": "Salto lateral al cajón unilateral",
+      "familia": "PLIOMETRÍA",
+      "video": "https://www.youtube.com/shorts/nTNCCoJutIM?feature=share"
+    },
+    {
+      "nombre": "Empuje lateral isométrico",
+      "familia": "ISOMÉTRICO",
+      "video": "https://www.youtube.com/shorts/oYXqW6TGr5E?feature=share"
+    },
+    {
+      "nombre": "Prensa de pierna",
+      "familia": "ACCESORIOS",
+      "video": "https://www.youtube.com/shorts/-SHLaLGpQR4?feature=share"
+    },
+    {
+      "nombre": "Excéntrico de femoral en fitball",
+      "familia": "EXCÉNTRICO",
+      "video": "https://www.youtube.com/shorts/V9xG_R1Tr6w?feature=share"
+    },
+    {
+      "nombre": "Press banca drop catch",
+      "familia": "EXCÉNTRICO",
+      "video": "https://www.youtube.com/shorts/wGvWAkJWAww?feature=share"
     }
   ]
 };
