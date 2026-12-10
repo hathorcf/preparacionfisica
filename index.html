@@ -782,6 +782,34 @@
     return cambios;
   }
 
+  // Renombra una familia en la biblioteca y en todas las rutinas existentes.
+  function renombrarFamilia(nombreAnterior, nombreNuevo) {
+    var anterior = (nombreAnterior || "").trim().toLowerCase();
+    if (!anterior) return;
+    DATOS.familias = obtenerFamilias().map(function (f) {
+      return f.toLowerCase() === anterior ? nombreNuevo : f;
+    });
+    function actualizarLista(lista) {
+      (lista || []).forEach(function (item) {
+        if (!item) return;
+        if (item.tipo === "circuito") actualizarLista(item.ejercicios);
+        else if ((item.familia || "").trim().toLowerCase() === anterior) item.familia = nombreNuevo;
+      });
+    }
+    function actualizarDia(dia) {
+      if (dia && Array.isArray(dia.ejercicios)) actualizarLista(dia.ejercicios);
+    }
+    (DATOS.biblioteca || []).forEach(function (item) {
+      if ((item.familia || "").trim().toLowerCase() === anterior) item.familia = nombreNuevo;
+    });
+    (DATOS.clientes || []).forEach(function (c) {
+      (c.rehab || []).forEach(actualizarDia);
+      Object.keys(c.semanal || {}).forEach(function (dia) { actualizarDia(c.semanal[dia]); });
+      Object.keys(c.dias || {}).forEach(function (fecha) { actualizarDia(c.dias[fecha]); });
+    });
+    marcarSucio();
+  }
+
   function registrarEjEnBiblioteca(x) {
     if (!x || !x.nombre || !x.nombre.trim()) return;
     asegurarBiblioteca();
@@ -1127,6 +1155,23 @@
     cab.appendChild(tit);
 
     if (esEliminable) {
+      var btnRenFam = el("button", "btn ghost sm", "Renombrar");
+      btnRenFam.type = "button";
+      btnRenFam.addEventListener("click", function () {
+        var nuevoNombre = window.prompt("Nuevo nombre para la familia «" + nombreFam + "»:", nombreFam);
+        if (nuevoNombre === null) return;
+        nuevoNombre = nuevoNombre.trim().toUpperCase();
+        if (!nuevoNombre) { aviso("El nombre de la familia no puede estar vacío.", true); return; }
+        var existente = obtenerFamilias().some(function (f) {
+          return f.toLowerCase() === nuevoNombre.toLowerCase() && f.toLowerCase() !== nombreFam.toLowerCase();
+        });
+        if (existente) { aviso("Ya existe una familia con ese nombre.", true); return; }
+        renombrarFamilia(nombreFam, nuevoNombre);
+        pintarBiblioteca();
+        aviso("Familia renombrada a «" + nuevoNombre + "».");
+      });
+      cab.appendChild(btnRenFam);
+
       var btnDelFam = el("button", "btn danger sm", "Eliminar familia");
       btnDelFam.type = "button";
       btnDelFam.addEventListener("click", function () {
@@ -1355,7 +1400,9 @@
       var nom = (nombreRaw || "").trim();
       if (!nom) return;
       var k = nom.toLowerCase();
-      var fam = (famRaw || (bib[k] && bib[k].familia) || "").trim();
+      // La biblioteca es la fuente de verdad: puede haber rutinas antiguas con
+      // una familia anterior guardada dentro del ejercicio.
+      var fam = ((bib[k] && bib[k].familia) || famRaw || "").trim();
       if (!fam) return;
       var fk = fam.toLowerCase();
       if (!grupos[fk]) grupos[fk] = { nombre: fam, ejs: {} };
@@ -2431,6 +2478,13 @@
       for (var b in c.dias || {}) dia(c.dias[b]);
     });
     (DATOS.biblioteca || []).forEach(add);
+    // Los metadatos de Mi biblioteca prevalecen sobre copias antiguas
+    // del mismo ejercicio almacenadas en las rutinas de los clientes.
+    (DATOS.biblioteca || []).forEach(function (x) {
+      if (!x || !x.nombre) return;
+      var k = x.nombre.trim().toLowerCase();
+      if (m[k]) m[k].familia = x.familia || "";
+    });
     return m;
   }
 
