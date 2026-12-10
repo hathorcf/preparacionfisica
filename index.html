@@ -63,7 +63,9 @@
   .btn:disabled { opacity: .45; cursor: default; }
   .btn.full { width: 100%; }
   .btn.ghost { background: transparent; color: var(--ink); border: 2px solid var(--line); padding: 8px 14px; font-weight: 600; }
+  .btn.ghost.activo { border-color: var(--accent); color: var(--accent); background: var(--card); }
   .btn.danger { background: transparent; color: var(--err); border: 2px solid var(--err); padding: 8px 14px; font-weight: 600; }
+  .btn.sm { padding: 6px 10px; font-size: .85rem; }
   .error { color: var(--err); font-weight: 600; min-height: 1.5em; margin: 0 0 12px; }
 
   /* ---------- Login ---------- */
@@ -86,16 +88,21 @@
 
   /* ---------- Cabecera ---------- */
   header.top {
-    display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+    display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
     max-width: 1000px; margin: 0 auto; padding: 20px 20px 8px;
   }
   header.top h1 { font-size: clamp(1.6rem, 5vw, 2.2rem); margin-right: auto; }
   header.top .btn { padding: 8px 14px; }
+  .admin-nav {
+    display: flex; flex-wrap: wrap; gap: 6px;
+    max-width: 1000px; margin: 0 auto; padding: 4px 20px 10px;
+  }
+  .admin-nav .btn { padding: 7px 13px; font-size: .92rem; }
 
   main.vista { max-width: 1000px; margin: 0 auto; padding: 8px 20px 60px; }
 
   /* ---------- Lista de clientes ---------- */
-  .lista-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; gap: 12px; }
+  .lista-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; gap: 12px; flex-wrap: wrap; }
   .lista-head p { margin: 0; color: var(--muted); }
   .clientes { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 12px; }
   .cli { display: flex; background: var(--card); border: 2px solid var(--line); border-radius: 8px; overflow: hidden; }
@@ -105,6 +112,47 @@
   .cli .usr { color: var(--muted); font-size: .9rem; }
   .cli .ed { background: none; border: 0; border-left: 2px solid var(--line); padding: 0 14px; color: var(--muted); font-weight: 600; }
   .cli .ed:hover { background: var(--rest); }
+
+  /* ---------- Biblioteca y Visibilidad Progreso ---------- */
+  .bib-acciones { display: flex; flex-wrap: wrap; gap: 8px; }
+  .fam-bloque {
+    background: var(--card); border: 2px solid var(--line); border-radius: 10px;
+    padding: 16px; margin-bottom: 14px;
+  }
+  .fam-cab {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 10px; flex-wrap: wrap; margin-bottom: 10px; padding-bottom: 8px;
+    border-bottom: 1px solid var(--line);
+  }
+  .fam-cab h3 { font-size: 1.3rem; color: var(--accent); }
+  .fam-cab .fam-cnt { color: var(--muted); font-size: .88rem; font-weight: 600; margin-left: 6px; }
+  .bib-lista { display: grid; gap: 8px; }
+  .bib-item {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 10px; flex-wrap: wrap; padding: 10px 12px;
+    border: 1px solid var(--line); border-radius: 8px; background: var(--chalk);
+  }
+  .bib-item-info { display: flex; flex-direction: column; gap: 2px; min-width: 0; flex: 1; }
+  .bib-item-nom { font-weight: 700; overflow-wrap: anywhere; }
+  .bib-item-vid { font-size: .85rem; color: var(--accent); text-decoration: underline; width: fit-content; overflow-wrap: anywhere; }
+  .bib-item-sinvid { font-size: .85rem; color: var(--muted); }
+  .bib-item-btns { display: flex; gap: 6px; flex-wrap: wrap; }
+
+  .vis-caja {
+    background: var(--card); border: 2px solid var(--line); border-radius: 10px;
+    padding: 18px; margin-bottom: 16px;
+  }
+  .vis-check {
+    display: flex; align-items: center; gap: 10px; padding: 8px 10px;
+    border: 1px solid var(--line); border-radius: 7px; background: var(--chalk);
+    margin: 0; cursor: pointer; font-weight: 600;
+  }
+  .vis-check input { width: 20px; height: 20px; margin: 0; accent-color: var(--accent); flex-shrink: 0; }
+  .vis-check span { overflow-wrap: anywhere; }
+  .vis-pie {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+    gap: 12px; margin-top: 16px;
+  }
 
   /* ---------- Calendario ---------- */
   .cols { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 24px; align-items: start; }
@@ -158,7 +206,7 @@
   .check { display: flex; align-items: center; gap: 10px; font-weight: 600; margin-bottom: 16px; }
   .check input { width: 20px; height: 20px; margin: 0; }
   .fila { display: grid; grid-template-columns: 1fr auto; gap: 6px 8px; margin-bottom: 10px; align-items: start; }
-  .fila input { margin: 0; }
+  .fila input, .fila select { margin: 0; }
   .fila .dos { display: grid; gap: 6px; }
   .ctrl { display: flex; gap: 4px; }
   .ctrl button { width: 34px; height: 34px; border: 2px solid var(--line); background: var(--card); border-radius: 6px; padding: 0; line-height: 1; }
@@ -257,6 +305,7 @@
     header.top { padding: 12px 12px 6px; gap: 8px; }
     header.top h1 { font-size: 1.35rem; width: 100%; margin-right: 0; order: -1; }
     header.top .btn { padding: 7px 11px; font-size: .88rem; }
+    .admin-nav { padding: 4px 12px 8px; }
     main.vista { padding: 8px 12px 50px; }
     .cols { gap: 16px; }
     .panel { padding: 16px; }
@@ -368,7 +417,7 @@
     <p class="error" id="error" role="alert"></p>
     <button class="btn full" type="submit">Entrar</button>
     <button type="button" id="btnInstalar" class="btn ghost full" hidden style="margin-top:14px">Instalar como app</button>
-    <button type="button" id="tabAdmin" class="link-admin" type="button">Acceso entrenador</button>
+    <button type="button" id="tabAdmin" class="link-admin">Acceso entrenador</button>
   </form>
 </section>
 
@@ -385,6 +434,12 @@
     <button class="btn ghost" id="btnSalir" type="button">Salir</button>
   </header>
 
+  <nav class="admin-nav" id="adminNav" hidden aria-label="Secciones de entrenador">
+    <button class="btn ghost activo" id="navClientes" type="button">Clientes</button>
+    <button class="btn ghost" id="navBiblioteca" type="button">Mi biblioteca</button>
+    <button class="btn ghost" id="navProgCliente" type="button">Progreso del cliente</button>
+  </nav>
+
   <!-- Lista de clientes (entrenador) -->
   <main class="vista" id="vistaClientes" hidden>
     <div class="lista-head">
@@ -392,6 +447,28 @@
       <button class="btn" id="btnNuevo" type="button">Nuevo cliente</button>
     </div>
     <div class="clientes" id="listaClientes"></div>
+  </main>
+
+  <!-- Mi biblioteca (entrenador) -->
+  <main class="vista" id="vistaBiblioteca" hidden>
+    <div class="lista-head">
+      <p id="bibContador"></p>
+      <div class="bib-acciones">
+        <button class="btn ghost" id="btnNuevaFam" type="button">+ Nueva familia</button>
+        <button class="btn" id="btnNuevoEjBib" type="button">+ Añadir ejercicio</button>
+      </div>
+    </div>
+    <div id="bibContenedor"></div>
+  </main>
+
+  <!-- Progreso del cliente (entrenador) -->
+  <main class="vista" id="vistaProgCliente" hidden>
+    <div class="vis-caja">
+      <label for="visClienteSel">Selecciona el cliente</label>
+      <select id="visClienteSel"></select>
+      <p class="vacio">Marca los ejercicios que quieres que este cliente pueda ver en su gráfico de progreso. Si no marcas ninguno o lo dejas sin configurar, verá todos por defecto.</p>
+    </div>
+    <div id="visContenido"></div>
   </main>
 
   <!-- Calendario + panel -->
@@ -429,6 +506,34 @@
     </div>
   </main>
 </div>
+
+<!-- Diálogo: ejercicio de biblioteca -->
+<dialog id="dlgEjBib">
+  <h2 id="dlgEjBibTitulo">Añadir ejercicio</h2>
+  <label for="ebNombre">Nombre del ejercicio</label>
+  <input id="ebNombre" placeholder="Ej. Sentadilla trasera con barra">
+  <label for="ebFamilia">Familia</label>
+  <select id="ebFamilia"></select>
+  <label for="ebVideo">Enlace de vídeo (opcional)</label>
+  <input id="ebVideo" placeholder="https://youtube.com/...">
+  <p class="error" id="ebError" role="alert"></p>
+  <div class="botones">
+    <button class="btn ghost" id="ebCancelar" type="button">Cancelar</button>
+    <button class="btn" id="ebGuardar" type="button">Guardar</button>
+  </div>
+</dialog>
+
+<!-- Diálogo: nueva familia -->
+<dialog id="dlgFamilia">
+  <h2>Nueva familia</h2>
+  <label for="famNombre">Nombre de la familia</label>
+  <input id="famNombre" placeholder="Ej. ZANCADAS">
+  <p class="error" id="famError" role="alert"></p>
+  <div class="botones">
+    <button class="btn ghost" id="famCancelar" type="button">Cancelar</button>
+    <button class="btn" id="famGuardar" type="button">Crear familia</button>
+  </div>
+</dialog>
 
 <!-- Diálogo: cliente -->
 <dialog id="dlgCliente">
@@ -535,7 +640,7 @@
   var DIAS = ["lunes", "martes", "miercoles", "jueves", "viernes", "sabado", "domingo"];
   var DIAS_TXT = ["lunes", "martes", "miércoles", "jueves", "viernes", "sábados", "domingos"];
   var CORTOS = ["L", "M", "X", "J", "V", "S", "D"];
-  var FAMILIAS_PERMITIDAS = ["SENTADILLA", "PESO MUERTO", "HIP THRUST", "PRESS BANCA", "PRESS MILITAR", "REMO", "DOMINADAS", "JALÓN", "HALTEROFILIA", "CORE", "PLIOMETRÍA", "ISOMÉTRICO", "EXCÉNTRICO", "CARDIO"];
+  var FAMILIAS_BASE = ["SENTADILLA", "PESO MUERTO", "HIP THRUST", "PRESS BANCA", "PRESS MILITAR", "REMO", "DOMINADAS", "HALTEROFILIA", "CORE", "PLIOMETRÍA", "ISOMÉTRICO", "EXCÉNTRICO"];
 
   var tipoLogin = "cliente";
   var modo = null;
@@ -552,6 +657,7 @@
   var area = "entreno";
   var selR = -1;
   var pendientes = {};
+  var cacheProgresoClientes = {};
 
   var $ = function (id) { return document.getElementById(id); };
   var pad = function (n) { return n < 10 ? "0" + n : "" + n; };
@@ -576,6 +682,127 @@
     avisoTimer = setTimeout(function () { a.hidden = true; }, error ? 9000 : 5000);
   }
 
+  /* ================= Familias y Biblioteca Persistente ================= */
+  function obtenerFamilias() {
+    var lista = Array.isArray(DATOS.familias) && DATOS.familias.length
+      ? DATOS.familias.slice()
+      : FAMILIAS_BASE.slice();
+    var vistas = {};
+    var out = [];
+    function anadir(f) {
+      var t = (f || "").trim();
+      if (!t) return;
+      var k = t.toLowerCase();
+      if (!vistas[k]) {
+        vistas[k] = true;
+        out.push(t);
+      }
+    }
+    lista.forEach(anadir);
+    (DATOS.biblioteca || []).forEach(function (x) { anadir(x.familia); });
+    return out;
+  }
+
+  function asegurarBiblioteca() {
+    var cambios = false;
+    if (!Array.isArray(DATOS.familias)) {
+      DATOS.familias = FAMILIAS_BASE.slice();
+      cambios = true;
+    }
+    if (!Array.isArray(DATOS.biblioteca)) {
+      DATOS.biblioteca = [];
+      cambios = true;
+    }
+    var mapa = {};
+    DATOS.biblioteca.forEach(function (item) {
+      if (item && item.nombre) mapa[item.nombre.trim().toLowerCase()] = item;
+    });
+    function importarEj(x) {
+      if (!x || !x.nombre || !x.nombre.trim()) return;
+      var k = x.nombre.trim().toLowerCase();
+      if (!mapa[k]) {
+        var nuevo = {
+          nombre: x.nombre.trim(),
+          familia: (x.familia || "").trim(),
+          video: (x.video || "").trim()
+        };
+        DATOS.biblioteca.push(nuevo);
+        mapa[k] = nuevo;
+        cambios = true;
+      } else {
+        if (!mapa[k].familia && (x.familia || "").trim()) { mapa[k].familia = x.familia.trim(); cambios = true; }
+        if (!mapa[k].video && (x.video || "").trim()) { mapa[k].video = x.video.trim(); cambios = true; }
+      }
+    }
+    function importarDia(e) {
+      if (!e) return;
+      (e.ejercicios || []).forEach(function (x) {
+        if (x.tipo === "circuito") (x.ejercicios || []).forEach(importarEj);
+        else importarEj(x);
+      });
+    }
+    (DATOS.clientes || []).forEach(function (c) {
+      (c.rehab || []).forEach(importarDia);
+      for (var a in c.semanal || {}) importarDia(c.semanal[a]);
+      for (var b in c.dias || {}) importarDia(c.dias[b]);
+    });
+    // La importación de ejercicios antiguos es una migración de datos: hay que publicarla.
+    if (cambios) marcarSucio();
+  }
+
+  // Actualiza el nombre en todas las pautas y sesiones históricas que usan ese ejercicio.
+  // Los datos de seguimiento (hechos, pesos, repeticiones y esfuerzo) se guardan aparte
+  // y por posición, por lo que no se modifican al renombrar.
+  function propagarNombreEjercicio(nombreAnterior, nombreNuevo) {
+    var anterior = (nombreAnterior || "").trim().toLowerCase();
+    if (!anterior) return 0;
+    var cambios = 0;
+
+    function actualizarLista(lista) {
+      (lista || []).forEach(function (item) {
+        if (!item) return;
+        if (item.tipo === "circuito") {
+          actualizarLista(item.ejercicios);
+        } else if ((item.nombre || "").trim().toLowerCase() === anterior) {
+          item.nombre = nombreNuevo;
+          cambios++;
+        }
+      });
+    }
+
+    function actualizarDia(dia) {
+      if (dia && Array.isArray(dia.ejercicios)) actualizarLista(dia.ejercicios);
+    }
+
+    (DATOS.clientes || []).forEach(function (c) {
+      (c.rehab || []).forEach(actualizarDia);
+      Object.keys(c.semanal || {}).forEach(function (dia) { actualizarDia(c.semanal[dia]); });
+      Object.keys(c.dias || {}).forEach(function (fecha) { actualizarDia(c.dias[fecha]); });
+    });
+    return cambios;
+  }
+
+  function registrarEjEnBiblioteca(x) {
+    if (!x || !x.nombre || !x.nombre.trim()) return;
+    asegurarBiblioteca();
+    var nom = x.nombre.trim();
+    var fam = (x.familia || "").trim();
+    var vid = (x.video || "").trim();
+    var k = nom.toLowerCase();
+    var existente = DATOS.biblioteca.find(function (item) {
+      return (item.nombre || "").trim().toLowerCase() === k;
+    });
+    if (!existente) {
+      DATOS.biblioteca.push({ nombre: nom, familia: fam, video: vid });
+    } else {
+      if (fam) existente.familia = fam;
+      if (vid) existente.video = vid;
+    }
+    if (fam && !DATOS.familias.some(function (f) { return f.toLowerCase() === fam.toLowerCase(); })) {
+      DATOS.familias.push(fam);
+    }
+  }
+
   /* ================= Datos ================= */
   function fbConf() {
     return DATOS.firebase && DATOS.firebase.projectId && DATOS.firebase.apiKey ? DATOS.firebase : null;
@@ -596,6 +823,7 @@
       })
       .then(function (j) {
         if (j && j.fields && j.fields.datos) progreso = JSON.parse(j.fields.datos.stringValue) || {};
+        cacheProgresoClientes[idProg(c)] = progreso;
         progCargado = true; cb();
       })
       .catch(function (e) { aviso("No pude cargar el progreso (" + e.message + ").", true); cb(); });
@@ -714,17 +942,32 @@
     elegirTipo("cliente");
     $("btnPublicar").hidden = true;
     $("btnAjustes").hidden = true;
+    $("adminNav").hidden = true;
   });
 
   function mostrarVista(v) {
     $("vistaClientes").hidden = (v !== "clientes");
+    $("vistaBiblioteca").hidden = (v !== "biblioteca");
+    $("vistaProgCliente").hidden = (v !== "progCliente");
     $("vistaCal").hidden = (v !== "cal");
+
+    $("adminNav").hidden = (modo !== "admin" || v === "cal");
+    $("navClientes").classList.toggle("activo", v === "clientes");
+    $("navBiblioteca").classList.toggle("activo", v === "biblioteca");
+    $("navProgCliente").classList.toggle("activo", v === "progCliente");
+
     $("btnAtras").hidden = !(modo === "admin" && v === "cal");
     $("btnPdf").hidden = (modo !== "cliente");
     $("btnProg").hidden = !(v === "cal" && fbConf());
     document.querySelectorAll("#vistaCal .cols").forEach(function (c) { c.classList.toggle("admin", modo === "admin"); });
-    if (modo === "admin") $("titulo").textContent = v === "cal" ? cliente.nombre : "Mis clientes";
-    else $("titulo").textContent = "Hola, " + cliente.nombre;
+    if (modo === "admin") {
+      if (v === "cal") $("titulo").textContent = cliente.nombre;
+      else if (v === "biblioteca") $("titulo").textContent = "Mi biblioteca";
+      else if (v === "progCliente") $("titulo").textContent = "Progreso del cliente";
+      else $("titulo").textContent = "Mis clientes";
+    } else {
+      $("titulo").textContent = "Hola, " + cliente.nombre;
+    }
   }
 
   function entrarCliente(c) {
@@ -734,12 +977,14 @@
     $("shell").hidden = false;
     $("btnPublicar").hidden = true;
     $("btnAjustes").hidden = true;
+    $("adminNav").hidden = true;
     abrirCalendario();
   }
 
   function entrarAdmin() {
     modo = "admin";
     cliente = null;
+    asegurarBiblioteca();
     $("login").hidden = true;
     $("shell").hidden = false;
     $("btnPublicar").hidden = false;
@@ -749,6 +994,24 @@
     pintarClientes();
     cargarUltima();
   }
+
+  $("navClientes").addEventListener("click", function () {
+    cliente = null; borrador = null;
+    mostrarVista("clientes");
+    pintarClientes();
+  });
+  $("navBiblioteca").addEventListener("click", function () {
+    cliente = null; borrador = null;
+    asegurarBiblioteca();
+    mostrarVista("biblioteca");
+    pintarBiblioteca();
+  });
+  $("navProgCliente").addEventListener("click", function () {
+    cliente = null; borrador = null;
+    asegurarBiblioteca();
+    mostrarVista("progCliente");
+    abrirVisibilidadProgreso();
+  });
 
   /* ================= Lista de clientes (admin) ================= */
   function pintarClientes() {
@@ -823,6 +1086,406 @@
     $("dlgCliente").close();
     pintarClientes();
   });
+
+  /* ================= Mi biblioteca (admin) ================= */
+  var editandoEjBib = null;
+
+  function pintarBiblioteca() {
+    var cont = $("bibContenedor");
+    cont.textContent = "";
+    var fams = obtenerFamilias();
+    var lista = DATOS.biblioteca || [];
+    $("bibContador").textContent = lista.length + (lista.length === 1 ? " ejercicio en biblioteca" : " ejercicios en biblioteca");
+
+    var grupos = {};
+    fams.forEach(function (f) { grupos[f.toLowerCase()] = { nombre: f, items: [] }; });
+    var sinFamilia = [];
+
+    lista.forEach(function (item) {
+      var fk = (item.familia || "").trim().toLowerCase();
+      if (fk && grupos[fk]) grupos[fk].items.push(item);
+      else sinFamilia.push(item);
+    });
+
+    fams.forEach(function (f) {
+      var g = grupos[f.toLowerCase()];
+      g.items.sort(function (a, b) { return (a.nombre || "").localeCompare(b.nombre || "", "es"); });
+      cont.appendChild(crearBloqueFamiliaBib(g.nombre, g.items, true));
+    });
+
+    if (sinFamilia.length) {
+      sinFamilia.sort(function (a, b) { return (a.nombre || "").localeCompare(b.nombre || "", "es"); });
+      cont.appendChild(crearBloqueFamiliaBib("Sin familia asignada", sinFamilia, false));
+    }
+  }
+
+  function crearBloqueFamiliaBib(nombreFam, items, esEliminable) {
+    var box = el("section", "fam-bloque");
+    var cab = el("div", "fam-cab");
+    var tit = el("h3", null, nombreFam);
+    tit.appendChild(el("span", "fam-cnt", "(" + items.length + ")"));
+    cab.appendChild(tit);
+
+    if (esEliminable) {
+      var btnDelFam = el("button", "btn danger sm", "Eliminar familia");
+      btnDelFam.type = "button";
+      btnDelFam.addEventListener("click", function () {
+        var msg = items.length
+          ? "¿Eliminar la familia «" + nombreFam + "»? Los " + items.length + " ejercicios de esta familia quedarán sin familia asignada."
+          : "¿Eliminar la familia «" + nombreFam + "»?";
+        if (!confirm(msg)) return;
+        DATOS.familias = obtenerFamilias().filter(function (f) { return f.toLowerCase() !== nombreFam.toLowerCase(); });
+        (DATOS.biblioteca || []).forEach(function (ej) {
+          if ((ej.familia || "").trim().toLowerCase() === nombreFam.toLowerCase()) ej.familia = "";
+        });
+        marcarSucio();
+        pintarBiblioteca();
+        aviso("Familia «" + nombreFam + "» eliminada.");
+      });
+      cab.appendChild(btnDelFam);
+    }
+    box.appendChild(cab);
+
+    if (!items.length) {
+      box.appendChild(el("p", "vacio", "No hay ejercicios en esta familia."));
+      return box;
+    }
+
+    var list = el("div", "bib-lista");
+    items.forEach(function (item) {
+      var row = el("div", "bib-item");
+      var info = el("div", "bib-item-info");
+      info.appendChild(el("span", "bib-item-nom", item.nombre));
+
+      if (item.video) {
+        var id = ytId(item.video);
+        if (id) {
+          var btnV = el("button", "btn ghost sm", "▶ Ver vídeo");
+          btnV.type = "button";
+          btnV.style.width = "fit-content";
+          btnV.style.marginTop = "4px";
+          btnV.addEventListener("click", function () {
+            $("ytFrame").src = "https://www.youtube-nocookie.com/embed/" + id + "?rel=0&playsinline=1";
+            $("ytLink").href = "https://www.youtube.com/watch?v=" + id;
+            $("dlgVideo").showModal();
+          });
+          info.appendChild(btnV);
+        } else {
+          var a = el("a", "bib-item-vid", item.video);
+          a.href = item.video;
+          a.target = "_blank";
+          a.rel = "noopener";
+          info.appendChild(a);
+        }
+      } else {
+        info.appendChild(el("span", "bib-item-sinvid", "Sin vídeo"));
+      }
+
+      var btns = el("div", "bib-item-btns");
+      var bEd = el("button", "btn ghost sm", "Editar");
+      bEd.type = "button";
+      bEd.addEventListener("click", function () { abrirDialogoEjBib(item); });
+
+      var bEl = el("button", "btn danger sm", "Eliminar");
+      bEl.type = "button";
+      bEl.addEventListener("click", function () {
+        if (!confirm("¿Seguro que quieres eliminar «" + item.nombre + "» de tu biblioteca?")) return;
+        var idx = DATOS.biblioteca.indexOf(item);
+        if (idx >= 0) DATOS.biblioteca.splice(idx, 1);
+        marcarSucio();
+        pintarBiblioteca();
+        aviso("Ejercicio eliminado de la biblioteca.");
+      });
+
+      btns.appendChild(bEd);
+      btns.appendChild(bEl);
+      row.appendChild(info);
+      row.appendChild(btns);
+      list.appendChild(row);
+    });
+    box.appendChild(list);
+    return box;
+  }
+
+  function rellenarSelectFamilias(sel, valorActual) {
+    sel.textContent = "";
+    var op0 = el("option", null, "Seleccionar familia…");
+    op0.value = "";
+    sel.appendChild(op0);
+    var fams = obtenerFamilias();
+    fams.forEach(function (f) {
+      var o = el("option", null, f);
+      o.value = f;
+      sel.appendChild(o);
+    });
+    if (valorActual) {
+      var match = fams.find(function (f) { return f.toLowerCase() === valorActual.trim().toLowerCase(); });
+      sel.value = match || "";
+    } else {
+      sel.value = "";
+    }
+  }
+
+  function abrirDialogoEjBib(item) {
+    editandoEjBib = item;
+    $("dlgEjBibTitulo").textContent = item ? "Editar ejercicio" : "Añadir ejercicio a la biblioteca";
+    $("ebNombre").value = item ? (item.nombre || "") : "";
+    rellenarSelectFamilias($("ebFamilia"), item ? (item.familia || "") : "");
+    $("ebVideo").value = item ? (item.video || "") : "";
+    $("ebError").textContent = "";
+    $("dlgEjBib").showModal();
+    $("ebNombre").focus();
+  }
+
+  $("btnNuevoEjBib").addEventListener("click", function () { abrirDialogoEjBib(null); });
+  $("ebCancelar").addEventListener("click", function () { $("dlgEjBib").close(); });
+  $("ebGuardar").addEventListener("click", function () {
+    var nom = $("ebNombre").value.trim();
+    var fam = $("ebFamilia").value.trim();
+    var vid = $("ebVideo").value.trim();
+    if (!nom) { $("ebError").textContent = "Escribe el nombre del ejercicio."; return; }
+    if (!fam) { $("ebError").textContent = "Selecciona una familia para el ejercicio."; return; }
+
+    var dup = (DATOS.biblioteca || []).some(function (x) {
+      return x !== editandoEjBib && (x.nombre || "").trim().toLowerCase() === nom.toLowerCase();
+    });
+    if (dup) { $("ebError").textContent = "Ya existe un ejercicio con ese nombre en la biblioteca."; return; }
+
+    var fueEdicion = !!editandoEjBib;
+    var nombreAnterior = fueEdicion ? (editandoEjBib.nombre || "") : "";
+    var ejerciciosActualizados = 0;
+    if (editandoEjBib) {
+      if (nombreAnterior.trim().toLowerCase() !== nom.toLowerCase()) {
+        ejerciciosActualizados = propagarNombreEjercicio(nombreAnterior, nom);
+      } else if (nombreAnterior !== nom) {
+        // También sincroniza cambios de mayúsculas/minúsculas o espacios exteriores.
+        ejerciciosActualizados = propagarNombreEjercicio(nombreAnterior, nom);
+      }
+      editandoEjBib.nombre = nom;
+      editandoEjBib.familia = fam;
+      editandoEjBib.video = vid;
+    } else {
+      DATOS.biblioteca.push({ nombre: nom, familia: fam, video: vid });
+    }
+    marcarSucio();
+    $("dlgEjBib").close();
+    pintarBiblioteca();
+    aviso(fueEdicion
+      ? (ejerciciosActualizados
+        ? "Ejercicio actualizado en la biblioteca y en " + ejerciciosActualizados + " uso(s) de entrenamientos y sesiones."
+        : "Ejercicio actualizado en la biblioteca.")
+      : "Ejercicio añadido a la biblioteca.");
+    editandoEjBib = null;
+  });
+
+  $("btnNuevaFam").addEventListener("click", function () {
+    $("famNombre").value = "";
+    $("famError").textContent = "";
+    $("dlgFamilia").showModal();
+    $("famNombre").focus();
+  });
+  $("famCancelar").addEventListener("click", function () { $("dlgFamilia").close(); });
+  $("famGuardar").addEventListener("click", function () {
+    var nom = $("famNombre").value.trim().toUpperCase();
+    if (!nom) { $("famError").textContent = "Escribe el nombre de la familia."; return; }
+    var fams = obtenerFamilias();
+    if (fams.some(function (f) { return f.toLowerCase() === nom.toLowerCase(); })) {
+      $("famError").textContent = "Esa familia ya existe.";
+      return;
+    }
+    DATOS.familias = fams.concat([nom]);
+    marcarSucio();
+    $("dlgFamilia").close();
+    pintarBiblioteca();
+    aviso("Familia «" + nom + "» creada.");
+  });
+
+  /* ================= Progreso del cliente: Visibilidad (admin) ================= */
+  function abrirVisibilidadProgreso() {
+    var sel = $("visClienteSel");
+    sel.textContent = "";
+    if (!DATOS.clientes.length) {
+      $("visContenido").innerHTML = '<p class="vacio">Aún no tienes clientes creados.</p>';
+      return;
+    }
+    DATOS.clientes.forEach(function (c, i) {
+      var o = el("option", null, c.nombre + " (" + c.usuario + ")");
+      o.value = String(i);
+      sel.appendChild(o);
+    });
+    sel.onchange = function () { cargarYPintarVisibilidad(DATOS.clientes[+sel.value]); };
+    cargarYPintarVisibilidad(DATOS.clientes[0]);
+  }
+
+  function cargarYPintarVisibilidad(c) {
+    var cont = $("visContenido");
+    if (!c) { cont.textContent = ""; return; }
+    var cid = idProg(c);
+    if (!fbConf() || cacheProgresoClientes[cid]) {
+      pintarVisibilidadCliente(c, cacheProgresoClientes[cid] || {});
+      return;
+    }
+    cont.innerHTML = '<p class="vacio">Cargando ejercicios registrados del cliente…</p>';
+    fetch(urlProg(c) + "?key=" + encodeURIComponent(DATOS.firebase.apiKey))
+      .then(function (r) {
+        if (r.status === 404) return null;
+        if (!r.ok) throw new Error();
+        return r.json();
+      })
+      .then(function (j) {
+        var pr = (j && j.fields && j.fields.datos) ? (JSON.parse(j.fields.datos.stringValue) || {}) : {};
+        cacheProgresoClientes[cid] = pr;
+        if ($("visClienteSel").value === String(DATOS.clientes.indexOf(c))) {
+          pintarVisibilidadCliente(c, pr);
+        }
+      })
+      .catch(function () {
+        cacheProgresoClientes[cid] = {};
+        pintarVisibilidadCliente(c, {});
+      });
+  }
+
+  function ejerciciosDelClientePorFamilia(c, pr) {
+    var fams = obtenerFamilias();
+    var bib = biblioteca();
+    var grupos = {};
+    fams.forEach(function (f) { grupos[f.toLowerCase()] = { nombre: f, ejs: {} }; });
+
+    function registrar(nombreRaw, famRaw) {
+      var nom = (nombreRaw || "").trim();
+      if (!nom) return;
+      var k = nom.toLowerCase();
+      var fam = (famRaw || (bib[k] && bib[k].familia) || "").trim();
+      if (!fam) return;
+      var fk = fam.toLowerCase();
+      if (!grupos[fk]) grupos[fk] = { nombre: fam, ejs: {} };
+      if (!grupos[fk].ejs[k]) grupos[fk].ejs[k] = nom;
+    }
+
+    function recorrerRutina(e) {
+      if (!e || e.descanso) return;
+      (e.ejercicios || []).forEach(function (x) {
+        if (x.tipo === "circuito") {
+          (x.ejercicios || []).forEach(function (y) { registrar(y.nombre, y.familia); });
+        } else {
+          registrar(x.nombre, x.familia);
+        }
+      });
+    }
+
+    for (var s in c.semanal || {}) recorrerRutina(c.semanal[s]);
+    for (var d in c.dias || {}) recorrerRutina(c.dias[d]);
+    (c.rehab || []).forEach(recorrerRutina);
+
+    Object.keys(pr || {}).forEach(function (kFecha) {
+      var dayProg = pr[kFecha];
+      if (!dayProg || !dayProg.pesos) return;
+      var q = kFecha.split("-");
+      var e = entrenoCli(c, new Date(+q[0], +q[1] - 1, +q[2]));
+      if (!e) return;
+      recorrer(e, function (x, path) {
+        var r = dayProg.pesos[path];
+        if (r && (r.kg || r.reps)) registrar(x.nombre, x.familia);
+      });
+    });
+
+    return Object.keys(grupos)
+      .map(function (fk) {
+        var lista = Object.keys(grupos[fk].ejs).map(function (ek) { return grupos[fk].ejs[ek]; });
+        lista.sort(function (a, b) { return a.localeCompare(b, "es"); });
+        return { nombre: grupos[fk].nombre, ejercicios: lista };
+      })
+      .filter(function (g) { return g.ejercicios.length > 0; });
+  }
+
+  function pintarVisibilidadCliente(c, pr) {
+    var cont = $("visContenido");
+    cont.textContent = "";
+    var grupos = ejerciciosDelClientePorFamilia(c, pr);
+    if (!grupos.length) {
+      cont.appendChild(el("p", "vacio", "Este cliente todavía no tiene ejercicios con familia asignada en sus entrenamientos o registros."));
+      return;
+    }
+
+    var actuales = Array.isArray(c.graficosVisibles) ? c.graficosVisibles.map(function (x) { return x.toLowerCase(); }) : [];
+    var seleccionados = {};
+    actuales.forEach(function (k) { seleccionados[k] = true; });
+
+    var checkboxes = [];
+
+    grupos.forEach(function (g) {
+      var box = el("section", "fam-bloque");
+      var cab = el("div", "fam-cab");
+      cab.appendChild(el("h3", null, g.nombre));
+
+      var btnTodos = el("button", "btn ghost sm", "Marcar / desmarcar familia");
+      btnTodos.type = "button";
+      cab.appendChild(btnTodos);
+      box.appendChild(cab);
+
+      var list = el("div", "bib-lista");
+      var cbsGrupo = [];
+
+      g.ejercicios.forEach(function (nomEj) {
+        var lbl = el("label", "vis-check");
+        var cb = el("input");
+        cb.type = "checkbox";
+        cb.checked = !!seleccionados[nomEj.toLowerCase()];
+        cb.dataset.ej = nomEj;
+        lbl.appendChild(cb);
+        lbl.appendChild(el("span", null, nomEj));
+        list.appendChild(lbl);
+        checkboxes.push(cb);
+        cbsGrupo.push(cb);
+      });
+
+      btnTodos.addEventListener("click", function () {
+        var todosMarcados = cbsGrupo.every(function (x) { return x.checked; });
+        cbsGrupo.forEach(function (x) { x.checked = !todosMarcados; });
+      });
+
+      box.appendChild(list);
+      cont.appendChild(box);
+    });
+
+    var pie = el("div", "vis-pie");
+    var estadoTxt = el("p", "vacio",
+      actuales.length
+        ? "Actualmente este cliente tiene " + actuales.length + (actuales.length === 1 ? " ejercicio seleccionado." : " ejercicios seleccionados.")
+        : "Sin filtro activo: el cliente ve todas las familias permitidas.");
+    pie.appendChild(estadoTxt);
+
+    var btnsPie = el("div", "bib-acciones");
+    var btnLimpiar = el("button", "btn ghost", "Mostrar todos por defecto");
+    btnLimpiar.type = "button";
+    btnLimpiar.addEventListener("click", function () {
+      checkboxes.forEach(function (cb) { cb.checked = false; });
+      delete c.graficosVisibles;
+      marcarSucio();
+      estadoTxt.textContent = "Sin filtro activo: el cliente ve todas las familias permitidas.";
+      aviso("Filtro restablecido para " + c.nombre + ". Pulsa «Publicar cambios».");
+    });
+
+    var btnGuardarVis = el("button", "btn", "Guardar selección");
+    btnGuardarVis.type = "button";
+    btnGuardarVis.addEventListener("click", function () {
+      var elegidos = checkboxes.filter(function (cb) { return cb.checked; }).map(function (cb) { return cb.dataset.ej; });
+      if (elegidos.length) {
+        c.graficosVisibles = elegidos;
+        estadoTxt.textContent = "Guardados " + elegidos.length + (elegidos.length === 1 ? " ejercicio visible" : " ejercicios visibles") + " para " + c.nombre + ".";
+      } else {
+        delete c.graficosVisibles;
+        estadoTxt.textContent = "Sin filtro activo: el cliente ve todas las familias permitidas.";
+      }
+      marcarSucio();
+      aviso("Selección guardada para " + c.nombre + ". Pulsa «Publicar cambios» para aplicarlo.");
+    });
+
+    btnsPie.appendChild(btnLimpiar);
+    btnsPie.appendChild(btnGuardarVis);
+    pie.appendChild(btnsPie);
+    cont.appendChild(pie);
+  }
 
   /* ================= Calendario ================= */
   function abrirCalendario() {
@@ -1313,23 +1976,17 @@
     var it = arr[i];
     var f = el("div", "fila" + (sub ? " sub" : ""));
     var dos = el("div", "dos");
-    var ni = campo(it, "nombre", "Ejercicio", key);
+    var ni = campo(it, "nombre", "Ejercicio (escribe o elige de tu biblioteca)", key);
     ni.setAttribute("list", "dlEj");
-    ni.addEventListener("change", function () {
-      var a = biblioteca()[ni.value.trim().toLowerCase()], cambio = false;
-      if (!a) return;
-      ["familia", "detalle", "video", "imagen"].concat(area === "rehab" ? ["descripcion"] : []).forEach(function (k) { if (!it[k] && a[k]) { it[k] = a[k]; cambio = true; } });
-      if (cambio) pintarPanel();
-    });
-    dos.appendChild(ni);
+
     var fi = el("select");
     fi.setAttribute("aria-label", "Familia del ejercicio");
     var opVacia = el("option", null, "Seleccionar familia…");
     opVacia.value = "";
     fi.appendChild(opVacia);
-    var familias = FAMILIAS_PERMITIDAS.slice();
+    var familias = obtenerFamilias();
     var familiaActual = (it.familia || "").trim();
-    if (familiaActual && familias.indexOf(familiaActual.toUpperCase()) < 0) {
+    if (familiaActual && !familias.some(function (f) { return f.toLowerCase() === familiaActual.toLowerCase(); })) {
       familias.push(familiaActual);
     }
     familias.forEach(function (fam) {
@@ -1341,9 +1998,33 @@
     fi.value = familiaActual ? (familias.find(function (fam) { return fam.toLowerCase() === familiaActual.toLowerCase(); }) || "") : "";
     if (key) fi.setAttribute("data-key", key);
     fi.addEventListener("change", function () { it.familia = fi.value; });
+
+    var detInput = campo(it, "detalle", "Ej. 4 x 10 · 90 s");
+    var vidInput = campo(it, "video", "Vídeo (enlace)");
+
+    function sincronizarDesdeBiblioteca() {
+      var a = biblioteca()[ni.value.trim().toLowerCase()];
+      if (!a) return;
+      if (a.familia) {
+        it.familia = a.familia;
+        var matchFam = familias.find(function (fam) { return fam.toLowerCase() === a.familia.toLowerCase(); });
+        if (matchFam) fi.value = matchFam;
+      }
+      if (a.video) {
+        it.video = a.video;
+        vidInput.value = a.video;
+      }
+      if (!it.imagen && a.imagen) it.imagen = a.imagen;
+      if (area === "rehab" && !it.descripcion && a.descripcion) it.descripcion = a.descripcion;
+    }
+
+    ni.addEventListener("input", sincronizarDesdeBiblioteca);
+    ni.addEventListener("change", sincronizarDesdeBiblioteca);
+
+    dos.appendChild(ni);
     dos.appendChild(fi);
-    dos.appendChild(campo(it, "detalle", "Ej. 4 x 10 · 90 s"));
-    dos.appendChild(campo(it, "video", "Vídeo (enlace)"));
+    dos.appendChild(detInput);
+    dos.appendChild(vidInput);
     dos.appendChild(selectorImagen(it));
     if (area === "rehab") dos.appendChild(areaTexto(it, "descripcion", "Descripción (cómo se hace, precauciones…)"));
     f.appendChild(dos);
@@ -1375,11 +2056,16 @@
 
   function pintarEditorFormularioBase(container) {
     var dl = el("datalist"); dl.id = "dlEj"; var bib = biblioteca();
-    Object.keys(bib).forEach(function (k) { var o = el("option"); o.value = bib[k].nombre; dl.appendChild(o); });
+    Object.keys(bib).sort().forEach(function (k) {
+      var o = el("option");
+      o.value = bib[k].nombre;
+      if (bib[k].familia) o.label = bib[k].familia;
+      dl.appendChild(o);
+    });
     container.appendChild(dl);
 
     var dlf = el("datalist"); dlf.id = "dlFam";
-    FAMILIAS_PERMITIDAS.forEach(function (fam) {
+    obtenerFamilias().forEach(function (fam) {
       var o = el("option"); o.value = fam; dlf.appendChild(o);
     });
     container.appendChild(dlf);
@@ -1469,6 +2155,7 @@
     if ((y.familia || "").trim()) r.familia = y.familia.trim();
     if ((y.descripcion || "").trim()) r.descripcion = y.descripcion.trim();
     if (y.imagen) r.imagen = y.imagen;
+    registrarEjEnBiblioteca(r);
     return r;
   }
   function limpiar(b, rehab) {
@@ -1571,7 +2258,15 @@
     }).then(function (txt) {
       if (sucio) return;
       var nuevo = parsear(txt);
-      if (nuevo && nuevo.clientes) { DATOS = nuevo; if (modo === "admin" && !cliente) pintarClientes(); }
+      if (nuevo && nuevo.clientes) {
+        DATOS = nuevo;
+        asegurarBiblioteca();
+        if (modo === "admin" && !cliente) {
+          if (!$("vistaBiblioteca").hidden) pintarBiblioteca();
+          else if (!$("vistaProgCliente").hidden) abrirVisibilidadProgreso();
+          else pintarClientes();
+        }
+      }
     }).catch(function (e) {
       aviso("No pude cargar la última versión de GitHub: " + e.message, true);
     });
@@ -1718,7 +2413,13 @@
       if (!x || !x.nombre || !x.nombre.trim()) return;
       var k = x.nombre.trim().toLowerCase(), a = m[k];
       if (!a) m[k] = { nombre: x.nombre.trim(), detalle: x.detalle || "", video: x.video || "", imagen: x.imagen || "", familia: x.familia || "", descripcion: x.descripcion || "" };
-      else { a.video = a.video || x.video || ""; a.imagen = a.imagen || x.imagen || ""; a.detalle = a.detalle || x.detalle || ""; a.familia = a.familia || x.familia || ""; a.descripcion = a.descripcion || x.descripcion || ""; }
+      else {
+        a.video = x.video || a.video || "";
+        a.imagen = x.imagen || a.imagen || "";
+        a.detalle = x.detalle || a.detalle || "";
+        a.familia = x.familia || a.familia || "";
+        a.descripcion = x.descripcion || a.descripcion || "";
+      }
     }
     function dia(e) {
       if (!e) return;
@@ -1729,6 +2430,7 @@
       for (var a in c.semanal || {}) dia(c.semanal[a]);
       for (var b in c.dias || {}) dia(c.dias[b]);
     });
+    (DATOS.biblioteca || []).forEach(add);
     return m;
   }
 
@@ -1826,8 +2528,10 @@
     if (selR < 0 || !borrador) { p.appendChild(el("p", "vacio", "Elige una sesión de la lista o crea una nueva.")); return; }
     var dl = el("datalist"), dlf = el("datalist"), bib = biblioteca(), fs = {};
     dl.id = "dlEj"; dlf.id = "dlFam";
-    Object.keys(bib).forEach(function (k) {
-      var o = el("option"); o.value = bib[k].nombre; dl.appendChild(o);
+    Object.keys(bib).sort().forEach(function (k) {
+      var o = el("option"); o.value = bib[k].nombre;
+      if (bib[k].familia) o.label = bib[k].familia;
+      dl.appendChild(o);
       if (bib[k].familia) fs[bib[k].familia.toLowerCase()] = bib[k].familia;
     });
     Object.keys(fs).forEach(function (k) { var o = el("option"); o.value = fs[k]; dlf.appendChild(o); });
@@ -2111,7 +2815,11 @@
     return o + "</svg>";
   }
   function pesosPorEjercicio() {
-    var familiasDeseadas = ["sentadilla", "peso muerto", "hip thrust", "press banca", "press militar", "remo", "dominadas", "halterofilia", "core"];
+    var familiasDeseadas = obtenerFamilias().map(function (f) { return f.toLowerCase(); });
+    var filtroCliente = (modo === "cliente" && Array.isArray(cliente.graficosVisibles) && cliente.graficosVisibles.length)
+      ? cliente.graficosVisibles.map(function (x) { return x.trim().toLowerCase(); })
+      : null;
+
     var m = {};
     Object.keys(progreso).sort().forEach(function (k) {
       var pr = progreso[k]; if (!pr.pesos) return;
@@ -2120,10 +2828,15 @@
       recorrer(e, function (x, path) {
         var r = pr.pesos[path], kg = r ? numero(r.kg) : null;
         if (kg === null || !x.nombre) return;
+        var nom = x.nombre.trim();
+        var vk = nom.toLowerCase();
+        if (filtroCliente && filtroCliente.indexOf(vk) < 0) return;
+
         var fam = (x.familia || "").trim().toLowerCase();
-        if (familiasDeseadas.indexOf(fam) < 0) return;
-        
-        var nom = x.nombre.trim(), fk = fam, vk = nom.toLowerCase();
+        if (!filtroCliente && familiasDeseadas.indexOf(fam) < 0) return;
+        if (!fam) fam = "otros";
+
+        var fk = fam;
         var famNombreReal = fam.toUpperCase();
         var f = m[fk] = m[fk] || { n: famNombreReal, v: {} };
         var v = f.v[vk] = f.v[vk] || { n: nom, l: [] }, u = v.l[v.l.length - 1];
@@ -2149,7 +2862,7 @@
     s.hidden = !fams.length;
     function dib() {
       var f = pe[s.value], cont = $("pgVar"); cont.textContent = "";
-      if (!f) { $("pgPeso").innerHTML = '<p class="vacio">Todavía no hay pesos registrados en las familias permitidas.</p>'; return; }
+      if (!f) { $("pgPeso").innerHTML = '<p class="vacio">Todavía no hay pesos registrados disponibles para mostrar.</p>'; return; }
       var vs = Object.keys(f.v).map(function (k) { return f.v[k]; }).sort(function (a, b) { return b.l.length - a.l.length; });
       vs.forEach(function (v, i) { v.ci = i; v.on = i < 5; });
       function pintar() { $("pgPeso").innerHTML = svgLineas(vs.filter(function (v) { return v.on; })); }
