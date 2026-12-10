@@ -2204,6 +2204,31 @@ var DATOS = {
       "nombre": "Landmine front squat",
       "familia": "SENTADILLA",
       "video": "https://youtu.be/oRVwUtJXLIQ"
+    },
+    {
+      "nombre": "Peso muerto asimétrico con mancuernas",
+      "familia": "PESO MUERTO",
+      "video": "https://youtu.be/k_cxW4175P0"
+    },
+    {
+      "nombre": "Peso muerto rumano con mancuernas",
+      "familia": "PESO MUERTO",
+      "video": "https://www.youtube.com/shorts/3u9M3nh0C0g?feature=share"
+    },
+    {
+      "nombre": "Peso muerto unilateral con mancuernas",
+      "familia": "PESO MUERTO",
+      "video": "https://www.youtube.com/shorts/flSBJdyD_8c?feature=share"
+    },
+    {
+      "nombre": "Sentadilla lateral landmine",
+      "familia": "SENTADILLA",
+      "video": "https://youtu.be/bmn_A_xLWKA"
+    },
+    {
+      "nombre": "Hip thrust con mancuerna",
+      "familia": "HIP THRUST",
+      "video": "https://youtu.be/_DUsaQwJioc"
     }
   ]
 };
