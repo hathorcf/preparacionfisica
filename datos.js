@@ -1110,16 +1110,19 @@ var DATOS = {
                 {
                   "nombre": "Peso muerto rumano con barra",
                   "detalle": "4x2",
+                  "video": "https://www.youtube.com/shorts/9z6AYqXkBbY?feature=share",
                   "familia": "PESO MUERTO"
                 },
                 {
                   "nombre": "Saltos horizontales",
                   "detalle": "x6",
+                  "video": "https://www.youtube.com/shorts/kBVDrTVteqY?feature=share",
                   "familia": "PLIOMETRÍA"
                 },
                 {
                   "nombre": "Puente glúteo drop catch",
                   "detalle": "x4/lado",
+                  "video": "https://www.youtube.com/shorts/B-HCm0m8JR4?feature=share",
                   "familia": "EXCÉNTRICO"
                 },
                 {
@@ -1144,17 +1147,21 @@ var DATOS = {
                 {
                   "nombre": "Hexagonal drop catch",
                   "detalle": "x6",
+                  "video": "https://www.youtube.com/shorts/UVnZA5RkYD0?feature=share",
                   "familia": "EXCÉNTRICO"
                 },
                 {
                   "nombre": "Deadbug con mancuernas",
-                  "detalle": "x10/lado"
+                  "detalle": "x10/lado",
+                  "video": "https://www.youtube.com/shorts/VAVrsPX9GHY?feature=share",
+                  "familia": "CORE"
                 }
               ]
             },
             {
               "nombre": "Rotaciones en polea",
               "detalle": "3x10/lado",
+              "video": "https://www.youtube.com/shorts/xtPaToKA7EE?feature=share",
               "familia": "CORE"
             },
             {
