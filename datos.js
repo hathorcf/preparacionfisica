@@ -173,7 +173,7 @@ var DATOS = {
               "detalle": "3 series",
               "ejercicios": [
                 {
-                  "nombre": "Hip thrust con barra y pausa abajo",
+                  "nombre": "Hip thrust con pausa",
                   "detalle": "x4",
                   "video": "https://www.youtube.com/shorts/9xJHFG11Sj8?feature=share",
                   "familia": "HIP THRUST"
@@ -320,7 +320,7 @@ var DATOS = {
               "detalle": "3 series",
               "ejercicios": [
                 {
-                  "nombre": "Sentadilla con pausa",
+                  "nombre": "Back squat con pausa",
                   "detalle": "x4",
                   "video": "https://youtube.com/shorts/7_JEt_f1jFI?si=9ZU-cyFons571fjg",
                   "familia": "SENTADILLA"
@@ -350,7 +350,7 @@ var DATOS = {
               "detalle": "3 series",
               "ejercicios": [
                 {
-                  "nombre": "Peso muerto convencional",
+                  "nombre": "Peso muerto convencional con barra",
                   "detalle": "x4",
                   "video": "https://youtube.com/shorts/4He_PO_ppKI?si=bhOpXT_XcRJkTtQF",
                   "familia": "PESO MUERTO"
@@ -396,7 +396,7 @@ var DATOS = {
               "detalle": "3 series",
               "ejercicios": [
                 {
-                  "nombre": "Sentadilla frontal con pausa",
+                  "nombre": "Front squat con pausa",
                   "detalle": "x4",
                   "video": "https://youtube.com/shorts/P-AQdeZkJYY?si=PaSpqyHguxrTd_O6",
                   "familia": "SENTADILLA"
@@ -626,7 +626,7 @@ var DATOS = {
               "detalle": "3 series",
               "ejercicios": [
                 {
-                  "nombre": "Sentadilla trasera",
+                  "nombre": "Back squat con barra",
                   "detalle": "x6",
                   "familia": "SENTADILLA"
                 },
@@ -696,7 +696,7 @@ var DATOS = {
               "detalle": "3 series",
               "ejercicios": [
                 {
-                  "nombre": "Sentadilla trasera",
+                  "nombre": "Back squat con barra",
                   "detalle": "4x2",
                   "familia": "SENTADILLA"
                 },
@@ -786,7 +786,7 @@ var DATOS = {
               "detalle": "3 series",
               "ejercicios": [
                 {
-                  "nombre": "Press banca",
+                  "nombre": "Press banca con barra",
                   "detalle": "x6",
                   "video": "https://youtube.com/shorts/HzkHpIIo4IA?si=3Mvj4CUKPKtBXTFJ",
                   "familia": "PRESS BANCA"
@@ -874,7 +874,7 @@ var DATOS = {
               "detalle": "3 series",
               "ejercicios": [
                 {
-                  "nombre": "Front squat",
+                  "nombre": "Front squat con barra",
                   "detalle": "x6",
                   "familia": "SENTADILLA"
                 },
@@ -904,7 +904,7 @@ var DATOS = {
               "detalle": "3 series",
               "ejercicios": [
                 {
-                  "nombre": "Peso muerto convencional",
+                  "nombre": "Peso muerto convencional con barra",
                   "detalle": "x6",
                   "video": "https://youtube.com/shorts/4He_PO_ppKI?si=bhOpXT_XcRJkTtQF",
                   "familia": "PESO MUERTO"
@@ -1023,7 +1023,7 @@ var DATOS = {
               "detalle": "3 series",
               "ejercicios": [
                 {
-                  "nombre": "Press banca",
+                  "nombre": "Press banca con barra",
                   "detalle": "4x2",
                   "video": "https://youtube.com/shorts/HzkHpIIo4IA?si=3Mvj4CUKPKtBXTFJ",
                   "familia": "PRESS BANCA"
@@ -1094,7 +1094,7 @@ var DATOS = {
               "detalle": "3 series",
               "ejercicios": [
                 {
-                  "nombre": "Peso muerto rumano",
+                  "nombre": "Peso muerto rumano con barra",
                   "detalle": "4x2",
                   "familia": "PESO MUERTO"
                 },
@@ -1159,7 +1159,7 @@ var DATOS = {
               "detalle": "3 series",
               "ejercicios": [
                 {
-                  "nombre": "Press banca",
+                  "nombre": "Press banca con barra",
                   "detalle": "4x2",
                   "video": "https://youtube.com/shorts/HzkHpIIo4IA?si=3Mvj4CUKPKtBXTFJ",
                   "familia": "PRESS BANCA"
@@ -1444,7 +1444,7 @@ var DATOS = {
               "detalle": "3 series",
               "ejercicios": [
                 {
-                  "nombre": "Press banca",
+                  "nombre": "Press banca con barra",
                   "detalle": "x6",
                   "video": "https://youtube.com/shorts/HzkHpIIo4IA?si=3Mvj4CUKPKtBXTFJ",
                   "familia": "Empuje"
@@ -1544,5 +1544,606 @@ var DATOS = {
   "firebase": {
     "projectId": "entrenamietos-404a1",
     "apiKey": "AIzaSyBRAMR4TLKJqAcmDSexehpg2wj1LDxM-Xc"
-  }
+  },
+  "familias": [
+    "SENTADILLA",
+    "PESO MUERTO",
+    "HIP THRUST",
+    "PRESS BANCA",
+    "PRESS MILITAR",
+    "REMO",
+    "DOMINADAS",
+    "HALTEROFILIA",
+    "CORE",
+    "PLIOMETRÍA",
+    "ISOMÉTRICO",
+    "EXCÉNTRICO"
+  ],
+  "biblioteca": [
+    {
+      "nombre": "Salto al cajón desde sentado",
+      "familia": "PLIOMETRÍA",
+      "video": "https://youtu.be/64OAo8kINPQ"
+    },
+    {
+      "nombre": "Power clean con pausa en tibia",
+      "familia": "HALTEROFILIA",
+      "video": "https://youtube.com/shorts/e9ABzaEkWi8?si=OjRaCSjRcZpLWiPm"
+    },
+    {
+      "nombre": "Deadbug isométrico con fitball",
+      "familia": "CORE",
+      "video": "https://youtu.be/4XDuP3L_2Q4"
+    },
+    {
+      "nombre": "Peso muerto unilateral en landmine",
+      "familia": "PESO MUERTO",
+      "video": "https://youtu.be/DAl7YiMe8DM"
+    },
+    {
+      "nombre": "Saltos horizontales",
+      "familia": "PLIOMETRÍA",
+      "video": ""
+    },
+    {
+      "nombre": "Femoral isométrico en banco",
+      "familia": "ISOMÉTRICO",
+      "video": "https://www.youtube.com/shorts/ay0KSLRCvoc?feature=share"
+    },
+    {
+      "nombre": "Landmine twist en caballero",
+      "familia": "CORE",
+      "video": ""
+    },
+    {
+      "nombre": "Cinta de correr",
+      "familia": "CARDIO",
+      "video": ""
+    },
+    {
+      "nombre": "Press banca con pausa",
+      "familia": "PRESS BANCA",
+      "video": "https://www.youtube.com/shorts/YHtd4XKsd7I?feature=share"
+    },
+    {
+      "nombre": "Empuje balístico con barra",
+      "familia": "PLIOMETRÍA",
+      "video": "https://www.youtube.com/shorts/pZ37oadcV2w?feature=share"
+    },
+    {
+      "nombre": "Lanzamiento de balón medicinal frontal",
+      "familia": "PLIOMETRÍA",
+      "video": "https://youtube.com/shorts/PH0HKU36zpY?si=htS7o40rhulirPaA"
+    },
+    {
+      "nombre": "Remoergómetro",
+      "familia": "CARDIO",
+      "video": ""
+    },
+    {
+      "nombre": "Remo pendlay",
+      "familia": "REMO",
+      "video": "https://youtu.be/1zT1iugHBvo"
+    },
+    {
+      "nombre": "Remo invertido balístico",
+      "familia": "PLIOMETRÍA",
+      "video": "https://www.youtube.com/shorts/2TvD67YT6To?feature=share"
+    },
+    {
+      "nombre": "Lanzamiento de balón medicinal lateral",
+      "familia": "PLIOMETRÍA",
+      "video": "https://youtube.com/shorts/02c2YLgF8iE?si=fpwVO8FDcqpRigDZ"
+    },
+    {
+      "nombre": "Hang power snatch",
+      "familia": "HALTEROFILIA",
+      "video": "https://youtu.be/z1j2QMBJF6c"
+    },
+    {
+      "nombre": "Elevación lateral isométrica",
+      "familia": "ISOMÉTRICO",
+      "video": ""
+    },
+    {
+      "nombre": "Hip thrust con pausa",
+      "familia": "HIP THRUST",
+      "video": "https://www.youtube.com/shorts/9xJHFG11Sj8?feature=share"
+    },
+    {
+      "nombre": "Sprint máximo airbike",
+      "familia": "CARDIO",
+      "video": ""
+    },
+    {
+      "nombre": "Hang power clean",
+      "familia": "HALTEROFILIA",
+      "video": "https://www.youtube.com/shorts/7KMYH9gyeEM?feature=share"
+    },
+    {
+      "nombre": "Russian twist",
+      "familia": "CORE",
+      "video": ""
+    },
+    {
+      "nombre": "Saltos verticales asistidos con goma",
+      "familia": "PLIOMETRÍA",
+      "video": "https://www.youtube.com/shorts/Y4iU5j2VQBE?feature=share"
+    },
+    {
+      "nombre": "Goblet pistol squat",
+      "familia": "",
+      "video": "https://www.youtube.com/shorts/zWCs8-f-3Ks?feature=share"
+    },
+    {
+      "nombre": "Plancha moviendo kettlebell",
+      "familia": "CORE",
+      "video": "https://www.youtube.com/shorts/odo0h50hfwY?feature=share"
+    },
+    {
+      "nombre": "Máquina de cuádriceps unilateral isométrica",
+      "familia": "ISOMÉTRICO",
+      "video": "https://www.youtube.com/shorts/HQwNFQENCLA?feature=share"
+    },
+    {
+      "nombre": "Intervalos máximos airbike",
+      "familia": "CORE",
+      "video": ""
+    },
+    {
+      "nombre": "Press inclinado con mancuernas y pausa",
+      "familia": "",
+      "video": ""
+    },
+    {
+      "nombre": "Flexiones isométricas a 90º",
+      "familia": "ISOMÉTRICO",
+      "video": "https://www.youtube.com/shorts/nZ3ikpE-djc?feature=share"
+    },
+    {
+      "nombre": "Remo bird dog en banco",
+      "familia": "",
+      "video": "https://www.youtube.com/shorts/Xnccgl4FaRI?feature=share"
+    },
+    {
+      "nombre": "Press hombro boca abajo",
+      "familia": "",
+      "video": "https://youtu.be/ujnlXhIMcKc"
+    },
+    {
+      "nombre": "Dominadas",
+      "familia": "DOMINADAS",
+      "video": ""
+    },
+    {
+      "nombre": "Remo invertido isométrico",
+      "familia": "PLIOMETRÍA",
+      "video": "https://www.youtube.com/shorts/w4SEzz_FTrw?feature=share"
+    },
+    {
+      "nombre": "Press militar con barra",
+      "familia": "PRESS MILITAR",
+      "video": ""
+    },
+    {
+      "nombre": "Floor slam con balón medicinal",
+      "familia": "PLIOMETRÍA",
+      "video": "https://www.youtube.com/shorts/Ie8TJwDue40?feature=share"
+    },
+    {
+      "nombre": "Hang muscle snatch + push press",
+      "familia": "HALTEROFILIA",
+      "video": "https://youtu.be/XvSeutUEydo"
+    },
+    {
+      "nombre": "Back squat con pausa",
+      "familia": "SENTADILLA",
+      "video": "https://youtube.com/shorts/7_JEt_f1jFI?si=9ZU-cyFons571fjg"
+    },
+    {
+      "nombre": "Sentadilla pistol desde banco",
+      "familia": "",
+      "video": "https://youtube.com/shorts/TEYYLes8I78?si=wubXSJsy7dxEmFbW"
+    },
+    {
+      "nombre": "Toes to bar",
+      "familia": "CORE",
+      "video": "https://youtube.com/shorts/0oKdbxDBbYc?si=VYOB1ihSJPG-qTwT"
+    },
+    {
+      "nombre": "Peso muerto convencional con barra",
+      "familia": "PESO MUERTO",
+      "video": "https://youtube.com/shorts/4He_PO_ppKI?si=bhOpXT_XcRJkTtQF"
+    },
+    {
+      "nombre": "Salto horizontal unilateral",
+      "familia": "PLIOMETRÍA",
+      "video": "https://youtube.com/shorts/OBmP9ZIZs7g?si=jjmFc3c0gaq9B0Gu"
+    },
+    {
+      "nombre": "Landmine twist",
+      "familia": "Core",
+      "video": "https://youtube.com/shorts/-iEsKYDdi0E?si=J2N1ubfHzHU5ZQjx"
+    },
+    {
+      "nombre": "Front squat con pausa",
+      "familia": "SENTADILLA",
+      "video": "https://youtube.com/shorts/P-AQdeZkJYY?si=PaSpqyHguxrTd_O6"
+    },
+    {
+      "nombre": "Pogos asistidos con goma",
+      "familia": "PLIOMETRÍA",
+      "video": "https://youtube.com/shorts/SmIq7V8WUGs?si=nmimfVxSvO-ZM20s"
+    },
+    {
+      "nombre": "Zancada isométrica con mancuernas",
+      "familia": "ISOMÉTRICO",
+      "video": "https://youtube.com/shorts/Gl2Rsn-gJYQ?si=DSOWnlLUKMZf7vyi"
+    },
+    {
+      "nombre": "Sprint airbike",
+      "familia": "PLIOMETRÍA",
+      "video": ""
+    },
+    {
+      "nombre": "Hang power clean con pausa",
+      "familia": "Olímpicos",
+      "video": "https://youtu.be/xuX2AlIl1zo?si=MGipFw5JO3GFadKo"
+    },
+    {
+      "nombre": "Deadbug con disco",
+      "familia": "CORE",
+      "video": "https://youtube.com/shorts/qwQOTaw-yoI?si=K6b7lSX3pZ-xcuzD"
+    },
+    {
+      "nombre": "Máquina de cuádriceps",
+      "familia": "",
+      "video": ""
+    },
+    {
+      "nombre": "Belt squat",
+      "familia": "",
+      "video": "https://youtube.com/shorts/9fEloOw3hTo?si=ryv82xVEU1wBdOt4"
+    },
+    {
+      "nombre": "Flexiones balísticas sobre discos",
+      "familia": "PLIOMETRÍA",
+      "video": "https://youtube.com/shorts/ypYDcHXSlFw?si=Xktzk8jdlmEZJP2r"
+    },
+    {
+      "nombre": "Clean and press mancuerna",
+      "familia": "",
+      "video": "https://youtube.com/shorts/Vybf1RohRlw?si=dJOUoar2VfupVS3a"
+    },
+    {
+      "nombre": "Ball slam",
+      "familia": "PLIOMETRÍA",
+      "video": "https://youtube.com/shorts/reIpHeafMuc?si=krg1ULWzmw-Cb9ZK"
+    },
+    {
+      "nombre": "Ángel boca abajo en colchoneta",
+      "familia": "",
+      "video": ""
+    },
+    {
+      "nombre": "Press inclinado con mancuernas (y pausa)",
+      "familia": "",
+      "video": ""
+    },
+    {
+      "nombre": "Snatch con mancuerna",
+      "familia": "Empuje",
+      "video": "https://youtu.be/xA_DpewzL7c?si=-VswuGCnzrUbli1t"
+    },
+    {
+      "nombre": "Dominadas agarre prono",
+      "familia": "DOMINADAS",
+      "video": ""
+    },
+    {
+      "nombre": "Push jerk landmine",
+      "familia": "",
+      "video": "https://youtube.com/shorts/Et-M3yJin7Q?si=r_bZ-NKRhlZnP1_A"
+    },
+    {
+      "nombre": "Bíceps en barra z",
+      "familia": "",
+      "video": ""
+    },
+    {
+      "nombre": "Tríceps en polea con cuerdas",
+      "familia": "",
+      "video": ""
+    },
+    {
+      "nombre": "Back squat con barra",
+      "familia": "SENTADILLA",
+      "video": "https://www.youtube.com/shorts/goIR8GJ0QuA?feature=share"
+    },
+    {
+      "nombre": "Drop jump + 2 saltos horizontales",
+      "familia": "Pliometría",
+      "video": "https://youtube.com/shorts/oTzM1xerX8Q?si=nkbjWq1GEX-x6gT3"
+    },
+    {
+      "nombre": "Hip thrust con barra",
+      "familia": "HIP THRUST",
+      "video": "https://youtube.com/shorts/rVMsqygXtG4?si=D_8fGlzDqQrKdsr3"
+    },
+    {
+      "nombre": "ABS completos con disco",
+      "familia": "CORE",
+      "video": "https://www.youtube.com/shorts/zEuaVsqJFcA?feature=share"
+    },
+    {
+      "nombre": "Salto al cajón",
+      "familia": "PLIOMETRÍA",
+      "video": "x6"
+    },
+    {
+      "nombre": "Femoral isométrico con fitball",
+      "familia": "",
+      "video": "https://youtu.be/IVxsq-0GqhU"
+    },
+    {
+      "nombre": "Press banca con barra",
+      "familia": "PRESS BANCA",
+      "video": "https://youtube.com/shorts/HzkHpIIo4IA?si=3Mvj4CUKPKtBXTFJ"
+    },
+    {
+      "nombre": "Press militar boca abajo isométrico",
+      "familia": "ISOMÉTRICO",
+      "video": ""
+    },
+    {
+      "nombre": "Snatch balance",
+      "familia": "HALTEROFILIA",
+      "video": "https://youtu.be/u_5v9C6b1m4"
+    },
+    {
+      "nombre": "Front squat con barra",
+      "familia": "SENTADILLA",
+      "video": "https://www.youtube.com/shorts/QRaZFun3wW0?feature=share"
+    },
+    {
+      "nombre": "Squat jerk",
+      "familia": "HALTEROFILIA",
+      "video": "https://www.youtube.com/shorts/aDIOCi2fuI0?feature=share"
+    },
+    {
+      "nombre": "Zancada drop catch",
+      "familia": "EXCÉNTRICO",
+      "video": "https://youtu.be/LUY0VJ3XVtA"
+    },
+    {
+      "nombre": "Empuje de trineo",
+      "familia": "PLIOMETRÍA",
+      "video": ""
+    },
+    {
+      "nombre": "Curl nórdico",
+      "familia": "EXCÉNTRICO",
+      "video": "https://www.youtube.com/shorts/GzxNzNRy9T0?feature=share"
+    },
+    {
+      "nombre": "Press pallof jerk",
+      "familia": "Core",
+      "video": "https://youtube.com/shorts/5B2viiO9xgg?si=fqr69tvs8GY1hnyD"
+    },
+    {
+      "nombre": "Hang snatch",
+      "familia": "HALTEROFILIA",
+      "video": "https://youtu.be/Bo9dza4AD9Q"
+    },
+    {
+      "nombre": "Press inclinado con mancuernas",
+      "familia": "PRESS BANCA",
+      "video": ""
+    },
+    {
+      "nombre": "Flexiones drop",
+      "familia": "Excéntrico",
+      "video": "https://youtube.com/shorts/vzNdwxM_REA?si=0K4Ftus0hDsVvftK"
+    },
+    {
+      "nombre": "Remo invertido drop catch",
+      "familia": "EXCÉNTRICO",
+      "video": "https://www.youtube.com/shorts/MqmxywNVDjo?feature=share"
+    },
+    {
+      "nombre": "Remo birddog banco",
+      "familia": "REMO",
+      "video": "https://youtube.com/shorts/p7UbGdv49Vc?si=9eVnK0oBZjlVRp-M"
+    },
+    {
+      "nombre": "Airbike",
+      "familia": "Cardio",
+      "video": ""
+    },
+    {
+      "nombre": "Push press barra",
+      "familia": "HALTEROFILIA",
+      "video": ""
+    },
+    {
+      "nombre": "Ángel boca abajo en Y",
+      "familia": "ISOMÉTRICO",
+      "video": ""
+    },
+    {
+      "nombre": "Remo gironda",
+      "familia": "",
+      "video": ""
+    },
+    {
+      "nombre": "Pullover en polea",
+      "familia": "",
+      "video": ""
+    },
+    {
+      "nombre": "Peso muerto rumano con barra",
+      "familia": "PESO MUERTO",
+      "video": "https://www.youtube.com/shorts/9z6AYqXkBbY?feature=share"
+    },
+    {
+      "nombre": "Puente glúteo en banco drop catch",
+      "familia": "EXCÉNTRICO",
+      "video": ""
+    },
+    {
+      "nombre": "Sentadilla en hexagonal",
+      "familia": "SENTADILLA",
+      "video": "https://youtube.com/shorts/JfhNkNz59lI?si=sw2BjajrflQXCp0_"
+    },
+    {
+      "nombre": "Saltos cargados drop catch",
+      "familia": "EXCÉNTRICO",
+      "video": ""
+    },
+    {
+      "nombre": "Deadbug con mancuernas",
+      "familia": "",
+      "video": ""
+    },
+    {
+      "nombre": "Rotaciones en polea",
+      "familia": "CORE",
+      "video": ""
+    },
+    {
+      "nombre": "Remo gorila con kettlebell",
+      "familia": "REMO",
+      "video": ""
+    },
+    {
+      "nombre": "Press militar unilateral landmine",
+      "familia": "PRESS MILITAR",
+      "video": ""
+    },
+    {
+      "nombre": "Dominadas isométricas",
+      "familia": "DOMINADAS",
+      "video": ""
+    },
+    {
+      "nombre": "Extensión torácica sobre foam roller",
+      "familia": "Movilidad",
+      "video": "https://youtu.be/3jB90WP7HjQ"
+    },
+    {
+      "nombre": "Libro abierto",
+      "familia": "Movilidad",
+      "video": "https://www.youtube.com/shorts/cncdlzYmbxg?feature=share"
+    },
+    {
+      "nombre": "Thread the needle",
+      "familia": "Movilidad",
+      "video": "https://www.youtube.com/shorts/h6_v-dZGLjY?feature=share"
+    },
+    {
+      "nombre": "Gato/camello",
+      "familia": "Movilidad",
+      "video": "https://youtu.be/ZiC_9Yp5A68"
+    },
+    {
+      "nombre": "Retracción cervical",
+      "familia": "Movilidad",
+      "video": "https://youtu.be/fcMWc-9Hijw"
+    },
+    {
+      "nombre": "Flexión-extensión cervical",
+      "familia": "Movilidad",
+      "video": ""
+    },
+    {
+      "nombre": "Rotación cervical",
+      "familia": "Movilidad",
+      "video": ""
+    },
+    {
+      "nombre": "Remo en polea baja",
+      "familia": "Espalda",
+      "video": "https://www.youtube.com/shorts/T_EChQwqWdc?feature=share"
+    },
+    {
+      "nombre": "Rotación externa con goma",
+      "familia": "Hombro",
+      "video": "https://youtu.be/wQdfeB80fqo"
+    },
+    {
+      "nombre": "Face pull en posición de caballero",
+      "familia": "Hombro",
+      "video": "https://www.youtube.com/shorts/I41wK3wTZlo?feature=share"
+    },
+    {
+      "nombre": "Prono Y-T-W",
+      "familia": "Hombro",
+      "video": "https://www.youtube.com/shorts/hZYrNpk-Glo?feature=share"
+    },
+    {
+      "nombre": "Puente de cuello isométrico",
+      "familia": "Espalda",
+      "video": "https://www.youtube.com/shorts/ab_CyIDo1yE?feature=share"
+    },
+    {
+      "nombre": "Pectoral mayor",
+      "familia": "Estiramiento",
+      "video": "https://www.youtube.com/shorts/tYzta3hjk1I?feature=share"
+    },
+    {
+      "nombre": "Pectoral menor",
+      "familia": "Estiramiento",
+      "video": "https://www.youtube.com/shorts/F0BS9mB1eN0?feature=share"
+    },
+    {
+      "nombre": "Dorsal ancho",
+      "familia": "Estiramiento",
+      "video": "https://www.youtube.com/shorts/YaUmyBHs-9A?feature=share"
+    },
+    {
+      "nombre": "Estiramientos cervicales",
+      "familia": "Estiramientos",
+      "video": "https://youtu.be/stQ4yI44Law"
+    },
+    {
+      "nombre": "Step up con barra",
+      "familia": "Isquio",
+      "video": "https://youtube.com/shorts/AS5A0jk9SrA?si=77bkKcypFkX7TI-J"
+    },
+    {
+      "nombre": "Drop jump + 3 saltos verticales",
+      "familia": "Pliometría",
+      "video": "https://youtube.com/shorts/kZSqQtL0l-Y?si=PdgF1PrANUGpUt-t"
+    },
+    {
+      "nombre": "Remo-press polea",
+      "familia": "Tracción",
+      "video": "https://youtube.com/shorts/l6_bp6Bsfgs?si=k9TMtTLcrze9OKBt"
+    },
+    {
+      "nombre": "Jalón al pecho cerrado isométrico",
+      "familia": "Tracción",
+      "video": "https://youtube.com/shorts/Izif88851NM?si=cU6Av6uvbC9u-HoF"
+    },
+    {
+      "nombre": "Push press landmine unilateral",
+      "familia": "Empuje",
+      "video": "https://youtube.com/shorts/kmAo1GxDJ6g?si=juq2hkZo3Oyc74lu"
+    },
+    {
+      "nombre": "Medicinal ball slam",
+      "familia": "Empuje",
+      "video": "https://youtube.com/shorts/reIpHeafMuc?si=UG6a3gl16q2mgFCt"
+    },
+    {
+      "nombre": "Press militar sentado mancuernas",
+      "familia": "Empuje",
+      "video": "https://youtube.com/shorts/R0f2Of6Sl2A?si=XGvGDB8t_khdj-Rx"
+    },
+    {
+      "nombre": "Flexiones asistidas con goma",
+      "familia": "Empuje",
+      "video": "https://youtube.com/shorts/k0kdexV6wNU?si=Ot7VqcrrnD-B1nhP"
+    }
+  ]
 };
