@@ -802,6 +802,7 @@ var DATOS = {
                 {
                   "nombre": "Press militar boca abajo isométrico",
                   "detalle": "x30s",
+                  "video": "https://www.youtube.com/shorts/ghhvJFO9KQk?feature=share",
                   "familia": "ISOMÉTRICO"
                 },
                 {
