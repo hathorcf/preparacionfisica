@@ -700,12 +700,13 @@ var DATOS = {
                 {
                   "nombre": "Back squat con barra",
                   "detalle": "4x2",
+                  "video": "https://www.youtube.com/shorts/goIR8GJ0QuA?feature=share",
                   "familia": "SENTADILLA"
                 },
                 {
                   "nombre": "Salto al cajón",
-                  "detalle": "https://www.youtube.com/shorts/8LstYuM2UoM?feature=share",
-                  "video": "x6",
+                  "detalle": "x6",
+                  "video": "https://www.youtube.com/shorts/Usg0DmCPxmM?feature=share",
                   "familia": "PLIOMETRÍA"
                 },
                 {
