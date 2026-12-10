@@ -302,7 +302,7 @@ var DATOS = {
               "detalle": "4 series",
               "ejercicios": [
                 {
-                  "nombre": "Hang muscle snatch + push press",
+                  "nombre": "Hang muscle snatch",
                   "detalle": "3+3",
                   "video": "https://youtu.be/XvSeutUEydo",
                   "familia": "HALTEROFILIA"
@@ -957,7 +957,7 @@ var DATOS = {
                   "familia": "HALTEROFILIA"
                 },
                 {
-                  "nombre": "Hang muscle snatch + push press",
+                  "nombre": "Hang muscle snatch",
                   "detalle": "x2 + x2",
                   "video": "https://youtu.be/XvSeutUEydo",
                   "familia": "HALTEROFILIA"
@@ -1005,7 +1005,7 @@ var DATOS = {
                   "familia": "EXCÉNTRICO"
                 },
                 {
-                  "nombre": "Remo birddog banco",
+                  "nombre": "Remo birddog",
                   "detalle": "x6/lado",
                   "video": "https://youtube.com/shorts/p7UbGdv49Vc?si=9eVnK0oBZjlVRp-M",
                   "familia": "REMO"
@@ -1188,7 +1188,7 @@ var DATOS = {
               "detalle": "3 series",
               "ejercicios": [
                 {
-                  "nombre": "Dominadas isométricas",
+                  "nombre": "Dominadas isométricas a 90º",
                   "detalle": "x30s",
                   "familia": "DOMINADAS"
                 },
@@ -1523,7 +1523,7 @@ var DATOS = {
                   "familia": "Empuje"
                 },
                 {
-                  "nombre": "Remo birddog banco",
+                  "nombre": "Remo birddog",
                   "detalle": "x6/lado",
                   "video": "https://youtube.com/shorts/p7UbGdv49Vc?si=9eVnK0oBZjlVRp-M",
                   "familia": "Tracción"
@@ -1702,7 +1702,7 @@ var DATOS = {
     },
     {
       "nombre": "Remo bird dog en banco",
-      "familia": "",
+      "familia": "REMO",
       "video": "https://www.youtube.com/shorts/Xnccgl4FaRI?feature=share"
     },
     {
@@ -1713,7 +1713,7 @@ var DATOS = {
     {
       "nombre": "Dominadas",
       "familia": "DOMINADAS",
-      "video": ""
+      "video": "https://www.youtube.com/shorts/MPbRERVWkbg?feature=share"
     },
     {
       "nombre": "Remo invertido isométrico",
@@ -1723,7 +1723,7 @@ var DATOS = {
     {
       "nombre": "Press militar con barra",
       "familia": "PRESS MILITAR",
-      "video": ""
+      "video": "https://www.youtube.com/shorts/0uye0_9wNiU?feature=share"
     },
     {
       "nombre": "Floor slam con balón medicinal",
@@ -1731,7 +1731,7 @@ var DATOS = {
       "video": "https://www.youtube.com/shorts/Ie8TJwDue40?feature=share"
     },
     {
-      "nombre": "Hang muscle snatch + push press",
+      "nombre": "Hang muscle snatch",
       "familia": "HALTEROFILIA",
       "video": "https://youtu.be/XvSeutUEydo"
     },
@@ -1836,11 +1836,6 @@ var DATOS = {
       "video": "https://youtu.be/xA_DpewzL7c?si=-VswuGCnzrUbli1t"
     },
     {
-      "nombre": "Dominadas agarre prono",
-      "familia": "DOMINADAS",
-      "video": ""
-    },
-    {
       "nombre": "Push jerk landmine",
       "familia": "",
       "video": "https://youtube.com/shorts/Et-M3yJin7Q?si=r_bZ-NKRhlZnP1_A"
@@ -1938,7 +1933,7 @@ var DATOS = {
     {
       "nombre": "Press inclinado con mancuernas",
       "familia": "PRESS BANCA",
-      "video": ""
+      "video": "https://www.youtube.com/shorts/LDEHmb9DpO8?feature=share"
     },
     {
       "nombre": "Flexiones drop",
@@ -1951,7 +1946,7 @@ var DATOS = {
       "video": "https://www.youtube.com/shorts/MqmxywNVDjo?feature=share"
     },
     {
-      "nombre": "Remo birddog banco",
+      "nombre": "Remo birddog",
       "familia": "REMO",
       "video": "https://youtube.com/shorts/p7UbGdv49Vc?si=9eVnK0oBZjlVRp-M"
     },
@@ -1963,7 +1958,7 @@ var DATOS = {
     {
       "nombre": "Push press barra",
       "familia": "HALTEROFILIA",
-      "video": ""
+      "video": "https://www.youtube.com/shorts/XaSIn0cva7w?feature=share"
     },
     {
       "nombre": "Ángel boca abajo en Y",
@@ -1972,7 +1967,7 @@ var DATOS = {
     },
     {
       "nombre": "Remo gironda",
-      "familia": "",
+      "familia": "REMO",
       "video": ""
     },
     {
@@ -2013,17 +2008,17 @@ var DATOS = {
     {
       "nombre": "Remo gorila con kettlebell",
       "familia": "REMO",
-      "video": ""
+      "video": "https://www.youtube.com/shorts/gBDP1Pkkp2A?feature=share"
     },
     {
       "nombre": "Press militar unilateral landmine",
       "familia": "PRESS MILITAR",
-      "video": ""
+      "video": "https://youtu.be/J9rPiLnwj_E"
     },
     {
-      "nombre": "Dominadas isométricas",
+      "nombre": "Dominadas isométricas a 90º",
       "familia": "DOMINADAS",
-      "video": ""
+      "video": "https://www.youtube.com/shorts/dyn0oZ1e13U?feature=share"
     },
     {
       "nombre": "Extensión torácica sobre foam roller",
@@ -2062,7 +2057,7 @@ var DATOS = {
     },
     {
       "nombre": "Remo en polea baja",
-      "familia": "Espalda",
+      "familia": "REMO",
       "video": "https://www.youtube.com/shorts/T_EChQwqWdc?feature=share"
     },
     {
