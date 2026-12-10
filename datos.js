@@ -879,6 +879,7 @@ var DATOS = {
                 {
                   "nombre": "Front squat con barra",
                   "detalle": "x6",
+                  "video": "https://www.youtube.com/shorts/QRaZFun3wW0?feature=share",
                   "familia": "SENTADILLA"
                 },
                 {
@@ -915,6 +916,7 @@ var DATOS = {
                 {
                   "nombre": "Empuje de trineo",
                   "detalle": "2 sprints - 80kg",
+                  "video": "https://www.youtube.com/shorts/i9vC-aPVRA0?feature=share",
                   "familia": "PLIOMETRÍA"
                 },
                 {
