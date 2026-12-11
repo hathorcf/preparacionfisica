@@ -398,6 +398,50 @@
     max-width: calc(100% - 32px); font-weight: 600; z-index: 50;
   }
   #aviso.err { background: var(--err); color: #fff; }
+
+  /* Espacio personal: estilos aislados del entrenador */
+  #shell.client-ui { --client-radius: 16px; }
+  #clientNav { max-width: 1000px; margin: 8px auto 16px; padding: 0 20px; display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:8px; }
+  #clientNav button { min-width:0; min-height:54px; border:1px solid var(--line); background:var(--card); border-radius:12px; padding:10px 6px; font-weight:700; white-space:normal; line-height:1.25; }
+  #clientNav button[aria-current="page"] { background:var(--accent); color:var(--accent-ink); border-color:var(--accent); }
+  #clientNav .nav-icon { display:block; font-size:1.2rem; margin-bottom:4px; }
+  .client-hero { background:#0f1c24; color:#f4f5f0; border-radius:20px; padding:clamp(20px,4vw,36px); margin-bottom:16px; overflow-wrap:anywhere; }
+  .client-hero h2 { font-size:clamp(1.7rem,5vw,2.7rem); margin:8px 0; }
+  .client-kicker { color:#ffd23f; font-size:.8rem; font-weight:800; letter-spacing:.08em; text-transform:uppercase; }
+  .client-hero .btn { background:#ffd23f; color:#0f1c24; margin-top:10px; min-height:46px; }
+  .client-stats { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; margin:16px 0; }
+  .client-card { min-width:0; border:1px solid var(--line); background:var(--card); border-radius:16px; padding:clamp(12px,2vw,20px); overflow-wrap:anywhere; }
+  .client-card strong { display:block; font-size:clamp(1.5rem,4vw,2.2rem); color:var(--accent); line-height:1.2; }
+  .client-card p { margin:6px 0; color:var(--muted); }
+  .client-meter { height:10px; width:100%; border:0; border-radius:10px; accent-color:var(--accent); }
+  .client-ui #vistaCal .panel { position:static; border-radius:16px; }
+  .client-ui #vistaCal .ejercicios > li { background:var(--chalk); border:1px solid var(--line); border-radius:12px; padding:14px; margin:10px 0; }
+  .client-ui #vistaCal .ejercicios > li.hecho { border-color:var(--accent); }
+  .client-ui #vistaCal .ejercicios > li > div, .client-ui .peso-f > * { min-width:0; }
+  .client-ui #vistaCal .ejercicios > li.item { grid-template-columns:24px minmax(0,1fr); gap:10px; }
+  .client-ui #vistaCal .nom { font-size:1.06rem; }
+  .client-ui #vistaCal .cal-head { flex-wrap:wrap; gap:8px; }
+  .client-ui #vistaCal .day { overflow:visible; min-height:44px; }
+  .client-ui #vistaCal .day .n { white-space:normal; padding:0; }
+  .client-ui #vistaCal .day.planned { border-bottom:3px solid var(--accent); }
+  .client-ui #vistaCal .day.sel { border:2px solid var(--accent); }
+  .client-ui.training-only #calCols { grid-template-columns:minmax(0,1fr); }
+  .client-ui.training-only #calCols > section { display:none; }
+  .client-ui #btnProg { display:none; }
+  #clientLegend { color:var(--muted); font-size:.82rem; margin:8px 0; }
+  #dlgProg svg { max-width:100%; height:auto; }
+  @media(max-width:560px) {
+    #clientNav { padding:0 12px; gap:5px; }
+    #clientNav button { font-size:.76rem; padding:8px 3px; }
+    .client-stats { grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; }
+    .client-stats .client-card:last-child { grid-column:1/-1; }
+    .client-ui #vistaCal .panel { padding:12px; }
+    .client-ui #vistaCal .ejercicios > li { padding:10px; }
+    .client-ui .peso-f { grid-template-columns:minmax(0,1fr); }
+    .client-ui .btn { white-space:normal; }
+    .login-box h1, .login-box h1 span { white-space:normal; overflow-wrap:anywhere; }
+  }
+  @media print { #clientNav, #vistaInicio { display:none!important; } }
 </style>
 </head>
 <body>
@@ -440,6 +484,13 @@
     <button class="btn ghost" id="navProgCliente" type="button">Progreso del cliente</button>
   </nav>
 
+  <nav id="clientNav" aria-label="Mi espacio" hidden>
+    <button type="button" id="cnInicio"><span class="nav-icon" aria-hidden="true">⌂</span>Inicio</button>
+    <button type="button" id="cnEntreno"><span class="nav-icon" aria-hidden="true">▤</span>Mi entrenamiento</button>
+    <button type="button" id="cnProgreso"><span class="nav-icon" aria-hidden="true">↗</span>Mi progreso</button>
+    <button type="button" id="cnCalendario"><span class="nav-icon" aria-hidden="true">▦</span>Calendario</button>
+  </nav>
+  <main class="vista" id="vistaInicio" hidden></main>
   <!-- Lista de clientes (entrenador) -->
   <main class="vista" id="vistaClientes" hidden>
     <div class="lista-head">
@@ -493,7 +544,7 @@
             <button type="button" id="next" aria-label="Mes siguiente">›</button>
           </div>
         </div>
-        <div class="grid" id="cal"></div>
+        <div class="grid" id="cal"></div><p id="clientLegend" hidden>Subrayado: entrenamiento · ✓ completado · ½ parcial · gris: descanso</p>
       </section>
       <aside class="panel" id="panel"></aside>
     </div>
@@ -850,6 +901,7 @@
         return r.json();
       })
       .then(function (j) {
+        if (cliente !== c) return;
         if (j && j.fields && j.fields.datos) progreso = JSON.parse(j.fields.datos.stringValue) || {};
         cacheProgresoClientes[idProg(c)] = progreso;
         progCargado = true; cb();
@@ -973,7 +1025,52 @@
     $("adminNav").hidden = true;
   });
 
+  var clientTab = "Inicio";
+  function marcarTab(t) {
+    clientTab = t;
+    ["Inicio","Entreno","Progreso","Calendario"].forEach(function(k) {
+      if(k === t) $("cn"+k).setAttribute("aria-current","page"); else $("cn"+k).removeAttribute("aria-current");
+    });
+    $("shell").classList.toggle("training-only", t === "Entreno" && modo === "cliente");
+  }
+  function pintarInicioCliente() {
+    if(modo !== "cliente" || !cliente) return;
+    var root=$("vistaInicio"); root.textContent="";
+    var now=new Date(), hoy=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+    var hero=el("section","client-hero");
+    hero.appendChild(el("div","client-kicker","Tu espacio de entrenamiento"));
+    hero.appendChild(el("h2",null,"¡Hola, "+cliente.nombre+"!"));
+    var next=null;
+    for(var i=0;i<31;i++) { var d=new Date(hoy.getFullYear(),hoy.getMonth(),hoy.getDate()+i), e=entrenoDe(d); if(e && !e.descanso && estadoDia(d,e)!=="ok") { next={d:d,e:e}; break; } }
+    hero.appendChild(el("p",null,next ? (clave(next.d)===clave(hoy)?"Tu entrenamiento de hoy: ":"Próximo entrenamiento: "+next.d.toLocaleDateString("es-ES",{weekday:"long",day:"numeric",month:"long"})+" · ")+(next.e.titulo||"Entrenamiento") : "No hay sesiones pendientes en los próximos 31 días."));
+    var go=el("button","btn",next?"Ver entrenamiento":"Ver mi calendario"); go.type="button"; go.onclick=function(){ abrirSeccionCliente(next?"Entreno":"Calendario",next&&next.d); }; hero.appendChild(go); root.appendChild(hero);
+    if((cliente.mensaje||"").trim()){var msg=el("section","client-card");msg.appendChild(el("h3",null,"Mensaje de tu entrenador"));msg.appendChild(el("p",null,cliente.mensaje));root.appendChild(msg);}
+    var plan=0,done=0,partial=0,lun=new Date(hoy.getFullYear(),hoy.getMonth(),hoy.getDate()-idxSemana(hoy));
+    for(var j=0;j<7;j++){var day=new Date(lun.getFullYear(),lun.getMonth(),lun.getDate()+j), tr=entrenoDe(day);if(tr&&!tr.descanso){plan++;if(estadoDia(day,tr)==="ok")done++;else if(estadoDia(day,tr)==="parcial")partial++;}}
+    var stats=el("div","client-stats");
+    function card(value,label){var c=el("div","client-card");c.appendChild(el("strong",null,value));c.appendChild(el("p",null,label));stats.appendChild(c);return c;}
+    card(String(plan),"Sesiones previstas esta semana");card(progCargado?String(done):"—","Sesiones completadas");
+    var percent=plan?Math.round(done/plan*100):0, c=card(progCargado&&plan?percent+" %":"—","Objetivo semanal"+(progCargado&&partial?" · "+partial+" en curso":""));
+    if(progCargado&&plan){var bar=el("progress","client-meter");bar.max=100;bar.value=percent;bar.setAttribute("aria-label","Objetivo semanal");c.appendChild(bar);}root.appendChild(stats);
+    var tip=el("section","client-card");tip.appendChild(el("h3",null,"Cada sesión cuenta"));tip.appendChild(el("p",null,"Consulta tu planificación, registra tus cargas y revisa tu evolución desde los accesos superiores."));root.appendChild(tip);
+  }
+  function abrirSeccionCliente(t, fecha) {
+    if(modo!=="cliente")return;
+    if(t==="Progreso"){abrirProgreso();return;}
+    marcarTab(t);
+    if(t==="Inicio"){mostrarVista("inicio");pintarInicioCliente();return;}
+    mostrarVista("cal");
+    if(t==="Entreno") { if(area!=="entreno") cambiarArea("entreno"); var d=fecha||new Date();vista=new Date(d.getFullYear(),d.getMonth(),1);seleccionar(d); }
+    else if(fecha){vista=new Date(fecha.getFullYear(),fecha.getMonth(),1);seleccionar(fecha);}
+    window.scrollTo(0,0);
+  }
+  ["Inicio","Entreno","Progreso","Calendario"].forEach(function(t){$("cn"+t).addEventListener("click",function(){abrirSeccionCliente(t);});});
   function mostrarVista(v) {
+    $("vistaInicio").hidden = v !== "inicio" || modo !== "cliente";
+    $("clientNav").hidden = modo !== "cliente";
+    $("shell").classList.toggle("client-ui", modo === "cliente");
+    $("clientLegend").hidden = modo !== "cliente";
+    if(modo!=="cliente") $("shell").classList.remove("training-only");
     $("vistaClientes").hidden = (v !== "clientes");
     $("vistaBiblioteca").hidden = (v !== "biblioteca");
     $("vistaProgCliente").hidden = (v !== "progCliente");
@@ -1007,6 +1104,7 @@
     $("btnAjustes").hidden = true;
     $("adminNav").hidden = true;
     abrirCalendario();
+    abrirSeccionCliente("Inicio");
   }
 
   function entrarAdmin() {
@@ -1561,7 +1659,7 @@
     cargarProgreso(c, function () {
       if (cliente !== c) return;
       pintarCalendario();
-      if (modo === "cliente") pintarVistaCliente(); else pintarPanel();
+      if (modo === "cliente") { pintarVistaCliente(); pintarInicioCliente(); } else pintarPanel();
     });
   }
 
@@ -1596,6 +1694,7 @@
       var e = entrenoDe(fecha);
       var cls = "day";
       if (e && e.descanso) cls += " rest";
+      if (e && !e.descanso) cls += " planned";
       if (clave(fecha) === hoyK) cls += " today";
       if (clave(fecha) === selK) cls += " sel";
       var b = el("button", cls);
@@ -1653,6 +1752,10 @@
     }
 
     var usa = !!fbConf();
+    var totalItems=(e.ejercicios||[]).length;
+    var resumenItems=el("p","notas");
+    function actualizarItems(){var n=0, q=progDia(false);for(var j=0;j<totalItems;j++)if(q&&q.hechos&&q.hechos[j])n++;resumenItems.textContent=usa&&progCargado?n+" de "+totalItems+" bloques completados":totalItems+" bloques de entrenamiento";}
+    actualizarItems();p.appendChild(resumenItems);
     var ul = el("ul", "ejercicios");
     (e.ejercicios || []).forEach(function (x, i) {
       var li = el("li", usa ? "item" : "");
@@ -1689,6 +1792,7 @@
           var d = progDia(true);
           if (cb.checked) d.hechos[i] = true; else delete d.hechos[i];
           li.classList.toggle("hecho", cb.checked);
+          actualizarItems();
           pintarCalendario();
         });
         li.appendChild(cb);
@@ -2516,6 +2620,7 @@
   }
   function cambiarArea(a) {
     if (a === area) return;
+    if(modo === "cliente" && a === "rehab") marcarTab("Calendario");
     area = a; borrador = null; selR = -1;
     pintarAreas();
     if (a === "rehab") {
@@ -2969,7 +3074,9 @@
     }
     s.onchange = dib; dib();
     $("dlgProg").showModal();
+    if(modo === "cliente") $("cnProgreso").setAttribute("aria-expanded","true");
   }
+  $("dlgProg").addEventListener("close",function(){ $("cnProgreso").setAttribute("aria-expanded","false"); });
   $("btnProg").addEventListener("click", abrirProgreso);
   $("pgCerrar").addEventListener("click", function () { $("dlgProg").close(); });
 
