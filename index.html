@@ -585,6 +585,8 @@
 .sf-week-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;}
 .sf-week-day{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;min-width:0;min-height:76px;padding:5px 1px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);font:inherit;cursor:pointer;}
 .sf-week-day small{font-size:11px;color:var(--muted);}.sf-week-day strong{font-size:17px;}.sf-week-day[aria-pressed=true]{border:2px solid var(--accent);box-shadow:inset 0 0 0 1px var(--accent);}.sf-week-day.sf-today strong{background:var(--tape);color:#17262b;border-radius:50%;min-width:25px;text-align:center;}.sf-week-day .sf-icon,.sf-rest-note .sf-icon{width:18px;height:18px;}.sf-week-day .sf-week-mark{height:20px;display:grid;place-items:center;font-size:14px;}.sf-rest-note{display:flex;align-items:center;gap:8px;}.client-hero .sf-rest-note{color:inherit;}.sf-week-day.sf4-done{color:var(--accent);}
+
+.sf23-card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin:12px 0;overflow-wrap:anywhere}.sf23-card h3{margin:0 0 10px}.sf23-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,130px),1fr));gap:10px}.sf23-card label{display:block;margin:8px 0}.sf23-card input,.sf23-card textarea,.sf23-card select{max-width:100%;width:100%;box-sizing:border-box}.sf23-delta{font-size:.86rem;color:var(--muted);margin:8px 0}.sf23-good{color:var(--accent);font-weight:700}.sf23-card progress{width:100%;accent-color:var(--accent)}.sf23-finish{text-align:center}.sf23-finish .sf-metric-icon{margin:auto}.sf23-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.sf23-row>*{min-width:0}.sf23-card[hidden]{display:none!important}@media(prefers-reduced-motion:no-preference){.sf23-finish{animation:sf23in .25s ease-out}@keyframes sf23in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}}
 </style>
 </head>
 <body>
@@ -1046,7 +1048,9 @@
     return "https://firestore.googleapis.com/v1/projects/" + encodeURIComponent(DATOS.firebase.projectId) +
       "/databases/(default)/documents/progreso/" + encodeURIComponent(idProg(c));
   }
+  var sf23Version=null, sf23Saving=false;
   function cargarProgreso(c, cb) {
+    sf23Version=null;
     progreso = {}; progCargado = false;
     if (!fbConf()) { cb(); return; }
     fetch(urlProg(c) + "?key=" + encodeURIComponent(DATOS.firebase.apiKey))
@@ -1057,23 +1061,26 @@
       })
       .then(function (j) {
         if (cliente !== c) return;
+        sf23Version=j&&j.updateTime||null;
         if (j && j.fields && j.fields.datos) progreso = JSON.parse(j.fields.datos.stringValue) || {};
         cacheProgresoClientes[idProg(c)] = progreso;
-        progCargado = true; cb();
+        progCargado = true; if(modo==="cliente")sf23Restore(c); cb();
       })
       .catch(function (e) { aviso("No pude cargar el progreso (" + e.message + ").", true); cb(); });
   }
   
   function guardarProgresoDirecto(cbError, cbOk) {
-    if (!fbConf() || !progCargado || modo !== "cliente") { if (cbOk) cbOk(); return; }
-    fetch(urlProg(cliente) + "?key=" + encodeURIComponent(DATOS.firebase.apiKey) + "&updateMask.fieldPaths=datos", {
+    if (!fbConf() || !progCargado || !cliente || sf23Saving) { if(cbError)cbError(Error("No hay conexión o hay otro guardado en curso")); return; }
+    sf23Saving=true; var saveClient=cliente, saveData=progreso;
+    fetch(urlProg(cliente) + "?key=" + encodeURIComponent(DATOS.firebase.apiKey) + "&updateMask.fieldPaths=datos"+(sf23Version?"&currentDocument.updateTime="+encodeURIComponent(sf23Version):"&currentDocument.exists=false"), {
       method: "PATCH",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ fields: { datos: { stringValue: JSON.stringify(progreso) } } })
     }).then(function (r) {
       if (!r.ok) throw new Error("error " + r.status);
-      if (cbOk) cbOk();
-    }).catch(function (e) {
+      return r.json();
+    }).then(function(j){sf23Saving=false;if(cliente!==saveClient||progreso!==saveData)return;sf23Version=j.updateTime||null;if(modo==="cliente")sf23Draft();if(cbOk)cbOk();
+    }).catch(function (e) {sf23Saving=false;if(cliente!==saveClient||progreso!==saveData)return;
       if (cbError) cbError(e);
     });
   }
@@ -1167,6 +1174,7 @@
   });
 
   $("btnSalir").addEventListener("click", function () {
+    if(modo==="cliente"&&cliente){try{sessionStorage.removeItem(sf23Key(cliente));}catch(e){}}
     if (sucio && !confirm("Tienes cambios sin publicar. Si sales, se perderán. ¿Salir igualmente?")) return;
     sucio = false;
     try { sessionStorage.removeItem("sesion"); } catch (e) {}
@@ -1211,7 +1219,7 @@
     var next=null;
     for(var i=0;i<31;i++) { var d=new Date(hoy.getFullYear(),hoy.getMonth(),hoy.getDate()+i), e=entrenoDe(d); if(e && !e.descanso && estadoDia(d,e)!=="ok") { next={d:d,e:e}; break; } }
     hero.appendChild(el("p",null,next ? (clave(next.d)===clave(hoy)?"Tu entrenamiento de hoy: ":"Próximo entrenamiento: "+next.d.toLocaleDateString("es-ES",{weekday:"long",day:"numeric",month:"long"})+" · ")+(next.e.titulo||"Entrenamiento") : "No hay sesiones pendientes en los próximos 31 días."));
-    var go=el("button","btn",next?"Ver entrenamiento":"Ver mi calendario"); go.type="button"; go.onclick=function(){ abrirSeccionCliente(next?"Entreno":"Calendario",next&&next.d); }; go.appendChild(sfIcon("arrow","nav-icon")); hero.appendChild(go); root.appendChild(hero);
+    var go=el("button","btn",next?"Ver entrenamiento":"Ver mi calendario"); go.type="button"; go.onclick=function(){ abrirSeccionCliente(next?"Entreno":"Calendario",next&&next.d); }; go.appendChild(sfIcon("arrow","nav-icon")); hero.appendChild(go); root.appendChild(hero); var block=sf23Active(cliente,clave(hoy));if(block){var bc=el("section","sf23-card");bc.appendChild(el("h3",null,block.nombre));bc.appendChild(el("p",null,"Bloque actual · "+block.inicio+" — "+block.fin));if(block.objetivo)bc.appendChild(el("p","nota",block.objetivo));root.appendChild(bc);}
     if((cliente.mensaje||"").trim()){var msg=el("section","client-card");msg.appendChild(el("h3",null,"Mensaje de tu entrenador"));msg.appendChild(el("p",null,cliente.mensaje));root.appendChild(msg);}
     var plan=0,done=0,partial=0,lun=new Date(hoy.getFullYear(),hoy.getMonth(),hoy.getDate()-idxSemana(hoy));
     for(var j=0;j<7;j++){var day=new Date(lun.getFullYear(),lun.getMonth(),lun.getDate()+j), tr=entrenoDe(day);if(tr&&!tr.descanso){plan++;if(estadoDia(day,tr)==="ok")done++;else if(estadoDia(day,tr)==="parcial")partial++;}}
@@ -1331,8 +1339,7 @@
       ed.setAttribute("aria-label", "Editar a " + c.nombre);
       ed.addEventListener("click", function () { abrirDialogoCliente(c); });
       card.appendChild(main);
-      card.appendChild(ed);
-      cont.appendChild(card);
+      card.appendChild(ed);var blocks=el("button","btn ghost","Bloques");blocks.type="button";blocks.onclick=function(){sf23Blocks(c);};card.appendChild(blocks);cont.appendChild(card);
     });
   }
 
@@ -1976,7 +1983,7 @@
           var d = progDia(true);
           if (cb.checked) d.hechos[i] = true; else delete d.hechos[i];
           li.classList.toggle("hecho", cb.checked);
-          actualizarItems();
+          actualizarItems(); sf23Draft();
           pintarCalendario();
         });
         var lab=el("label","sf4-complete"), status=el("span",null,cb.checked?"Completado":"Marcar como completado");lab.appendChild(cb);lab.appendChild(status);cb.addEventListener("change",function(){status.textContent=cb.checked?"Completado":"Marcar como completado";});cuerpo.appendChild(lab);
@@ -1986,6 +1993,7 @@
     });
     p.appendChild(ul);
     if (usa) pintarSeguimiento(p, pd, bloqueado);
+    if(bloqueado&&pd){p.appendChild(sf23Finish(e,pd));}else if(usa){p.appendChild(el("p","nota","Borrador deportivo temporal en esta pestaña; solo se sincroniza al guardar."));}sf23Comment(p,false);
   }
 
   function recorrer(e, fn) {
@@ -2025,13 +2033,13 @@
       i.addEventListener("input", function () {
         if (bloqueado) return;
         var d = progDia(true); d.pesos = d.pesos || {}; d.pesos[path] = d.pesos[path] || {};
-        d.pesos[path][prop] = i.value;
+        d.pesos[path][prop] = i.value; sf23Draft();
       });
       l.appendChild(i); return l;
     }
     f.appendChild(campoP("kg", "Peso (kg)", "Ej. 60", "decimal"));
     f.appendChild(campoP("reps", "Repeticiones", "Ej. 10-10-9", null));
-    w.appendChild(f);
+    w.appendChild(f); var delta=el("p","sf23-delta");w.appendChild(delta);function compare(){var current=sf23Kg(f.querySelector("input").value), prev=u&&sf23Kg(u.r.kg);delta.textContent=current>0&&prev>0?(current===prev?"Misma carga que la última sesión":(current>prev?"+":"")+Math.round((current-prev)*100)/100+" kg respecto a la última sesión"):"";delta.classList.toggle("sf23-good",current>prev&&prev>0);}f.addEventListener("input",compare);compare();
     return w;
   }
 
@@ -2052,7 +2060,7 @@
         b.addEventListener("click", function () {
           if (bloqueado) return;
           var d = progDia(true);
-          d.esfuerzo = d.esfuerzo === n ? 0 : n;
+          d.esfuerzo = d.esfuerzo === n ? 0 : n; sf23Draft();
           marcar();
         });
         botones.push(b); fila.appendChild(b);
@@ -2081,7 +2089,7 @@
       p.appendChild(el("p", "notas", "Entrenamiento guardado el " + pd.fechaGuardado + " ✓"));
     } else if (!bloqueado) {
       var btnGuardarEntreno = el("button", "btn full", "Guardar entrenamiento");
-      btnGuardarEntreno.type = "button";
+      btnGuardarEntreno.type = "button"; btnGuardarEntreno.disabled=!progCargado;
       btnGuardarEntreno.style.marginTop = "16px";
       btnGuardarEntreno.addEventListener("click", function () {
         if (!confirm("¿Guardar entrenamiento? Después no podrás editarlo.")) return;
@@ -2095,7 +2103,7 @@
         
         guardarProgresoDirecto(function (err) {
           d.guardado = false;
-          delete d.fechaGuardado;
+          delete d.fechaGuardado; sf23Draft();
           btnGuardarEntreno.disabled = false;
           btnGuardarEntreno.textContent = "Guardar entrenamiento";
           aviso("No se pudo guardar (" + err.message + "). Inténtalo de nuevo.", true);
@@ -2201,7 +2209,7 @@
         pintarPanel();
       });
     });
-    card.appendChild(btnReabrir);
+    card.appendChild(btnReabrir); sf23Comment(card,true);
     p.appendChild(card);
 
     var accionesPauta = el("div", "acciones acciones-pauta");
@@ -3290,12 +3298,13 @@
   }
   function pintarDashboard3(){var root=$("sf3Dashboard");root.textContent="";root.appendChild(el("h3",null,"Panel del entrenador"));var grid=el("div","sf3-grid");root.appendChild(grid);function tile(t){var e=el("div","sf2-card",t);grid.appendChild(e);return e;}tile(DATOS.clientes.length+" clientes");var ad=tile("Adherencia: —"), alert=tile("Por revisar: —"), rec=tile("Mejoras de carga esta semana: —");var list=el("div");root.appendChild(list);if(!fbConf()){list.textContent="Configura Firebase para consultar actividad.";return;}var today=new Date(),start=new Date(today.getFullYear(),today.getMonth(),today.getDate()-idxSemana(today)), sk=clave(start), hk=clave(today);Promise.all(DATOS.clientes.map(function(c){return fetch(urlProg(c)+"?key="+encodeURIComponent(DATOS.firebase.apiKey)).then(function(r){if(r.status===404)return {};if(!r.ok)throw Error();return r.json().then(function(j){return j.fields&&j.fields.datos?JSON.parse(j.fields.datos.stringValue):{};});}).then(function(pr){var plan=0,done=0,high=0,records=Object.create(null),improvements=0;for(var i=0;i<=idxSemana(today);i++){var d=new Date(start.getFullYear(),start.getMonth(),start.getDate()+i),e=entrenoCli(c,d),p=pr[clave(d)];if(e&&!e.descanso){plan++;if(p&&p.guardado)done++;}if(p&&Number(p.esfuerzo)>=9)high++;}Object.keys(pr).sort().forEach(function(k){if(k>hk||!/^\d{4}-\d{2}-\d{2}$/.test(k))return;var q=k.split("-"),e=entrenoCli(c,new Date(+q[0],+q[1]-1,+q[2])),p=pr[k];if(!e||!p.guardado)return;var day=Object.create(null);recorrer(e,function(x,path){var r=p.pesos&&p.pesos[path],kg=r?numero(r.kg):null;if(x.nombre&&kg>0){var n=x.nombre.trim().toLowerCase();day[n]=Math.max(day[n]||0,kg);}});Object.keys(day).forEach(function(n){if(records[n]&&day[n]>records[n]&&k>=sk)improvements++;records[n]=Math.max(records[n]||0,day[n]);});});return {c:c,plan:plan,done:done,high:high,improvements:improvements};}).catch(function(){return {c:c,error:true};});})).then(function(rows){if(!root.contains(ad))return;var p=0,d=0,a=0,r=0,errors=0;rows.forEach(function(x){if(x.error){errors++;return;}p+=x.plan;d+=x.done;r+=x.improvements;if(x.plan>x.done||x.high){a++;var b=el("button","btn ghost",x.c.nombre+" · "+(x.plan-x.done)+" sesiones pendientes · "+x.high+" RPE ≥ 9");b.type="button";b.onclick=function(){cliente=x.c;abrirCalendario();};list.appendChild(b);}});ad.textContent="Adherencia semanal: "+(p?Math.round(d/p*100)+" %":"—");alert.textContent="Por revisar: "+a;rec.textContent="Mejoras de carga esta semana: "+r;list.appendChild(el("p","nota","Hasta hoy, según planificación actual. RPE elevado es una señal de revisión, no un diagnóstico."+(errors?" No se pudieron consultar "+errors+" clientes.":"")));});}
   var sfProgressTab="resumen";
-  function devolverProgreso(){var c=$("sfProgressContent");if(c.parentNode!==$("dlgProg"))$("dlgProg").insertBefore(c,$("pgCerrar").parentNode);c.querySelectorAll("[data-sf-progress]").forEach(function(n){n.hidden=false;delete n.dataset.sfProgress;});}
+  function devolverProgreso(){var c=$("sfProgressContent");c.querySelectorAll(".sf23-extra").forEach(function(n){n.remove();});if(c.parentNode!==$("dlgProg"))$("dlgProg").insertBefore(c,$("pgCerrar").parentNode);c.querySelectorAll("[data-sf-progress]").forEach(function(n){n.hidden=false;delete n.dataset.sfProgress;});}
   function organizarProgreso(){
     var content=$("sfProgressContent"), tabs=$("sfProgressTabs");$("sfProgressPage").appendChild(content);tabs.textContent="";
     var section=$("sf2Progreso").firstElementChild;
-    if(section){Array.from(section.children).forEach(function(n,i){n.dataset.sfProgress=i<3?"resumen":i===3?"logros":i===4?"marcas":i===5?"historial":i===6?"marcas":"historial";});}
+    if(section){Array.from(section.children).forEach(function(n,i){n.dataset.sfProgress=i<3?"resumen":i===3?"logros":i===4?"marcas":i===5?"historial-antiguo":i===6?"marcas":"historial";});}
     Array.from(content.children).forEach(function(n){if(n.id!=="sf2Progreso")n.dataset.sfProgress="fuerza";});
+    var monthly=sf23Monthly();monthly.dataset.sfProgress="resumen";content.appendChild(monthly);var search=sf23Search();search.dataset.sfProgress="fuerza";content.insertBefore(search,$("pgEj"));var history=sf23History();history.dataset.sfProgress="historial";content.appendChild(history);
     // Weekly adherence and effort charts belong to the overview.
     ["pgCump","pgEsf"].forEach(function(id){var n=$(id);n.dataset.sfProgress="resumen";var p=n.previousElementSibling;while(p&&p.id!=="pgCump"&&p.id!=="sf2Progreso"&&(p.tagName==="H3"||p.tagName==="P")){p.dataset.sfProgress="resumen";p=p.previousElementSibling;}});
     function select(k){sfProgressTab=k;content.querySelectorAll("[data-sf-progress]").forEach(function(n){n.hidden=n.dataset.sfProgress!==k;});tabs.querySelectorAll("button").forEach(function(b){b.setAttribute("aria-pressed",String(b.dataset.key===k));});}
@@ -3350,6 +3359,18 @@
   $("btnProg").addEventListener("click", abrirProgreso);
   $("pgCerrar").addEventListener("click", function () { $("dlgProg").close(); });
 
+  function sf23Kg(v){var t=String(v==null?"":v).trim().replace(",",".");return /^\d+(?:\.\d+)?$/.test(t)?Number(t):0;}
+  function sf23Key(c){return "sf23-draft:"+((fbConf()||{}).projectId||"")+":"+idProg(c);}
+  function sf23Draft(){if(modo!=="cliente"||!cliente||!progCargado)return;try{var o={};Object.keys(progreso).forEach(function(k){var p=progreso[k];if(!p.guardado)o[k]={hechos:p.hechos||{},pesos:p.pesos||{},esfuerzo:p.esfuerzo||0,guardado:false};});sessionStorage.setItem(sf23Key(cliente),JSON.stringify({version:sf23Version,days:o}));}catch(e){}}
+  function sf23Restore(c){try{var d=JSON.parse(sessionStorage.getItem(sf23Key(c))||"null");if(!d||d.version!==sf23Version)return;Object.keys(d.days||{}).forEach(function(k){if(/^\d{4}-\d{2}-\d{2}$/.test(k)&&!(progreso[k]&&progreso[k].guardado))progreso[k]=Object.assign({},progreso[k]||{},d.days[k]);});}catch(e){}}
+  function sf23Finish(e,p){var box=el("section","sf23-card sf23-finish");box.appendChild(sfIcon("check"));box.appendChild(el("h3",null,"Entrenamiento guardado"));var total=(e.ejercicios||[]).length,done=0;for(var i=0;i<total;i++)if(p.hechos&&p.hechos[i])done++;box.appendChild(el("p",null,done+" / "+total+" bloques completados · RPE "+(p.esfuerzo||"—")));var r=resumenFase2(),k=clave(seleccionado);r.events.filter(function(v){return v.k===k;}).forEach(function(v){box.appendChild(el("p","sf23-good","Nueva mejor carga · "+v.n+" · "+v.kg+" kg"));});box.appendChild(el("p","nota","Registro sincronizado con el servidor."));return box;}
+  function sf23Active(c,k){return (c.bloques23||[]).find(function(b){return b.inicio<=k&&b.fin>=k;});}
+  function sf23Blocks(c){var d=el("dialog","sf23-card");d.appendChild(el("h3",null,"Bloques de "+c.nombre));var list=el("div");d.appendChild(list);function draw(){list.textContent="";(c.bloques23||[]).forEach(function(b,i){var row=el("div","sf23-card");row.appendChild(el("strong",null,b.nombre));row.appendChild(el("p",null,b.inicio+" — "+b.fin+" · "+b.objetivo));var del=el("button","btn ghost","Eliminar");del.onclick=function(){if(confirm("¿Eliminar bloque? No se borrarán rutinas.")){c.bloques23.splice(i,1);marcarSucio();draw();}};row.appendChild(del);list.appendChild(row);});}draw();function field(t,type){var l=el("label",null,t),i=el("input");i.type=type;l.appendChild(i);d.appendChild(l);return i;}var n=field("Nombre","text"),a=field("Inicio","date"),b=field("Fin","date"),o=field("Objetivo deportivo","text");var add=el("button","btn","Añadir bloque");add.onclick=function(){if(!n.value.trim()||!a.value||!b.value||a.value>b.value){aviso("Completa nombre y fechas válidas.",true);return;}if((c.bloques23||[]).some(function(x){return x.inicio<=b.value&&x.fin>=a.value;})){aviso("Las fechas se solapan con otro bloque.",true);return;}c.bloques23=c.bloques23||[];c.bloques23.push({nombre:n.value.trim(),inicio:a.value,fin:b.value,objetivo:o.value.trim()});marcarSucio();draw();n.value=o.value="";};d.appendChild(add);var close=el("button","btn ghost","Cerrar");close.onclick=function(){d.close();};d.appendChild(close);d.addEventListener("close",function(){d.remove();});document.body.appendChild(d);d.showModal();}
+  function sf23Comment(root,admin){var k=clave(seleccionado),c=cliente,existing=(c.comentarios23||{})[k]||"";if(!admin&&!existing)return;var box=el("section","sf23-card");box.appendChild(el("h3",null,"Comentario del entrenador"));if(admin){var ta=el("textarea");ta.value=existing;ta.maxLength=500;ta.placeholder="Comentario técnico, sin datos personales ni médicos";box.appendChild(ta);var b=el("button","btn ghost","Guardar comentario");b.onclick=function(){c.comentarios23=c.comentarios23||{};if(ta.value.trim())c.comentarios23[k]=ta.value.trim();else delete c.comentarios23[k];marcarSucio();aviso("Comentario preparado. Publica los cambios.");};box.appendChild(b);}else box.appendChild(el("p",null,existing));root.appendChild(box);}
+  function sf23Monthly(){var box=el("section","sf23-card sf23-extra");box.appendChild(el("h3",null,"Tu mes en números"));var m=el("input");m.type="month";m.value=clave(new Date()).slice(0,7);m.max=m.value;m.setAttribute("aria-label","Mes del informe");box.appendChild(m);var out=el("div","sf23-grid");box.appendChild(out);function draw(){out.textContent="";if(!/^\d{4}-\d{2}$/.test(m.value))return;var a=m.value.split("-"),year=+a[0],month=+a[1]-1,plan=0,done=0,first=Object.keys(progreso).filter(function(k){return progreso[k].guardado;}).sort()[0];for(var i=1;i<=new Date(year,month+1,0).getDate();i++){var d=new Date(year,month,i),k=clave(d),e=entrenoCli(cliente,d);if(!first||k<first||k>clave(new Date())||!e||e.descanso)continue;plan++;if(progreso[k]&&progreso[k].guardado)done++;}var r=resumenFase2();[[done+" / "+plan,"Sesiones guardadas"],[plan?Math.round(done/plan*100)+" %":"—","Adherencia"],[r.events.filter(function(v){return v.k.slice(0,7)===m.value;}).length,"Mejoras de carga"]].forEach(function(v){var t=el("div","sf2-card");t.appendChild(el("strong",null,v[0]));t.appendChild(el("p",null,v[1]));out.appendChild(t);});}m.onchange=draw;draw();box.appendChild(el("p","nota","Según planificación actual, desde el primer registro y hasta hoy."));return box;}
+  function sf23Search(){var box=el("section","sf23-card sf23-extra");var q=el("input");q.placeholder="Buscar familia o ejercicio";q.setAttribute("aria-label","Buscar ejercicio");box.appendChild(q);var results=el("div","sf23-row");box.appendChild(results);var pe=pesosPorEjercicio();function draw(){results.textContent="";var term=q.value.trim().toLowerCase();if(!term)return;Object.keys(pe).forEach(function(k){var f=pe[k];if(f.n.toLowerCase().includes(term)||Object.keys(f.v).some(function(v){return f.v[v].n.toLowerCase().includes(term);})){var b=el("button","btn ghost",f.n);b.onclick=function(){$("pgEj").value=k;$("pgEj").onchange();};results.appendChild(b);}});if(!results.children.length)results.textContent="Sin coincidencias";}q.oninput=draw;return box;}
+  function sf23History(){var box=el("section","sf23-card sf23-extra");box.appendChild(el("h3",null,"Historial completo"));var keys=Object.keys(progreso).filter(function(k){return /^\d{4}-\d{2}-\d{2}$/.test(k)&&progreso[k].guardado;}).sort().reverse();keys.forEach(function(k){var a=k.split("-"),d=new Date(+a[0],+a[1]-1,+a[2]),e=entrenoCli(cliente,d),b=el("button","btn ghost full",k+" · "+(e&&e.titulo||"Sesión guardada"));b.onclick=function(){abrirSeccionCliente("Entreno",d);};box.appendChild(b);});if(!keys.length)box.appendChild(el("p",null,"Sin sesiones guardadas."));return box;}
+  document.addEventListener("input",function(){sf23Draft();});document.addEventListener("change",function(){sf23Draft();});
   /* ================= Instalar como app ================= */
   var promptInst = null;
   var esIos = /iphone|ipad|ipod/i.test(navigator.userAgent);
