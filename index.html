@@ -450,6 +450,53 @@
 .sf2 select {max-width:100%;white-space:normal} .sf2 h3 {line-height:1.3}
 @media(max-width:480px){.sf2-card{padding:12px}.sf2-grid{grid-template-columns:1fr}.rpe{flex-wrap:wrap} #dlgProg{max-width:calc(100% - 20px)}}
 .sf3-panel {background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin:12px 0;overflow-wrap:anywhere;min-width:0} .sf3-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:10px} .sf3-panel input,.sf3-panel select{min-width:0;max-width:100%} .sf3-panel button{white-space:normal;overflow-wrap:anywhere;min-height:44px} .sf3-panel .nota{white-space:normal} .sf3-panel svg{max-width:100%;height:auto} .sf3-panel h3{margin-bottom:10px} .sf3-panel label{overflow-wrap:anywhere} .sf3-panel input[type=checkbox],#ebRM{width:auto;margin:0 8px 0 0} @media(max-width:480px){.sf3-panel{padding:12px}.sf3-grid{grid-template-columns:1fr} .sf3-panel .btn{width:100%}}
+
+/* Fase 4: experiencia visual del deportista */
+.client-ui #clientNav {position:sticky;top:0;z-index:12;background:var(--chalk);padding-top:8px;padding-bottom:8px;}
+.client-ui #clientNav button {border-radius:16px;}
+.client-ui #vistaCal .panel {box-shadow:0 6px 24px #0000000b;}
+.client-ui #vistaCal .ejercicios > li {background:var(--card);border-radius:18px;padding:18px;margin:12px 0;}
+.client-ui #vistaCal .ejercicios > li.item {grid-template-columns: minmax(0,1fr);}
+
+.client-ui #vistaCal .ejercicios > li.hecho {border-color:var(--accent);border-left-width:4px;}
+.client-ui .item.hecho .nom {text-decoration:none;color:var(--ink);}
+.sf4-kicker {font-size:.75rem;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);font-weight:750;margin:0 0 6px;}
+.sf4-complete {display:flex;align-items:center;gap:10px;min-height:44px;padding:9px 12px;border:1px solid var(--line);border-radius:12px;margin:12px 0 0;color:var(--ink);font-weight:700;cursor:pointer;}
+.sf4-complete input {width:22px;height:22px;accent-color:var(--accent);margin:0;flex:none;}
+.hecho .sf4-complete {border-color:var(--accent);color:var(--accent);}
+.sf4-progress {background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin:12px 0;}
+.sf4-progress p {margin:0 0 8px;font-weight:700;}
+.client-ui .peso {border-radius:12px;padding:12px;background:var(--chalk);margin-top:12px;}
+.client-ui .peso-f input {min-height:44px;}
+.client-ui .ej-img {max-width:100%;max-height:220px;object-fit:contain;border-radius:12px;}
+.sf4-history {display:flex;flex-wrap:wrap;gap:8px;margin:8px 0;}
+.sf4-history span {background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:.85rem;}
+.sf4-fold {margin:10px 0;}
+.sf4-fold summary {cursor:pointer;color:var(--accent);font-weight:700;padding:8px 0;}
+.client-ui #vistaCal .day {border-radius:12px;align-items:center;justify-content:center;gap:3px;}
+.client-ui #vistaCal .day.sf4-done {background:#dcefe3;color:#205d38;border-bottom-color:#39834e;}
+.client-ui #vistaCal .day.sf4-pending {background:#fbe8ce;color:#85500f;border-bottom-color:#b77a24;}
+.client-ui #vistaCal .day.sf4-future {background:#e0eafa;color:#244b85;border-bottom-color:#6089c5;}
+.client-ui #vistaCal .day.sf4-partial {background:#fbe8ce;color:#85500f;border-bottom-color:#b77a24;}
+.client-ui #vistaCal .day.sel {outline:2px solid var(--accent);outline-offset:1px;}
+.sf4-daymark {font-size:.72rem;line-height:1;font-weight:700;}
+#sf4Month {display:flex;flex-wrap:wrap;gap:8px;margin:12px 0;}
+#sf4Month span {border:1px solid var(--line);border-radius:10px;padding:7px 10px;font-size:.8rem;background:var(--card);}
+.sf4-badges {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:8px;margin-top:12px;}
+.sf4-badge {border:1px solid var(--line);border-radius:12px;padding:12px;}
+.sf4-badge.unlocked {border-color:var(--accent);}
+.sf4-badge p {font-size:.8rem;margin:4px 0;}
+.sf4-badge progress {width:100%;accent-color:var(--accent);height:8px;}
+#dlgProg.sf4-client {border-radius:20px;}
+#dlgProg.sf4-client .graf {background:var(--card);border:1px solid var(--line);border-radius:14px;padding:8px;}
+@media(max-width:650px){
+ .client-ui #clientNav {position:fixed;top:auto;bottom:0;left:0;right:0;margin:0;max-width:none;padding:7px 8px calc(7px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--line);box-shadow:0 -4px 20px #00000012;}
+ .client-ui #clientNav button {min-height:56px;font-size:.72rem;}
+ .client-ui {padding-bottom:calc(90px + env(safe-area-inset-bottom,0px));}
+ .client-ui #vistaCal .ejercicios > li {padding:13px;}
+ body:has(.client-ui) #aviso {bottom:calc(88px + env(safe-area-inset-bottom,0px));}
+}
+@media print {.sf4-fold,.sf4-complete {display:none!important;}}
 </style>
 </head>
 <body>
@@ -552,7 +599,7 @@
             <button type="button" id="next" aria-label="Mes siguiente">›</button>
           </div>
         </div>
-        <div class="grid" id="cal"></div><p id="clientLegend" hidden>Subrayado: entrenamiento · ✓ completado · ½ parcial · gris: descanso</p>
+        <div class="grid" id="cal"></div><p id="clientLegend" hidden>✓ Completado · ½ Parcial · ! Pendiente · • Programado · — Descanso</p><div id="sf4Month" hidden></div>
       </section>
       <aside class="panel" id="panel"></aside>
     </div>
@@ -1069,8 +1116,9 @@
     card(String(plan),"Sesiones previstas esta semana");card(progCargado?String(done):"—","Sesiones completadas");
     var percent=plan?Math.round(done/plan*100):0, c=card(progCargado&&plan?percent+" %":"—","Objetivo semanal"+(progCargado&&partial?" · "+partial+" en curso":""));
     if(progCargado&&plan){var bar=el("progress","client-meter");bar.max=100;bar.value=percent;bar.setAttribute("aria-label","Objetivo semanal");c.appendChild(bar);}root.appendChild(stats);
+    var quick=el("div","sf4-history");[["Mi progreso","Progreso"],["Mi calendario","Calendario"]].forEach(function(a){var b=el("button","btn ghost",a[0]);b.type="button";b.onclick=function(){abrirSeccionCliente(a[1]);};quick.appendChild(b);});root.appendChild(quick);
     if(progCargado) pintarFase2(root, true);
-    var tip=el("section","client-card");tip.appendChild(el("h3",null,"Cada sesión cuenta"));tip.appendChild(el("p",null,"Consulta tu planificación, registra tus cargas y revisa tu evolución desde los accesos superiores."));root.appendChild(tip);
+    var tip=el("section","client-card");tip.appendChild(el("h3",null,"Cada sesión cuenta"));tip.appendChild(el("p",null,"Consulta tu planificación, registra tus cargas y revisa tu evolución desde los accesos de navegación."));root.appendChild(tip);
   }
   function abrirSeccionCliente(t, fecha) {
     if(modo!=="cliente")return;
@@ -1710,6 +1758,7 @@
     var ultimo = new Date(vista.getFullYear(), vista.getMonth() + 1, 0).getDate();
     var hoyK = clave(new Date());
     var selK = seleccionado ? clave(seleccionado) : "";
+    var counts={done:0,partial:0,pending:0,future:0,rest:0};
 
     for (var n = 1; n <= ultimo; n++) {
       var fecha = new Date(vista.getFullYear(), vista.getMonth(), n);
@@ -1726,10 +1775,16 @@
         (e ? ": " + e.titulo : ": sin entrenamiento"));
       var est = estadoDia(fecha, e);
       var sufijoMarca = est === "ok" ? " ✓" : (est === "parcial" ? " ½" : "");
-      b.appendChild(el("span", "n", String(n) + sufijoMarca));
+      if(modo==="cliente"){
+        var state=e&&e.descanso?"rest":e?(progCargado&&est==="ok"?"done":progCargado&&est==="parcial"?"partial":clave(fecha)>hoyK?"future":progCargado?"pending":""):"";
+        var labels={done:"Completado",partial:"Parcial",pending:"Pendiente",future:"Programado",rest:"Descanso"}, marks={done:"✓",partial:"½",pending:"!",future:"•",rest:"—"};
+        b.appendChild(el("span","n",String(n)));if(state){counts[state]++;b.classList.add("sf4-"+state);b.appendChild(el("span","sf4-daymark",marks[state]));b.setAttribute("aria-label",b.getAttribute("aria-label")+" · "+labels[state]);}
+      }else b.appendChild(el("span", "n", String(n) + sufijoMarca));
       b.addEventListener("click", (function (f) { return function () { seleccionar(f); }; })(fecha));
       cal.appendChild(b);
     }
+    var summary=$("sf4Month");summary.hidden=modo!=="cliente";summary.textContent="";
+    if(modo==="cliente") {if(progCargado){[["done","Completados"],["partial","Parciales"],["pending","Pendientes"]].forEach(function(a){summary.appendChild(el("span",null,a[1]+": "+counts[a[0]]));});}else summary.appendChild(el("span",null,"Estado de registros aún no disponible"));summary.appendChild(el("span",null,"Futuros: "+counts.future));summary.appendChild(el("span",null,"Descanso: "+counts.rest));}
   }
 
   function moverMes(delta) {
@@ -1775,13 +1830,15 @@
 
     var usa = !!fbConf();
     var totalItems=(e.ejercicios||[]).length;
-    var resumenItems=el("p","notas");
-    function actualizarItems(){var n=0, q=progDia(false);for(var j=0;j<totalItems;j++)if(q&&q.hechos&&q.hechos[j])n++;resumenItems.textContent=usa&&progCargado?n+" de "+totalItems+" bloques completados":totalItems+" bloques de entrenamiento";}
-    actualizarItems();p.appendChild(resumenItems);
+    var resumenItems=el("p"); var progressBox=el("section","sf4-progress"), sessionBar=el("progress","client-meter");sessionBar.max=100;sessionBar.setAttribute("aria-label","Progreso de la sesión");progressBox.appendChild(resumenItems);progressBox.appendChild(sessionBar);sessionBar.hidden=!usa||!progCargado||!totalItems;
+    function actualizarItems(){var n=0, q=progDia(false);for(var j=0;j<totalItems;j++)if(q&&q.hechos&&q.hechos[j])n++;resumenItems.textContent=usa&&progCargado?n+" de "+totalItems+" bloques completados":totalItems+" bloques de entrenamiento";sessionBar.value=totalItems?Math.round(n/totalItems*100):0;}
+    actualizarItems();p.appendChild(progressBox);
+    var bib4=biblioteca();
     var ul = el("ul", "ejercicios");
     (e.ejercicios || []).forEach(function (x, i) {
       var li = el("li", usa ? "item" : "");
       var cuerpo = el("div");
+      cuerpo.appendChild(el("p","sf4-kicker",String(i+1).padStart(2,"0")+" · "+(x.tipo==="circuito"?"Circuito":((bib4[(x.nombre||"").trim().toLowerCase()]||{}).familia||x.familia||"Ejercicio"))));
       if (x.tipo === "circuito") {
         var box = el("div", "circuito");
         box.appendChild(el("span", "cab", x.nombre || "Circuito"));
@@ -1791,7 +1848,7 @@
           var l2 = el("li");
           l2.appendChild(el("span", "nom", y.nombre));
           if (y.detalle) l2.appendChild(el("span", "det", y.detalle));
-          l2.appendChild(mediaEj(y));
+          l2.appendChild(sf4Media(y,bib4));
           if (usa) l2.appendChild(regPeso(y, i + "." + j, bloqueado));
           sub.appendChild(l2);
         });
@@ -1800,7 +1857,7 @@
       } else {
         cuerpo.appendChild(el("span", "nom", x.nombre));
         if (x.detalle) cuerpo.appendChild(el("span", "det", x.detalle));
-        cuerpo.appendChild(mediaEj(x));
+        cuerpo.appendChild(sf4Media(x,bib4));
         if (usa) cuerpo.appendChild(regPeso(x, String(i), bloqueado));
       }
       if (usa) {
@@ -1817,7 +1874,7 @@
           actualizarItems();
           pintarCalendario();
         });
-        li.appendChild(cb);
+        var lab=el("label","sf4-complete"), status=el("span",null,cb.checked?"Completado":"Marcar como completado");lab.appendChild(cb);lab.appendChild(status);cb.addEventListener("change",function(){status.textContent=cb.checked?"Completado":"Marcar como completado";});cuerpo.appendChild(lab);
       }
       li.appendChild(cuerpo);
       ul.appendChild(li);
@@ -1846,6 +1903,7 @@
     });
     return res;
   }
+  function sf4Media(x,bib){var m=bib[(x.nombre||"").trim().toLowerCase()]||{}, item=Object.assign({},x,{imagen:x.imagen||m.imagen,video:x.video||m.video});var f=el("details","sf4-fold");if(!item.imagen&&!item.video)return document.createDocumentFragment();f.appendChild(el("summary",null,"Ver referencia del ejercicio"));f.appendChild(mediaEj(item));return f;}
   function regPeso(x, path, bloqueado) {
     var w = el("div", "peso");
     var pd = progDia(false), r = (pd && pd.pesos && pd.pesos[path]) || {};
@@ -3098,10 +3156,10 @@
     tile(r.plan?Math.round(r.done/r.plan*100)+" %":"—","Adherencia · últimas 4 semanas ("+r.done+"/"+r.plan+" sesiones)");tile(r.streak,"Semanas completas consecutivas");tile(r.sessions,"Sesiones guardadas");tile(r.events.length,"Mejoras de marca personal");section.appendChild(grid);
     section.appendChild(el("p","nota","Adherencia estimada según la planificación actual, desde el primer registro guardado; no incluye días futuros. Una sesión cuenta al guardarla."));
     var badges=[];if(r.streak>=4)badges.push("Constancia · 4 semanas");if(r.streak>=12)badges.push("Disciplina · 12 semanas");if(r.events.length>=5)badges.push("Superación · 5 mejoras");if(r.sessions>=50)badges.push("Experiencia · 50 sesiones");if(r.sessions>=100)badges.push("Veterano · 100 sesiones");
-    var b=el("div","sf2-card");b.appendChild(el("h3",null,"Insignias"));b.appendChild(el("p",null,badges.length?badges.join(" · "):"Tus logros aparecerán al alcanzar los primeros hitos."));section.appendChild(b);
+    var b=el("div","sf2-card");b.appendChild(el("h3",null,"Insignias"));b.appendChild(el("p",null,badges.length+" de 5 hitos alcanzados"));var bg=el("div","sf4-badges");[["Constancia",r.streak,4,"semanas"],["Disciplina",r.streak,12,"semanas"],["Superación",r.events.length,5,"mejoras"],["Experiencia",r.sessions,50,"sesiones"],["Veterano",r.sessions,100,"sesiones"]].forEach(function(a){var achieved=a[1]>=a[2],tile=el("div","sf4-badge"+(achieved?" unlocked":""));tile.appendChild(el("b",null,(achieved?"✓ ":"")+a[0]));tile.appendChild(el("p",null,Math.min(a[1],a[2])+" / "+a[2]+" "+a[3]));var bar=el("progress");bar.max=a[2];bar.value=Math.min(a[1],a[2]);bar.setAttribute("aria-label",a[0]);tile.appendChild(bar);bg.appendChild(tile);});b.appendChild(bg);section.appendChild(b);
     var c=el("div","sf2-card");c.appendChild(el("h3",null,"Récords personales"));c.appendChild(el("p","nota","Mayor carga registrada por ejercicio; las repeticiones se muestran como contexto, no como estimación de 1RM."));
     var list=el("ul"), vals=Object.keys(r.records).map(function(k){return r.records[k];}).sort(function(a,b){return b.k.localeCompare(a.k);});vals.slice(0,breve?3:vals.length).forEach(function(v){list.appendChild(el("li",null,v.n+" · "+v.kg+" kg"+(v.reps?" · "+v.reps+" reps":"")+" · "+v.k));});c.appendChild(vals.length?list:el("p",null,"Todavía no hay marcas guardadas."));section.appendChild(c);
-    if(!breve){var h=el("div","sf2-card");h.appendChild(el("h3",null,"Historial de mejoras"));r.events.forEach(function(v){h.appendChild(el("p",null,v.k+" · "+v.n+" · "+v.old+" → "+v.kg+" kg"));});if(!r.events.length)h.appendChild(el("p",null,"Todavía no hay mejoras sobre una marca anterior."));section.appendChild(h);
+    if(!breve){var hist=el("div","sf2-card");hist.appendChild(el("h3",null,"Últimas sesiones guardadas"));var dates=Object.keys(progreso).filter(function(k){return /^\d{4}-\d{2}-\d{2}$/.test(k)&&k<=clave(new Date())&&progreso[k].guardado;}).sort().reverse().slice(0,12);dates.forEach(function(k){var a=k.split("-"),e=entrenoCli(cliente,new Date(+a[0],+a[1]-1,+a[2]));hist.appendChild(el("p",null,k+" · "+(e&&e.titulo||"Sesión guardada")));});if(!dates.length)hist.appendChild(el("p",null,"Todavía no hay sesiones guardadas."));section.appendChild(hist);var h=el("div","sf2-card");h.appendChild(el("h3",null,"Historial de mejoras"));r.events.forEach(function(v){h.appendChild(el("p",null,v.k+" · "+v.n+" · "+v.old+" → "+v.kg+" kg"));});if(!r.events.length)h.appendChild(el("p",null,"Todavía no hay mejoras sobre una marca anterior."));section.appendChild(h);
       var q=el("div","sf2-card");q.appendChild(el("h3",null,"Valoraciones deportivas recientes"));r.ratings.slice(0,12).forEach(function(v){q.appendChild(el("p",null,v.k+" · RPE: "+(v.p.esfuerzo||"—")+" · Satisfacción: "+(v.p.satisfaccion||"—")+" · Dificultad: "+(v.p.dificultad||"—")));});if(!r.ratings.length)q.appendChild(el("p",null,"Sin valoraciones todavía."));section.appendChild(q);}
     root.appendChild(section);
   }
@@ -3128,6 +3186,7 @@
   function pintarDashboard3(){var root=$("sf3Dashboard");root.textContent="";root.appendChild(el("h3",null,"Panel del entrenador"));var grid=el("div","sf3-grid");root.appendChild(grid);function tile(t){var e=el("div","sf2-card",t);grid.appendChild(e);return e;}tile(DATOS.clientes.length+" clientes");var ad=tile("Adherencia: —"), alert=tile("Por revisar: —"), rec=tile("Mejoras de carga esta semana: —");var list=el("div");root.appendChild(list);if(!fbConf()){list.textContent="Configura Firebase para consultar actividad.";return;}var today=new Date(),start=new Date(today.getFullYear(),today.getMonth(),today.getDate()-idxSemana(today)), sk=clave(start), hk=clave(today);Promise.all(DATOS.clientes.map(function(c){return fetch(urlProg(c)+"?key="+encodeURIComponent(DATOS.firebase.apiKey)).then(function(r){if(r.status===404)return {};if(!r.ok)throw Error();return r.json().then(function(j){return j.fields&&j.fields.datos?JSON.parse(j.fields.datos.stringValue):{};});}).then(function(pr){var plan=0,done=0,high=0,records=Object.create(null),improvements=0;for(var i=0;i<=idxSemana(today);i++){var d=new Date(start.getFullYear(),start.getMonth(),start.getDate()+i),e=entrenoCli(c,d),p=pr[clave(d)];if(e&&!e.descanso){plan++;if(p&&p.guardado)done++;}if(p&&Number(p.esfuerzo)>=9)high++;}Object.keys(pr).sort().forEach(function(k){if(k>hk||!/^\d{4}-\d{2}-\d{2}$/.test(k))return;var q=k.split("-"),e=entrenoCli(c,new Date(+q[0],+q[1]-1,+q[2])),p=pr[k];if(!e||!p.guardado)return;var day=Object.create(null);recorrer(e,function(x,path){var r=p.pesos&&p.pesos[path],kg=r?numero(r.kg):null;if(x.nombre&&kg>0){var n=x.nombre.trim().toLowerCase();day[n]=Math.max(day[n]||0,kg);}});Object.keys(day).forEach(function(n){if(records[n]&&day[n]>records[n]&&k>=sk)improvements++;records[n]=Math.max(records[n]||0,day[n]);});});return {c:c,plan:plan,done:done,high:high,improvements:improvements};}).catch(function(){return {c:c,error:true};});})).then(function(rows){if(!root.contains(ad))return;var p=0,d=0,a=0,r=0,errors=0;rows.forEach(function(x){if(x.error){errors++;return;}p+=x.plan;d+=x.done;r+=x.improvements;if(x.plan>x.done||x.high){a++;var b=el("button","btn ghost",x.c.nombre+" · "+(x.plan-x.done)+" sesiones pendientes · "+x.high+" RPE ≥ 9");b.type="button";b.onclick=function(){cliente=x.c;abrirCalendario();};list.appendChild(b);}});ad.textContent="Adherencia semanal: "+(p?Math.round(d/p*100)+" %":"—");alert.textContent="Por revisar: "+a;rec.textContent="Mejoras de carga esta semana: "+r;list.appendChild(el("p","nota","Hasta hoy, según planificación actual. RPE elevado es una señal de revisión, no un diagnóstico."+(errors?" No se pudieron consultar "+errors+" clientes.":"")));});}
   function abrirProgreso() {
     if (!progCargado) { aviso("Aún se está cargando el progreso. Inténtalo en unos segundos.", true); return; }
+    $("dlgProg").classList.toggle("sf4-client",modo==="cliente");
     $("progTitulo").textContent = modo === "admin" ? "Progreso de " + cliente.nombre : "Mi progreso";
     $("sf2Progreso").textContent=""; pintarFase2($("sf2Progreso"),false);
     var sm = semanas(8), et = sm.map(function (x) { return x.et; });
