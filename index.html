@@ -686,11 +686,13 @@
   <input type="date" id="cpFecha">
   <label for="cpRep">Repetir en cuántas semanas seguidas (solo al copiar una semana)</label>
   <input type="number" id="cpRep" min="1" max="12" value="1">
-  <p class="nota">Si copias una semana, se pega en la semana que contiene esa fecha. Sustituye lo que haya en esos días. Se copia lo ya guardado.</p>
+  <label for="cpPolitica">Si existe una planificación de destino</label><select id="cpPolitica"><option value="skip">Conservar planificación existente</option><option value="replace">Sustituir solo días sin registros</option></select>
+  <p class="nota">Se copia lo ya guardado. Los días vacíos de origen no borran el destino. Se comprueba el progreso en Firebase antes de copiar.</p>
   <p class="error" id="cpError" role="alert"></p>
   <div class="botones"><button class="btn ghost" id="cpCancelar" type="button">Cancelar</button><button class="btn" id="cpCopiar" type="button">Copiar</button></div>
 </dialog>
 
+<dialog id="dlgPlantillas"><h2>Plantillas de entrenamiento</h2><p class="nota">Guarda el borrador actual como plantilla general, sin registros de progreso. Evita incluir datos personales en las notas.</p><label for="ptNombre">Nombre de la nueva plantilla</label><input id="ptNombre" maxlength="100"><button class="btn" id="ptGuardar" type="button">Guardar borrador como plantilla</button><hr class="sep"><label for="ptLista">Plantillas guardadas</label><select id="ptLista"></select><p id="ptDetalle" class="nota"></p><div class="botones" style="flex-wrap:wrap"><button class="btn ghost" id="ptRenombrar" type="button">Renombrar</button><button class="btn danger" id="ptEliminar" type="button">Eliminar</button><button class="btn" id="ptCargar" type="button">Cargar en editor</button><button class="btn ghost" id="ptCerrar" type="button">Cerrar</button></div><p class="nota">Cargar una plantilla no guarda ni publica el entrenamiento.</p></dialog>
 <div id="imprimir"></div>
 <div id="aviso" role="status" hidden></div>
 
@@ -834,6 +836,7 @@
       if (dia && Array.isArray(dia.ejercicios)) actualizarLista(dia.ejercicios);
     }
 
+    (DATOS.plantillas || []).forEach(function(t){actualizarDia(t.sesion);});
     (DATOS.clientes || []).forEach(function (c) {
       (c.rehab || []).forEach(actualizarDia);
       Object.keys(c.semanal || {}).forEach(function (dia) { actualizarDia(c.semanal[dia]); });
@@ -866,6 +869,7 @@
     (DATOS.biblioteca || []).forEach(function (item) {
       if ((item.familia || "").trim().toLowerCase() === anterior) item.familia = nombreNuevo;
     });
+    (DATOS.plantillas || []).forEach(function(t){actualizarDia(t.sesion);});
     (DATOS.clientes || []).forEach(function (c) {
       (c.rehab || []).forEach(actualizarDia);
       Object.keys(c.semanal || {}).forEach(function (dia) { actualizarDia(c.semanal[dia]); });
@@ -2323,6 +2327,7 @@
     var bc = el("button", "btn ghost", "Copiar a otras fechas"); bc.type = "button";
     bc.addEventListener("click", abrirCopiar);
     g.appendChild(bc);
+    var bt = el("button", "btn ghost", "Plantillas"); bt.type="button"; bt.onclick=abrirPlantillas; g.appendChild(bt);
     if (entrenoDe(f)) {
       var bq = el("button", "btn danger", "Quitar este día"); bq.type = "button";
       bq.addEventListener("click", quitarDia);
@@ -2378,7 +2383,12 @@
     return res;
   }
 
-  function guardarDia() {
+  async function guardarDia() {
+    if (borrador && borrador._desdePlantilla) {
+      if(ambito!=="dia"){aviso("Guarda la plantilla en una fecha concreta; usa Copiar para repetirla.",true);return;}
+      var c=cliente,k0=clave(seleccionado),draft=borrador;
+      try {var pr=await consultarProgresoCopia(c);if(cliente!==c||borrador!==draft||clave(seleccionado)!==k0)return;if(progresoProtegido(pr[k0])||(c.rmValoraciones||[]).some(function(r){return r.k===k0;})){aviso("Fecha protegida: existen registros de progreso.",true);return;}}catch(e){aviso(e.message,true);return;}
+    }
     var limpio = limpiar(borrador);
     if (!limpio) { aviso("Añade al menos un ejercicio, o marca el día como descanso.", true); return; }
     var k = clave(seleccionado), nd = DIAS[idxSemana(seleccionado)];
@@ -2829,27 +2839,32 @@
     $("dlgCopiar").showModal();
   }
   $("cpCancelar").addEventListener("click", function () { $("dlgCopiar").close(); });
-  $("cpCopiar").addEventListener("click", function () {
-    var v = $("cpFecha").value;
-    if (!v) { $("cpError").textContent = "Elige la fecha de destino."; return; }
-    var q = v.split("-"), dest = new Date(+q[0], +q[1] - 1, +q[2]);
-    var dst = DATOS.clientes[+$("cpCliente").value];
-    var sem = $("cpTipo").value === "semana", n = sem ? 7 : 1;
-    var o0 = sem ? new Date(seleccionado.getFullYear(), seleccionado.getMonth(), seleccionado.getDate() - idxSemana(seleccionado)) : seleccionado;
-    var d0 = sem ? new Date(dest.getFullYear(), dest.getMonth(), dest.getDate() - idxSemana(dest)) : dest;
-    dst.dias = dst.dias || {};
-    var cuenta = 0, reps = sem ? Math.max(1, Math.min(12, +$("cpRep").value || 1)) : 1;
-    for (var w = 0; w < reps; w++) for (var i = 0; i < n; i++) {
-      var o = new Date(o0.getFullYear(), o0.getMonth(), o0.getDate() + i);
-      var d = new Date(d0.getFullYear(), d0.getMonth(), d0.getDate() + i + 7 * w);
-      var e = entrenoCli(cliente, o), k = clave(d);
-      if (e) { dst.dias[k] = clonar(e); cuenta++; }
-      else if (entrenoCli(dst, d)) dst.dias[k] = null;
-    }
-    marcarSucio();
-    $("dlgCopiar").close();
-    pintarCalendario();
-    aviso(cuenta ? "Copiado (" + cuenta + (cuenta === 1 ? " día" : " días") + "). Recuerda pulsar «Publicar cambios»." : "No había entrenamientos que copiar en ese periodo.");
+  function plantillas(){return DATOS.plantillas || (DATOS.plantillas=[]);}
+  function refrescarPlantillas(){var l=$("ptLista"), old=l.value;l.textContent="";plantillas().forEach(function(t,i){var o=el("option",null,t.nombre);o.value=String(i);l.appendChild(o);});if(old!==""&&plantillas()[+old])l.value=old;var t=l.value!==""?plantillas()[+l.value]:null;$("ptDetalle").textContent=t?(t.sesion.titulo||"Entrenamiento")+" · "+(t.sesion.ejercicios||[]).length+" bloques":"No hay plantillas guardadas.";["ptRenombrar","ptEliminar","ptCargar"].forEach(function(id){$(id).disabled=!t;});}
+  function abrirPlantillas(){if(modo!=="admin")return;$("ptNombre").value=borrador.titulo||"";refrescarPlantillas();$("dlgPlantillas").showModal();}
+  $("ptLista").onchange=refrescarPlantillas;
+  $("ptCerrar").onclick=function(){$("dlgPlantillas").close();};
+  function nombrePlantillaValido(n,excepto){return n&&n.length<=100&&!plantillas().some(function(t,i){return i!==excepto&&t.nombre.toLowerCase()===n.toLowerCase();});}
+  $("ptGuardar").onclick=function(){var n=$("ptNombre").value.trim();if(!nombrePlantillaValido(n,-1)){aviso("Introduce un nombre único para la plantilla.",true);return;}var ses=limpiar(borrador);if(!ses){aviso("Añade ejercicios o marca descanso.",true);return;}plantillas().push({nombre:n,sesion:clonar(ses)});marcarSucio();$("ptLista").value="";refrescarPlantillas();$("ptLista").value=String(plantillas().length-1);refrescarPlantillas();aviso("Plantilla guardada. Publica los cambios.");};
+  $("ptRenombrar").onclick=function(){var i=+$("ptLista").value,t=plantillas()[i];if(!t)return;var n=prompt("Nuevo nombre",t.nombre);if(n===null)return;n=n.trim();if(!nombrePlantillaValido(n,i)){aviso("Introduce un nombre único válido.",true);return;}t.nombre=n;marcarSucio();refrescarPlantillas();};
+  $("ptEliminar").onclick=function(){var i=+$("ptLista").value;if(!plantillas()[i]||!confirm("¿Eliminar esta plantilla? Los entrenamientos existentes no cambiarán."))return;plantillas().splice(i,1);marcarSucio();refrescarPlantillas();};
+  $("ptCargar").onclick=function(){var t=plantillas()[+$("ptLista").value];if(!t||!confirm("¿Sustituir el borrador del editor? No se guardará hasta pulsar Guardar día."))return;borrador=clonar(t.sesion);borrador._desdePlantilla=true;borrador.descanso=!!borrador.descanso;ambito="dia";$("dlgPlantillas").close();pintarEditor();};
+  function progresoProtegido(p){return !!(p&&Object.keys(p).some(function(k){var v=p[k];return v&& (typeof v!=="object"||Object.keys(v).length>0);}));}
+  function consultarProgresoCopia(c){if(!fbConf())return Promise.reject(new Error("Firebase no configurado; no se puede comprobar el progreso."));return fetch(urlProg(c)+"?key="+encodeURIComponent(DATOS.firebase.apiKey),{cache:"no-store"}).then(function(r){if(r.status===404)return {};if(!r.ok)throw Error("No se pudo consultar el progreso.");return r.json().then(function(j){if(!j.fields||!j.fields.datos)throw Error("Formato de progreso desconocido.");var p=JSON.parse(j.fields.datos.stringValue);if(!p||typeof p!=="object"||Array.isArray(p))throw Error("Formato de progreso desconocido.");return p;});});}
+  $("cpCopiar").addEventListener("click", async function () {
+    var btn=$("cpCopiar"),err=$("cpError"),v=$("cpFecha").value;err.textContent="";
+    if(!v){err.textContent="Elige la fecha de destino.";return;}
+    var q=v.split("-"),dest=new Date(+q[0],+q[1]-1,+q[2]),dst=DATOS.clientes[+$("cpCliente").value],src=cliente;
+    if(!dst||!src||modo!=="admin")return;
+    var sem=$("cpTipo").value==="semana",n=sem?7:1,reps=sem?Math.max(1,Math.min(12,Math.floor(+$("cpRep").value||1))):1;
+    var o0=sem?new Date(seleccionado.getFullYear(),seleccionado.getMonth(),seleccionado.getDate()-idxSemana(seleccionado)):seleccionado;
+    var d0=sem?new Date(dest.getFullYear(),dest.getMonth(),dest.getDate()-idxSemana(dest)):dest;
+    var source=[],jobs=[],replace=$("cpPolitica").value==="replace";
+    for(var i=0;i<n;i++){var e=entrenoCli(src,new Date(o0.getFullYear(),o0.getMonth(),o0.getDate()+i));source.push(e?clonar(e):null);}
+    for(var w=0;w<reps;w++)for(var i=0;i<n;i++){if(!source[i])continue;var d=new Date(d0.getFullYear(),d0.getMonth(),d0.getDate()+i+7*w);jobs.push({d:d,k:clave(d),e:clonar(source[i])});}
+    if(!jobs.length){err.textContent="No hay entrenamientos guardados en el origen.";return;}
+    btn.disabled=true;btn.textContent="Comprobando…";
+    try{var pr=await consultarProgresoCopia(dst);if(!$("dlgCopiar").open||modo!=="admin"||cliente!==src)return;var protectedCount=0,existing=0,valid=[];jobs.forEach(function(j){if(progresoProtegido(pr[j.k])||(dst.rmValoraciones||[]).some(function(r){return r.k===j.k;})){protectedCount++;return;}if(!replace&&(hay(dst.dias,j.k)||entrenoCli(dst,j.d))){existing++;return;}valid.push(j);});var msg=valid.length+" días para copiar · "+protectedCount+" protegidos · "+existing+" con planificación conservada.";if(!valid.length){err.textContent=msg;return;}if(!confirm(msg+" ¿Continuar?"))return;dst.dias=dst.dias||{};valid.forEach(function(j){dst.dias[j.k]=j.e;});marcarSucio();$("dlgCopiar").close();pintarCalendario();aviso(msg+" Publica los cambios.");}catch(e){err.textContent=e.message+" No se ha copiado nada.";}finally{btn.disabled=false;btn.textContent="Copiar";}
   });
 
   /* ================= Vídeo ================= */
