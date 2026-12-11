@@ -1274,28 +1274,28 @@ var DATOS = {
                   "nombre": "Extensión torácica sobre foam roller",
                   "detalle": "x8 reps por zona, 2 zonas",
                   "video": "https://youtu.be/3jB90WP7HjQ",
-                  "familia": "Movilidad",
+                  "familia": "MOVILIDAD",
                   "descripcion": "Boca arriba, rodillo a nivel dorsal medio-alto, manos tras la nuca (apoyando la cabeza) y extensión suave sobre el rodillo. Ir cambiando de zona."
                 },
                 {
                   "nombre": "Libro abierto",
                   "detalle": "x8 reps por lado",
                   "video": "https://www.youtube.com/shorts/cncdlzYmbxg?feature=share",
-                  "familia": "Movilidad",
+                  "familia": "MOVILIDAD",
                   "descripcion": "De lado, caderas y rodillas a 90º con los brazos extendidos al frente. Rotar el brazo superior hacia atrás siguiendo la mano con la mirada, acompañando con la respiración."
                 },
                 {
                   "nombre": "Thread the needle",
                   "detalle": "x8 reps por lado",
                   "video": "https://www.youtube.com/shorts/h6_v-dZGLjY?feature=share",
-                  "familia": "Movilidad",
+                  "familia": "MOVILIDAD",
                   "descripcion": "En posición de cuadrupedia, pasar un brazo por debajo del otro rotando el tronco, y luego abrirlo hacia el techo."
                 },
                 {
                   "nombre": "Gato/camello",
                   "detalle": "x8 reps",
                   "video": "https://youtu.be/ZiC_9Yp5A68",
-                  "familia": "Movilidad",
+                  "familia": "MOVILIDAD",
                   "descripcion": "En posición de cuadrupedia, mover principalmente desde la zona torácica, no lumbar."
                 }
               ]
@@ -1309,20 +1309,20 @@ var DATOS = {
                   "nombre": "Retracción cervical",
                   "detalle": "x8 reps, manteniendo 3s",
                   "video": "https://youtu.be/fcMWc-9Hijw",
-                  "familia": "Movilidad",
+                  "familia": "MOVILIDAD",
                   "descripcion": "Boca arriba, llevar el mentón hacia atrás sin flexionar el cuello."
                 },
                 {
                   "nombre": "Flexión-extensión cervical",
                   "detalle": "x8 reps, manteniendo 3 s",
-                  "familia": "Movilidad",
+                  "familia": "MOVILIDAD",
                   "descripcion": "De rodillas, cerca de una pared y apoyando la cabeza en el fitball. Realizas una flexión-extensión cervical (el fitball se mueve arriba-abajo)",
                   "imagen": "imagenes/mwao0aqeyrd.jpg"
                 },
                 {
                   "nombre": "Rotación cervical",
                   "detalle": "x8 reps, manteniendo 3 s",
-                  "familia": "Movilidad",
+                  "familia": "MOVILIDAD",
                   "descripcion": "De rodillas, cerca de una pared y apoyando la cabeza en el fitball. Realizas una rotación cervical (el fitball se mueve derecha-izquierda)",
                   "imagen": "imagenes/mwao1n6y41h.jpg"
                 }
@@ -1372,21 +1372,21 @@ var DATOS = {
                   "nombre": "Pectoral mayor",
                   "detalle": "x30s",
                   "video": "https://www.youtube.com/shorts/tYzta3hjk1I?feature=share",
-                  "familia": "Estiramiento",
+                  "familia": "ESTIRAMIENTOS",
                   "descripcion": "Antebrazo apoyado en el marco, codo a 90°, paso adelante y rotación suave del tronco al lado contrario. Variar la altura del codo (90°, 120°, 150°) para trabajar distintas fibras."
                 },
                 {
                   "nombre": "Pectoral menor",
                   "detalle": "x30s",
                   "video": "https://www.youtube.com/shorts/F0BS9mB1eN0?feature=share",
-                  "familia": "Estiramiento",
+                  "familia": "ESTIRAMIENTOS",
                   "descripcion": "Mano apoyada en la pared con el brazo a unos 120-135° (por encima de la cabeza), rotar el tronco alejándose. Mantener el hombro hacia atrás y abajo."
                 },
                 {
                   "nombre": "Dorsal ancho",
                   "detalle": "x30s",
                   "video": "https://www.youtube.com/shorts/YaUmyBHs-9A?feature=share",
-                  "familia": "Estiramiento",
+                  "familia": "ESTIRAMIENTOS",
                   "descripcion": "Posición de plegaria, brazos extendidos, desplazar las manos hacia un lado para enfatizar cada dorsal."
                 },
                 {
@@ -1607,8 +1607,8 @@ var DATOS = {
     "ISOMÉTRICO",
     "EXCÉNTRICO",
     "CARDIO",
-    "Movilidad",
-    "Estiramiento",
+    "MOVILIDAD",
+    "ESTIRAMIENTOS",
     "ACCESORIOS"
   ],
   "biblioteca": [
@@ -2039,27 +2039,27 @@ var DATOS = {
     },
     {
       "nombre": "Extensión torácica sobre foam roller",
-      "familia": "Movilidad",
+      "familia": "MOVILIDAD",
       "video": "https://youtu.be/3jB90WP7HjQ"
     },
     {
       "nombre": "Libro abierto",
-      "familia": "Movilidad",
+      "familia": "MOVILIDAD",
       "video": "https://www.youtube.com/shorts/cncdlzYmbxg?feature=share"
     },
     {
       "nombre": "Thread the needle",
-      "familia": "Movilidad",
+      "familia": "MOVILIDAD",
       "video": "https://www.youtube.com/shorts/h6_v-dZGLjY?feature=share"
     },
     {
       "nombre": "Gato/camello",
-      "familia": "Movilidad",
+      "familia": "MOVILIDAD",
       "video": "https://youtu.be/ZiC_9Yp5A68"
     },
     {
       "nombre": "Retracción cervical",
-      "familia": "Movilidad",
+      "familia": "MOVILIDAD",
       "video": "https://youtu.be/fcMWc-9Hijw"
     },
     {
@@ -2089,22 +2089,22 @@ var DATOS = {
     },
     {
       "nombre": "Pectoral mayor",
-      "familia": "Estiramiento",
+      "familia": "ESTIRAMIENTOS",
       "video": "https://www.youtube.com/shorts/tYzta3hjk1I?feature=share"
     },
     {
       "nombre": "Pectoral menor",
-      "familia": "Estiramiento",
+      "familia": "ESTIRAMIENTOS",
       "video": "https://www.youtube.com/shorts/F0BS9mB1eN0?feature=share"
     },
     {
       "nombre": "Dorsal ancho",
-      "familia": "Estiramiento",
+      "familia": "ESTIRAMIENTOS",
       "video": "https://www.youtube.com/shorts/YaUmyBHs-9A?feature=share"
     },
     {
       "nombre": "Estiramientos cervicales",
-      "familia": "Estiramiento",
+      "familia": "ESTIRAMIENTOS",
       "video": "https://youtu.be/stQ4yI44Law"
     },
     {
@@ -2221,11 +2221,6 @@ var DATOS = {
       "nombre": "Hip thrust con mancuerna",
       "familia": "HIP THRUST",
       "video": "https://youtu.be/_DUsaQwJioc"
-    },
-    {
-      "nombre": "Sentadilla trasera con pausa",
-      "familia": "SENTADILLA",
-      "video": ""
     },
     {
       "nombre": "Hip thrust",
@@ -2508,13 +2503,8 @@ var DATOS = {
       "video": ""
     },
     {
-      "nombre": "Press inclinado con mancuernas y pausa",
-      "familia": "",
-      "video": ""
-    },
-    {
       "nombre": "Press hombro boca abajo",
-      "familia": "",
+      "familia": "ACCESORIOS",
       "video": "https://youtu.be/ujnlXhIMcKc"
     },
     {
@@ -2523,44 +2513,19 @@ var DATOS = {
       "video": "https://www.youtube.com/shorts/Ie8TJwDue40?feature=share"
     },
     {
-      "nombre": "Ángel boca abajo en colchoneta",
-      "familia": "",
-      "video": ""
-    },
-    {
-      "nombre": "Press inclinado con mancuernas (y pausa)",
-      "familia": "",
-      "video": ""
-    },
-    {
       "nombre": "Dominadas agarre prono",
       "familia": "DOMINADAS",
       "video": ""
     },
     {
       "nombre": "Flexión-extensión cervical",
-      "familia": "Movilidad",
+      "familia": "MOVILIDAD",
       "video": ""
     },
     {
       "nombre": "Rotación cervical",
-      "familia": "Movilidad",
+      "familia": "MOVILIDAD",
       "video": ""
-    },
-    {
-      "nombre": "Push press landmine unilateral",
-      "familia": "Empuje",
-      "video": "https://youtube.com/shorts/kmAo1GxDJ6g?si=juq2hkZo3Oyc74lu"
-    },
-    {
-      "nombre": "Medicinal ball slam",
-      "familia": "Empuje",
-      "video": "https://youtube.com/shorts/reIpHeafMuc?si=UG6a3gl16q2mgFCt"
-    },
-    {
-      "nombre": "Press militar sentado mancuernas",
-      "familia": "Empuje",
-      "video": "https://youtube.com/shorts/R0f2Of6Sl2A?si=XGvGDB8t_khdj-Rx"
     },
     {
       "nombre": "Press plano en polea",
