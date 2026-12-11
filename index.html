@@ -1146,8 +1146,13 @@ dialog.sf23-card input[type=checkbox]{width:auto;max-width:none;display:inline-b
     return p && p.guardado ? "ok" : "";
   }
 
+  // 2.8: snapshots are stored alongside the existing progress, never inferred for legacy records.
+  function sf28Snapshot(e){var copy=clonar(e),bib=biblioteca();recorrer(copy,function(x){var m=bib[(x.nombre||'').trim().toLowerCase()]||{};['familia','imagen','video'].forEach(function(k){if(!x[k]&&m[k])x[k]=m[k];});});return copy;}
+  function sf28Historical(c,d,pr){var p=pr&&pr[clave(d)];return p&&p.sesion28&&Array.isArray(p.sesion28.ejercicios)?p.sesion28:entrenoCli(c,d);}
+  function sf28Note(p,root){if(p&&(p.guardado||p.sesion28))root.appendChild(el('p','nota',p.sesion28?'Sesión original conservada · registro histórico':'Registro anterior a 2.8 · reconstruido desde la planificación actual; puede no coincidir con la original.'));}
   function entrenoDe(d) {
     var k = clave(d);
+    if(modo==="cliente"&&progreso[k]&&progreso[k].sesion28)return progreso[k].sesion28;
     if (hay(cliente.dias, k)) return cliente.dias[k];
     return (cliente.semanal && cliente.semanal[DIAS[idxSemana(d)]]) || null;
   }
@@ -1764,7 +1769,7 @@ dialog.sf23-card input[type=checkbox]{width:auto;max-width:none;display:inline-b
       var dayProg = pr[kFecha];
       if (!dayProg || !dayProg.pesos) return;
       var q = kFecha.split("-");
-      var e = entrenoCli(c, new Date(+q[0], +q[1] - 1, +q[2]));
+      var e = sf28Historical(c, new Date(+q[0], +q[1] - 1, +q[2]),pr);
       if (!e) return;
       recorrer(e, function (x, path) {
         var r = dayProg.pesos[path];
@@ -1975,6 +1980,7 @@ dialog.sf23-card input[type=checkbox]{width:auto;max-width:none;display:inline-b
     
     var bloqueado = estaGuardadoDia(seleccionado);
     var pd = progDia(false);
+    sf28Note(pd,p);
 
     if (e.descanso && !(e.ejercicios && e.ejercicios.length)) {
       p.appendChild(sfRestNote("Día de descanso. Toca recuperar."));
@@ -1989,7 +1995,7 @@ dialog.sf23-card input[type=checkbox]{width:auto;max-width:none;display:inline-b
     var resumenItems=el("p"); var progressBox=el("section","sf4-progress"), sessionBar=el("progress","client-meter");sessionBar.max=100;sessionBar.setAttribute("aria-label","Progreso de la sesión");progressBox.appendChild(resumenItems);progressBox.appendChild(sessionBar);sessionBar.hidden=!usa||!progCargado||!totalItems;
     function actualizarItems(){var n=0, q=progDia(false);for(var j=0;j<totalItems;j++)if(q&&q.hechos&&q.hechos[j])n++;resumenItems.textContent=usa&&progCargado?n+" de "+totalItems+" bloques completados":totalItems+" bloques de entrenamiento";sessionBar.value=totalItems?Math.round(n/totalItems*100):0;}
     actualizarItems();p.appendChild(progressBox);
-    var bib4=biblioteca();
+    var bib4=pd&&pd.sesion28?{}:biblioteca();
     var ul = el("ul", "ejercicios");
     (e.ejercicios || []).forEach(function (x, i) {
       var li = el("li", usa ? "item" : "");
@@ -2081,8 +2087,8 @@ dialog.sf23-card input[type=checkbox]{width:auto;max-width:none;display:inline-b
       });
       l.appendChild(i); return l;
     }
-    f.appendChild(campoP("kg", "Peso (kg)", "Ej. 60", "decimal"));
-    f.appendChild(campoP("reps", "Repeticiones", "Ej. 10-10-9", null));
+    f.appendChild(campoP("kg", "Peso máximo (kg)", "Ej. 60", "decimal"));
+    f.appendChild(campoP("reps", "Reps. con ese peso", "Ej. 4", "numeric"));
     w.appendChild(f); var delta=el("p","sf23-delta");w.appendChild(delta);function compare(){var current=sf23Kg(f.querySelector("input").value), prev=u&&sf23Kg(u.r.kg);delta.textContent=current>0&&prev>0?(current===prev?"Misma carga que la última sesión":(current>prev?"+":"")+Math.round((current-prev)*100)/100+" kg respecto a la última sesión"):"";delta.classList.toggle("sf23-good",current>prev&&prev>0);}f.addEventListener("input",compare);compare();
     return w;
   }
@@ -2141,6 +2147,8 @@ dialog.sf23-card input[type=checkbox]{width:auto;max-width:none;display:inline-b
         btnGuardarEntreno.textContent = "Guardando en servidor...";
         
         var d = progDia(true);
+        var oldSnapshot=d.sesion28;
+        if(!oldSnapshot)d.sesion28=sf28Snapshot(e);
         d.guardado = true;
         d.fechaReal26=clave(new Date());
         var ahora = new Date();
@@ -2148,6 +2156,7 @@ dialog.sf23-card input[type=checkbox]{width:auto;max-width:none;display:inline-b
         
         guardarProgresoDirecto(function (err) {
           d.guardado = false;
+          if(!oldSnapshot)delete d.sesion28;
           delete d.fechaGuardado; delete d.fechaReal26; sf23Draft();
           btnGuardarEntreno.disabled = false;
           btnGuardarEntreno.textContent = "Guardar entrenamiento";
@@ -2169,7 +2178,7 @@ dialog.sf23-card input[type=checkbox]{width:auto;max-width:none;display:inline-b
     var f = seleccionado;
     p.appendChild(el("p", "fecha", f.toLocaleDateString("es-ES", { weekday: "long", day: "numeric", month: "long" })));
 
-    var e = entrenoDe(f);
+    var e = sf28Historical(cliente,f,progreso);
     if (!e) {
       p.appendChild(el("h3", null, "Sin entrenamiento"));
       p.appendChild(el("p", "vacio", "No hay entrenamiento asignado para este día."));
@@ -2182,6 +2191,7 @@ dialog.sf23-card input[type=checkbox]{width:auto;max-width:none;display:inline-b
     if (e.notas) p.appendChild(el("p", "notas", e.notas));
 
     var pr = progreso[clave(f)];
+    sf28Note(pr,p);
     if (!pr || !pr.guardado) {
       p.appendChild(el("p", "vacio", "El cliente aún no ha guardado este entrenamiento. (Puedes editar la pauta abajo si lo deseas)."));
       p.appendChild(el("hr", "sep"));
@@ -2263,6 +2273,7 @@ dialog.sf23-card input[type=checkbox]{width:auto;max-width:none;display:inline-b
     btnVerPauta.type = "button";
     var btnEditarPauta = el("button", "btn ghost", "Editar entrenamiento");
     btnEditarPauta.type = "button";
+    btnEditarPauta.disabled=true; btnEditarPauta.title="Sesión realizada protegida";
     accionesPauta.appendChild(btnVerPauta);
     accionesPauta.appendChild(btnEditarPauta);
     p.appendChild(accionesPauta);
@@ -2599,7 +2610,9 @@ dialog.sf23-card input[type=checkbox]{width:auto;max-width:none;display:inline-b
     return res;
   }
 
+  async function sf28CanEdit(c,k,weekly){try{var pr=await consultarProgresoCopia(c);if(cliente!==c||clave(seleccionado)!==k)return false;var day=new Date(k+'T12:00:00');var blocked=Object.keys(pr).some(function(key){if(!/^\d{4}-\d{2}-\d{2}$/.test(key)||!progresoProtegido(pr[key]))return false;return key===k||(weekly&&!hay(c.dias,key)&&!pr[key].sesion28&&idxSemana(new Date(key+'T12:00:00'))===idxSemana(day));});if(blocked)aviso('Planificación protegida: existen registros en las fechas afectadas.',true);return !blocked;}catch(e){aviso(e.message,true);return false;}}
   async function guardarDia() {
+    var c28=cliente,k28=clave(seleccionado),b28=borrador,a28=ambito;if(!await sf28CanEdit(c28,k28,a28==='semana')||borrador!==b28||ambito!==a28)return;
     if (borrador && borrador._desdePlantilla) {
       if(ambito!=="dia"){aviso("Guarda la plantilla en una fecha concreta; usa Copiar para repetirla.",true);return;}
       var c=cliente,k0=clave(seleccionado),draft=borrador;
@@ -2621,14 +2634,16 @@ dialog.sf23-card input[type=checkbox]{width:auto;max-width:none;display:inline-b
     aviso("Día guardado. Pulsa «Publicar cambios» para que tu cliente lo vea.");
   }
 
-  function quitarDia() {
+  async function quitarDia() {
+    if(!await sf28CanEdit(cliente,clave(seleccionado),false))return;
     var k = clave(seleccionado);
     cliente.dias = cliente.dias || {};
     if (hayRutinaSemanal(seleccionado)) cliente.dias[k] = null; else delete cliente.dias[k];
     marcarSucio();
     seleccionar(seleccionado);
   }
-  function quitarSemana() {
+  async function quitarSemana() {
+    if(!await sf28CanEdit(cliente,clave(seleccionado),true))return;
     var nd = DIAS[idxSemana(seleccionado)];
     if (!confirm("Esto quita el entrenamiento de TODOS los " + DIAS_TXT[idxSemana(seleccionado)] + ". ¿Seguro?")) return;
     delete cliente.semanal[nd];
@@ -2804,7 +2819,7 @@ dialog.sf23-card input[type=checkbox]{width:auto;max-width:none;display:inline-b
       var h = new Date(), lun = new Date(h.getFullYear(), h.getMonth(), h.getDate() - idxSemana(h));
       var plan = 0, hecho = 0, suma = 0, nr = 0, ult = "", k;
       for (var i = 0; i < 7; i++) {
-        var d = new Date(lun.getFullYear(), lun.getMonth(), lun.getDate() + i), e = entrenoCli(c, d), q = pr[clave(d)];
+        var d = new Date(lun.getFullYear(), lun.getMonth(), lun.getDate() + i), e = sf28Historical(c,d,pr), q = pr[clave(d)];
         var t = e && !e.descanso ? (e.ejercicios || []).length : 0;
         plan += t;
         if (q) {
@@ -3207,7 +3222,7 @@ dialog.sf23-card input[type=checkbox]{width:auto;max-width:none;display:inline-b
     for (var w = n - 1; w >= 0; w--) {
       var a = new Date(lun.getFullYear(), lun.getMonth(), lun.getDate() - 7 * w), plan = 0, hecho = 0, suma = 0, nr = 0;
       for (var i = 0; i < 7; i++) {
-        var d = new Date(a.getFullYear(), a.getMonth(), a.getDate() + i), e = entrenoCli(cliente, d), q = progreso[clave(d)];
+        var d = new Date(a.getFullYear(), a.getMonth(), a.getDate() + i), e = sf28Historical(cliente,d,progreso), q = progreso[clave(d)];
         var t = e && !e.descanso ? (e.ejercicios || []).length : 0;
         plan += t;
         if (q) {
@@ -3256,7 +3271,7 @@ dialog.sf23-card input[type=checkbox]{width:auto;max-width:none;display:inline-b
     var m = {};
     Object.keys(progreso).sort().forEach(function (k) {
       var pr = progreso[k]; if (!pr.pesos) return;
-      var q = k.split("-"), e = entrenoCli(cliente, new Date(+q[0], +q[1] - 1, +q[2]));
+      var q = k.split("-"), e = sf28Historical(cliente,new Date(+q[0], +q[1] - 1, +q[2]),progreso);
       if (!e) return;
       recorrer(e, function (x, path) {
         var r = pr.pesos[path], kg = r ? numero(r.kg) : null;
@@ -3298,13 +3313,13 @@ dialog.sf23-card input[type=checkbox]{width:auto;max-width:none;display:inline-b
     var hoy=new Date(), hoyK=clave(hoy), keys=Object.keys(progreso).filter(function(k){return /^\d{4}-\d{2}-\d{2}$/.test(k)&&k<=hoyK&&progreso[k].guardado;}).sort();
     var first=keys[0], records=Object.create(null), events=[], sessions=0, ratings=[];
     var filter=modo==="cliente"&&Array.isArray(cliente.graficosVisibles)&&cliente.graficosVisibles.length?cliente.graficosVisibles.map(function(x){return x.trim().toLowerCase();}):null;
-    keys.forEach(function(k){var pr=progreso[k], a=k.split("-"), e=entrenoCli(cliente,new Date(+a[0],+a[1]-1,+a[2])); if(!e||e.descanso)return;
+    keys.forEach(function(k){var pr=progreso[k], a=k.split("-"), e=sf28Historical(cliente,new Date(+a[0],+a[1]-1,+a[2]),progreso); if(!e||e.descanso)return;
       sessions++; if(pr.esfuerzo||pr.satisfaccion||pr.dificultad) ratings.push({k:k,p:pr});
       var daily=Object.create(null); recorrer(e,function(x,path){var r=pr.pesos&&pr.pesos[path], kg=r?numero(r.kg):null; if(!x.nombre||kg===null||!isFinite(kg)||kg<=0)return;var n=x.nombre.trim(), id=n.toLowerCase();if(filter&&filter.indexOf(id)<0)return;
         if(!daily[id]||kg>daily[id].kg)daily[id]={n:n,kg:kg,k:k,reps:r.reps||""};});
       Object.keys(daily).forEach(function(id){var v=daily[id], old=records[id];if(!old||v.kg>old.kg){if(old)events.push({n:v.n,k:k,kg:v.kg,old:old.kg,reps:v.reps});records[id]=v;}});
     });
-    function week(offset,limit){var start=new Date(hoy.getFullYear(),hoy.getMonth(),hoy.getDate()-idxSemana(hoy)-offset*7), plan=0,done=0;for(var i=0;i<7;i++){var d=new Date(start.getFullYear(),start.getMonth(),start.getDate()+i),k=clave(d),e=entrenoCli(cliente,d);if(!first||k<first||(limit&&k>hoyK)||!e||e.descanso)continue;plan++;if(progreso[k]&&progreso[k].guardado)done++;}return {plan:plan,done:done};}
+    function week(offset,limit){var start=new Date(hoy.getFullYear(),hoy.getMonth(),hoy.getDate()-idxSemana(hoy)-offset*7), plan=0,done=0;for(var i=0;i<7;i++){var d=new Date(start.getFullYear(),start.getMonth(),start.getDate()+i),k=clave(d),e=sf28Historical(cliente,d,progreso);if(!first||k<first||(limit&&k>hoyK)||!e||e.descanso)continue;plan++;if(progreso[k]&&progreso[k].guardado)done++;}return {plan:plan,done:done};}
     var plan=0,done=0,streak=0;for(var w=0;w<4;w++){var a=week(w,true);plan+=a.plan;done+=a.done;}
     for(var w=1;w<=520;w++){var a=week(w,false);if(!a.plan||a.done!==a.plan)break;streak++;}
     return {sessions:sessions,records:records,events:events.reverse(),ratings:ratings.reverse(),plan:plan,done:done,streak:streak};
@@ -3318,7 +3333,7 @@ dialog.sf23-card input[type=checkbox]{width:auto;max-width:none;display:inline-b
     var b=el("div","sf2-card");b.appendChild(el("h3",null,"Insignias"));b.appendChild(el("p",null,badges.length+" de 5 hitos alcanzados"));var bg=el("div","sf4-badges");[["Constancia",r.streak,4,"semanas"],["Disciplina",r.streak,12,"semanas"],["Superación",r.events.length,5,"mejoras"],["Experiencia",r.sessions,50,"sesiones"],["Veterano",r.sessions,100,"sesiones"]].forEach(function(a){var achieved=a[1]>=a[2],tile=el("div","sf4-badge"+(achieved?" unlocked":""));tile.appendChild(sfIcon(({Constancia:"flame",Disciplina:"calendar",Superación:"trophy",Experiencia:"train",Veterano:"medal"})[a[0]],"sf-medal"));tile.appendChild(el("b",null,a[0]));tile.appendChild(el("p",null,Math.min(a[1],a[2])+" / "+a[2]+" "+a[3]));var bar=el("progress");bar.max=a[2];bar.value=Math.min(a[1],a[2]);bar.setAttribute("aria-label",a[0]);tile.appendChild(bar);bg.appendChild(tile);});b.appendChild(bg);section.appendChild(b);
     var c=el("div","sf2-card");c.appendChild(el("h3",null,"Récords personales"));c.appendChild(el("p","nota","Mayor carga registrada por ejercicio; las repeticiones se muestran como contexto, no como estimación de 1RM."));
     var list=el("ul"), vals=Object.keys(r.records).map(function(k){return r.records[k];}).sort(function(a,b){return b.k.localeCompare(a.k);});vals.slice(0,breve?3:vals.length).forEach(function(v){list.appendChild(el("li",null,v.n+" · "+v.kg+" kg"+(v.reps?" · "+v.reps+" reps":"")+" · "+v.k));});c.appendChild(vals.length?list:el("p",null,"Todavía no hay marcas guardadas."));section.appendChild(c);
-    if(!breve){var hist=el("div","sf2-card");hist.appendChild(el("h3",null,"Últimas sesiones guardadas"));var dates=Object.keys(progreso).filter(function(k){return /^\d{4}-\d{2}-\d{2}$/.test(k)&&k<=clave(new Date())&&progreso[k].guardado;}).sort().reverse().slice(0,12);dates.forEach(function(k){var a=k.split("-"),e=entrenoCli(cliente,new Date(+a[0],+a[1]-1,+a[2]));hist.appendChild(el("p",null,k+" · "+(e&&e.titulo||"Sesión guardada")));});if(!dates.length)hist.appendChild(el("p",null,"Todavía no hay sesiones guardadas."));section.appendChild(hist);var h=el("div","sf2-card");h.appendChild(el("h3",null,"Historial de mejoras"));r.events.forEach(function(v){h.appendChild(el("p",null,v.k+" · "+v.n+" · "+v.old+" → "+v.kg+" kg"));});if(!r.events.length)h.appendChild(el("p",null,"Todavía no hay mejoras sobre una marca anterior."));section.appendChild(h);
+    if(!breve){var hist=el("div","sf2-card");hist.appendChild(el("h3",null,"Últimas sesiones guardadas"));var dates=Object.keys(progreso).filter(function(k){return /^\d{4}-\d{2}-\d{2}$/.test(k)&&k<=clave(new Date())&&progreso[k].guardado;}).sort().reverse().slice(0,12);dates.forEach(function(k){var a=k.split("-"),e=sf28Historical(cliente,new Date(+a[0],+a[1]-1,+a[2]),progreso);hist.appendChild(el("p",null,k+" · "+(e&&e.titulo||"Sesión guardada")));});if(!dates.length)hist.appendChild(el("p",null,"Todavía no hay sesiones guardadas."));section.appendChild(hist);var h=el("div","sf2-card");h.appendChild(el("h3",null,"Historial de mejoras"));r.events.forEach(function(v){h.appendChild(el("p",null,v.k+" · "+v.n+" · "+v.old+" → "+v.kg+" kg"));});if(!r.events.length)h.appendChild(el("p",null,"Todavía no hay mejoras sobre una marca anterior."));section.appendChild(h);
       var q=el("div","sf2-card");q.appendChild(el("h3",null,"Valoraciones deportivas recientes"));r.ratings.slice(0,12).forEach(function(v){q.appendChild(el("p",null,v.k+" · RPE: "+(v.p.esfuerzo||"—")+" · Satisfacción: "+(v.p.satisfaccion||"—")+" · Dificultad: "+(v.p.dificultad||"—")));});if(!r.ratings.length)q.appendChild(el("p",null,"Sin valoraciones todavía."));section.appendChild(q);}
     root.appendChild(section);
   }
@@ -3329,7 +3344,7 @@ dialog.sf23-card input[type=checkbox]{width:auto;max-width:none;display:inline-b
     root.appendChild(el("p","nota","Estimación de Epley, no una prueba máxima. Solo valoraciones confirmadas por el entrenador (1–10 repeticiones incluyendo RIR)."));
     var vals=(c.rmValoraciones||[]).filter(function(v){return rmPermitido(v.nombre)&& (modo!=="cliente"||!Array.isArray(c.graficosVisibles)||!c.graficosVisibles.length||c.graficosVisibles.some(function(n){return n.trim().toLowerCase()===v.nombre.trim().toLowerCase();}));});
     if(modo==="admin"){
-      var registros=[];Object.keys(pr||{}).sort().reverse().forEach(function(k){if(!/^\d{4}-\d{2}-\d{2}$/.test(k))return;var q=k.split("-"),e=entrenoCli(c,new Date(+q[0],+q[1]-1,+q[2]));if(!e||e.descanso)return;recorrer(e,function(x,path){var r=pr[k].pesos&&pr[k].pesos[path],kg=r?numero(r.kg):null;if(x.nombre&&rmPermitido(x.nombre)&&kg>0&&isFinite(kg))registros.push({k:k,path:String(path),nombre:x.nombre,kg:kg});});});
+      var registros=[];Object.keys(pr||{}).sort().reverse().forEach(function(k){if(!/^\d{4}-\d{2}-\d{2}$/.test(k))return;var q=k.split("-"),e=sf28Historical(c,new Date(+q[0],+q[1]-1,+q[2]),pr);if(!e||e.descanso)return;recorrer(e,function(x,path){var r=pr[k].pesos&&pr[k].pesos[path],kg=r?numero(r.kg):null;if(x.nombre&&rmPermitido(x.nombre)&&kg>0&&isFinite(kg))registros.push({k:k,path:String(path),nombre:x.nombre,kg:kg});});});
       var sel=el("select"), rep=el("input"), rir=el("input"), grid=el("div","sf3-grid");sel.setAttribute("aria-label","Registro de carga");
       registros.forEach(function(v,i){var o=el("option",null,v.k+" · "+v.nombre+" · "+v.kg+" kg · bloque "+v.path);o.value=String(i);sel.appendChild(o);});
       if(registros.length){root.appendChild(sel);function campo(t,input){var l=el("label",null,t);l.appendChild(input);grid.appendChild(l);}rep.type=rir.type="number";rep.min=1;rep.max=10;rir.min=0;rir.max=9;rep.step=rir.step=1;campo("Repeticiones realizadas",rep);campo("RIR (opcional)",rir);root.appendChild(grid);
@@ -3349,7 +3364,7 @@ dialog.sf23-card input[type=checkbox]{width:auto;max-width:none;display:inline-b
     function drawRM(k){out.textContent="";if(!grupos[k]||!grupos[k].length){out.appendChild(el("p","nota","Todavía no hay valoraciones de 1RM para este ejercicio."));return;}var a=grupos[k].sort(function(x,y){return x.k.localeCompare(y.k);}), daily=Object.create(null);a.forEach(function(v){daily[v.k]=Math.max(daily[v.k]||0,v.rm);});var box=el("div","sf3-panel");box.appendChild(el("h3",null,a[0].nombre));var l=Object.keys(daily).sort().map(function(k){return {k:k,kg:daily[k]};});l=sf26Filter(l,periodRM.value);if(!l.length){out.appendChild(el("p","nota","Sin valoraciones en este período."));return;}box.appendChild(el("p",null,"Última valoración: "+l[l.length-1].kg+" kg · Variación: "+Math.round((l[l.length-1].kg-l[0].kg)*100)/100+" kg"));var graf=el("div","graf");graf.innerHTML=svgLineas([{n:a[0].nombre,ci:0,l:l}]);box.appendChild(graf);a.slice().reverse().forEach(function(v){var row=el("p",null,v.k+" · "+v.kg+" kg × "+v.reps+" · RIR "+(v.rir===null?"sin confirmar":v.rir)+" · 1RM "+v.rm+" kg");if(modo==="admin"){var del=el("button","btn danger sm","Eliminar valoración");del.type="button";del.onclick=function(){if(!confirm("¿Eliminar esta valoración?"))return;c.rmValoraciones.splice(c.rmValoraciones.indexOf(v),1);marcarSucio();pintarRM(root,c,pr);};row.appendChild(del);}box.appendChild(row);});out.appendChild(box);}
     if(!keys.length)root.appendChild(el("p","nota","Todavía no hay ejercicios con valoraciones de fuerza disponibles."));
   }
-  function pintarDashboard3(){var root=$("sf3Dashboard");root.textContent="";root.appendChild(el("h3",null,"Panel del entrenador"));var grid=el("div","sf3-grid");root.appendChild(grid);function tile(t){var e=el("div","sf2-card",t);grid.appendChild(e);return e;}tile(DATOS.clientes.length+" clientes");var ad=tile("Adherencia: —"), alert=tile("Por revisar: —"), rec=tile("Mejoras de carga esta semana: —");var list=el("div");root.appendChild(list);sf27Dashboard(root);if(!fbConf()){list.textContent="Configura Firebase para consultar actividad.";return;}var today=new Date(),start=new Date(today.getFullYear(),today.getMonth(),today.getDate()-idxSemana(today)), sk=clave(start), hk=clave(today);Promise.all(DATOS.clientes.map(function(c){return fetch(urlProg(c)+"?key="+encodeURIComponent(DATOS.firebase.apiKey)).then(function(r){if(r.status===404)return {};if(!r.ok)throw Error();return r.json().then(function(j){return j.fields&&j.fields.datos?JSON.parse(j.fields.datos.stringValue):{};});}).then(function(pr){var plan=0,done=0,high=0,records=Object.create(null),improvements=0;for(var i=0;i<=idxSemana(today);i++){var d=new Date(start.getFullYear(),start.getMonth(),start.getDate()+i),e=entrenoCli(c,d),p=pr[clave(d)];if(e&&!e.descanso){plan++;if(p&&p.guardado)done++;}if(p&&Number(p.esfuerzo)>=9)high++;}Object.keys(pr).sort().forEach(function(k){if(k>hk||!/^\d{4}-\d{2}-\d{2}$/.test(k))return;var q=k.split("-"),e=entrenoCli(c,new Date(+q[0],+q[1]-1,+q[2])),p=pr[k];if(!e||!p.guardado)return;var day=Object.create(null);recorrer(e,function(x,path){var r=p.pesos&&p.pesos[path],kg=r?numero(r.kg):null;if(x.nombre&&kg>0){var n=x.nombre.trim().toLowerCase();day[n]=Math.max(day[n]||0,kg);}});Object.keys(day).forEach(function(n){if(records[n]&&day[n]>records[n]&&k>=sk)improvements++;records[n]=Math.max(records[n]||0,day[n]);});});return {c:c,plan:plan,done:done,high:high,improvements:improvements};}).catch(function(){return {c:c,error:true};});})).then(function(rows){if(!root.contains(ad))return;var p=0,d=0,a=0,r=0,errors=0;rows.forEach(function(x){if(x.error){errors++;return;}p+=x.plan;d+=x.done;r+=x.improvements;if(x.plan>x.done||x.high){a++;var b=el("button","btn ghost",x.c.nombre+" · "+(x.plan-x.done)+" sesiones pendientes · "+x.high+" RPE ≥ 9");b.type="button";b.onclick=function(){cliente=x.c;abrirCalendario();};list.appendChild(b);}});ad.textContent="Adherencia semanal: "+(p?Math.round(d/p*100)+" %":"—");alert.textContent="Por revisar: "+a;rec.textContent="Mejoras de carga esta semana: "+r;list.appendChild(el("p","nota","Hasta hoy, según planificación actual. RPE elevado es una señal de revisión, no un diagnóstico."+(errors?" No se pudieron consultar "+errors+" clientes.":"")));});}
+  function pintarDashboard3(){var root=$("sf3Dashboard");root.textContent="";root.appendChild(el("h3",null,"Panel del entrenador"));var grid=el("div","sf3-grid");root.appendChild(grid);function tile(t){var e=el("div","sf2-card",t);grid.appendChild(e);return e;}tile(DATOS.clientes.length+" clientes");var ad=tile("Adherencia: —"), alert=tile("Por revisar: —"), rec=tile("Mejoras de carga esta semana: —");var list=el("div");root.appendChild(list);sf27Dashboard(root);if(!fbConf()){list.textContent="Configura Firebase para consultar actividad.";return;}var today=new Date(),start=new Date(today.getFullYear(),today.getMonth(),today.getDate()-idxSemana(today)), sk=clave(start), hk=clave(today);Promise.all(DATOS.clientes.map(function(c){return fetch(urlProg(c)+"?key="+encodeURIComponent(DATOS.firebase.apiKey)).then(function(r){if(r.status===404)return {};if(!r.ok)throw Error();return r.json().then(function(j){return j.fields&&j.fields.datos?JSON.parse(j.fields.datos.stringValue):{};});}).then(function(pr){var plan=0,done=0,high=0,records=Object.create(null),improvements=0;for(var i=0;i<=idxSemana(today);i++){var d=new Date(start.getFullYear(),start.getMonth(),start.getDate()+i),e=sf28Historical(c,d,pr),p=pr[clave(d)];if(e&&!e.descanso){plan++;if(p&&p.guardado)done++;}if(p&&Number(p.esfuerzo)>=9)high++;}Object.keys(pr).sort().forEach(function(k){if(k>hk||!/^\d{4}-\d{2}-\d{2}$/.test(k))return;var q=k.split("-"),e=sf28Historical(c,new Date(+q[0],+q[1]-1,+q[2]),pr),p=pr[k];if(!e||!p.guardado)return;var day=Object.create(null);recorrer(e,function(x,path){var r=p.pesos&&p.pesos[path],kg=r?numero(r.kg):null;if(x.nombre&&kg>0){var n=x.nombre.trim().toLowerCase();day[n]=Math.max(day[n]||0,kg);}});Object.keys(day).forEach(function(n){if(records[n]&&day[n]>records[n]&&k>=sk)improvements++;records[n]=Math.max(records[n]||0,day[n]);});});return {c:c,plan:plan,done:done,high:high,improvements:improvements};}).catch(function(){return {c:c,error:true};});})).then(function(rows){if(!root.contains(ad))return;var p=0,d=0,a=0,r=0,errors=0;rows.forEach(function(x){if(x.error){errors++;return;}p+=x.plan;d+=x.done;r+=x.improvements;if(x.plan>x.done||x.high){a++;var b=el("button","btn ghost",x.c.nombre+" · "+(x.plan-x.done)+" sesiones pendientes · "+x.high+" RPE ≥ 9");b.type="button";b.onclick=function(){cliente=x.c;abrirCalendario();};list.appendChild(b);}});ad.textContent="Adherencia semanal: "+(p?Math.round(d/p*100)+" %":"—");alert.textContent="Por revisar: "+a;rec.textContent="Mejoras de carga esta semana: "+r;list.appendChild(el("p","nota","Hasta hoy, con copia original cuando existe; el resto según planificación actual. RPE elevado es una señal de revisión, no un diagnóstico."+(errors?" No se pudieron consultar "+errors+" clientes.":"")));});}
   var sfProgressTab="resumen";
   function devolverProgreso(){var c=$("sfProgressContent");c.querySelectorAll(".sf23-extra").forEach(function(n){n.remove();});if(c.parentNode!==$("dlgProg"))$("dlgProg").insertBefore(c,$("pgCerrar").parentNode);c.querySelectorAll("[data-sf-progress]").forEach(function(n){n.hidden=false;delete n.dataset.sfProgress;});}
   function organizarProgreso(){
@@ -3438,9 +3453,9 @@ dialog.sf23-card input[type=checkbox]{width:auto;max-width:none;display:inline-b
   function sf23Blocks(c){var d=sf27Dialog("Periodización · "+c.nombre),list=el("div"),form=el("section","coach-period"),editing=null;d.appendChild(el("p","nota","Organiza etapas de preparación. Crear o editar un bloque no cambia las sesiones; duplicarlo sí copia la planificación."));d.appendChild(list);d.appendChild(form);var heading=el("h3",null,"Añadir bloque");form.appendChild(heading);function field(t,type){var l=el("label",null,t),i=el("input");i.type=type;l.appendChild(i);form.appendChild(l);return i;}var n=field("Nombre","text"),a=field("Inicio","date"),b=field("Fin","date"),o=field("Objetivo deportivo","text");function reset(){editing=null;heading.textContent="Añadir bloque";n.value=o.value="";a.value=b.value=clave(new Date());}function refresh(){draw();if(cliente===c&&modo==="admin")pintarCalendario();if(!$("vistaClientes").hidden)pintarClientes();}function draw(){list.textContent="";var today=clave(new Date());var blocks=(c.bloques23||[]).slice().sort(function(x,y){return x.inicio.localeCompare(y.inicio);});if(!blocks.length)list.appendChild(el("p","nota","Todavía no hay bloques."));blocks.forEach(function(x){var r=el("section","coach-period-row");r.appendChild(el("strong",null,x.nombre));r.appendChild(el("p","coach-block-label",x.fin<today?"Finalizado":x.inicio>today?"Planificado":"En curso"));r.appendChild(el("p",null,x.inicio+" — "+x.fin));r.appendChild(el("p","nota",x.objetivo||"Sin objetivo"));var buttons=el("div","coach-period-actions");r.appendChild(buttons);buttons.appendChild(sf27Button("Editar",function(){editing=x;heading.textContent="Editar bloque";n.value=x.nombre;a.value=x.inicio;b.value=x.fin;o.value=x.objetivo||"";n.focus();}));buttons.appendChild(sf27Button("Ver calendario",function(){d.close();cliente=c;abrirCalendario();var day=sf27Date(x.inicio);vista=new Date(day.getFullYear(),day.getMonth(),1);seleccionar(day);pintarCalendario();}));buttons.appendChild(sf27Button("Eliminar",function(){if(confirm("¿Eliminar bloque? No se borrarán rutinas.")){c.bloques23.splice(c.bloques23.indexOf(x),1);marcarSucio();reset();refresh();}}));list.appendChild(r);});}form.appendChild(sf27Button("Guardar bloque",function(){if(!n.value.trim()||!a.value||!b.value||a.value>b.value)return aviso("Completa nombre y fechas válidas.",true);if((c.bloques23||[]).some(function(x){return x!==editing&&x.inicio<=b.value&&x.fin>=a.value;}))return aviso("Las fechas se solapan con otro bloque.",true);var data={nombre:n.value.trim(),inicio:a.value,fin:b.value,objetivo:o.value.trim()};if(editing)Object.assign(editing,data);else(c.bloques23||(c.bloques23=[])).push(data);marcarSucio();reset();refresh();}));form.appendChild(sf27Button("Cancelar edición",reset));d.appendChild(sf27Button("Duplicar mesociclo",function(){if(!(c.bloques23||[]).length)return aviso("Crea primero un bloque.",true);d.close();sf27Duplicate(c);}));d.appendChild(sf27Button("Cerrar",function(){d.close();}));reset();draw();d.showModal();}
 
   function sf23Comment(root,admin){var k=clave(seleccionado),c=cliente,existing=(c.comentarios23||{})[k]||"";if(!admin&&!existing)return;var box=el("section","sf23-card");box.appendChild(el("h3",null,"Comentario del entrenador"));if(admin){var ta=el("textarea");ta.value=existing;ta.maxLength=500;ta.placeholder="Comentario técnico, sin datos personales ni médicos";box.appendChild(ta);var b=el("button","btn ghost","Guardar comentario");b.onclick=function(){c.comentarios23=c.comentarios23||{};if(ta.value.trim())c.comentarios23[k]=ta.value.trim();else delete c.comentarios23[k];marcarSucio();aviso("Comentario preparado. Publica los cambios.");};box.appendChild(b);}else box.appendChild(el("p",null,existing));root.appendChild(box);}
-  function sf23Monthly(){var box=el("section","sf23-card sf23-extra");box.appendChild(el("h3",null,"Tu mes en números"));var m=el("input");m.type="month";m.value=clave(new Date()).slice(0,7);m.max=m.value;m.setAttribute("aria-label","Mes del informe");box.appendChild(m);var out=el("div","sf23-grid");box.appendChild(out);function draw(){out.textContent="";if(!/^\d{4}-\d{2}$/.test(m.value))return;var a=m.value.split("-"),year=+a[0],month=+a[1]-1,plan=0,done=0,first=Object.keys(progreso).filter(function(k){return progreso[k].guardado;}).sort()[0];for(var i=1;i<=new Date(year,month+1,0).getDate();i++){var d=new Date(year,month,i),k=clave(d),e=entrenoCli(cliente,d);if(!first||k<first||k>clave(new Date())||!e||e.descanso)continue;plan++;if(progreso[k]&&progreso[k].guardado)done++;}var r=resumenFase2();[[done+" / "+plan,"Sesiones guardadas"],[plan?Math.round(done/plan*100)+" %":"—","Adherencia"],[r.events.filter(function(v){return v.k.slice(0,7)===m.value;}).length,"Mejoras de carga"]].forEach(function(v){var t=el("div","sf2-card");t.appendChild(el("strong",null,v[0]));t.appendChild(el("p",null,v[1]));out.appendChild(t);});}m.onchange=draw;draw();box.appendChild(el("p","nota","Según planificación actual, desde el primer registro y hasta hoy."));return box;}
+  function sf23Monthly(){var box=el("section","sf23-card sf23-extra");box.appendChild(el("h3",null,"Tu mes en números"));var m=el("input");m.type="month";m.value=clave(new Date()).slice(0,7);m.max=m.value;m.setAttribute("aria-label","Mes del informe");box.appendChild(m);var out=el("div","sf23-grid");box.appendChild(out);function draw(){out.textContent="";if(!/^\d{4}-\d{2}$/.test(m.value))return;var a=m.value.split("-"),year=+a[0],month=+a[1]-1,plan=0,done=0,first=Object.keys(progreso).filter(function(k){return progreso[k].guardado;}).sort()[0];for(var i=1;i<=new Date(year,month+1,0).getDate();i++){var d=new Date(year,month,i),k=clave(d),e=sf28Historical(cliente,d,progreso);if(!first||k<first||k>clave(new Date())||!e||e.descanso)continue;plan++;if(progreso[k]&&progreso[k].guardado)done++;}var r=resumenFase2();[[done+" / "+plan,"Sesiones guardadas"],[plan?Math.round(done/plan*100)+" %":"—","Adherencia"],[r.events.filter(function(v){return v.k.slice(0,7)===m.value;}).length,"Mejoras de carga"]].forEach(function(v){var t=el("div","sf2-card");t.appendChild(el("strong",null,v[0]));t.appendChild(el("p",null,v[1]));out.appendChild(t);});}m.onchange=draw;draw();box.appendChild(el("p","nota","Sesiones con copia original conservada; los días sin copia se calculan según la planificación actual."));return box;}
   function sf23Search(){var box=el("section","sf23-card sf23-extra");var q=el("input");q.placeholder="Buscar familia o ejercicio";q.setAttribute("aria-label","Buscar ejercicio");box.appendChild(q);var results=el("div","sf23-row");box.appendChild(results);var pe=pesosPorEjercicio();function draw(){results.textContent="";var term=q.value.trim().toLowerCase();if(!term)return;Object.keys(pe).forEach(function(k){var f=pe[k];if(f.n.toLowerCase().includes(term)||Object.keys(f.v).some(function(v){return f.v[v].n.toLowerCase().includes(term);})){var b=el("button","btn ghost",f.n);b.onclick=function(){$("pgEj").value=k;$("pgEj").onchange();};results.appendChild(b);}});if(!results.children.length)results.textContent="Sin coincidencias";}q.oninput=draw;return box;}
-  function sf23History(){var box=el("section","sf23-card sf23-extra");box.appendChild(el("h3",null,"Historial completo"));var keys=Object.keys(progreso).filter(function(k){return /^\d{4}-\d{2}-\d{2}$/.test(k)&&progreso[k].guardado;}).sort().reverse();keys.forEach(function(k){var a=k.split("-"),d=new Date(+a[0],+a[1]-1,+a[2]),e=entrenoCli(cliente,d),b=el("button","btn ghost full",k+" · "+(e&&e.titulo||"Sesión guardada"));if(progreso[k].fechaReal26&&progreso[k].fechaReal26!==k)b.appendChild(el("span","nota"," · Realizado: "+progreso[k].fechaReal26));b.onclick=function(){abrirSeccionCliente("Entreno",d,true);};box.appendChild(b);});if(!keys.length)box.appendChild(el("p",null,"Sin sesiones guardadas."));return box;}
+  function sf23History(){var box=el("section","sf23-card sf23-extra");box.appendChild(el("h3",null,"Historial completo"));var keys=Object.keys(progreso).filter(function(k){return /^\d{4}-\d{2}-\d{2}$/.test(k)&&progreso[k].guardado;}).sort().reverse();keys.forEach(function(k){var a=k.split("-"),d=new Date(+a[0],+a[1]-1,+a[2]),e=sf28Historical(cliente,d,progreso),b=el("button","btn ghost full",k+" · "+(e&&e.titulo||"Sesión guardada"));if(progreso[k].fechaReal26&&progreso[k].fechaReal26!==k)b.appendChild(el("span","nota"," · Realizado: "+progreso[k].fechaReal26));b.onclick=function(){abrirSeccionCliente("Entreno",d,true);};box.appendChild(b);});if(!keys.length)box.appendChild(el("p",null,"Sin sesiones guardadas."));return box;}
   document.addEventListener("input",function(){sf23Draft();});document.addEventListener("change",function(){sf23Draft();});
   /* ================= Instalar como app ================= */
   var promptInst = null;
