@@ -1403,7 +1403,16 @@
       // La biblioteca es la fuente de verdad: puede haber rutinas antiguas con
       // una familia anterior guardada dentro del ejercicio.
       var fam = ((bib[k] && bib[k].familia) || famRaw || "").trim();
-      if (!fam) return;
+      // Si la biblioteca no tiene familia asignada, conserva la familia
+      // encontrada en una rutina del cliente; si tampoco existe, la muestra
+      // igualmente en un grupo explícito para no ocultar ejercicios.
+      if (!fam) {
+        Object.keys(grupos).some(function (fkExistente) {
+          if (grupos[fkExistente].ejs[k]) { fam = grupos[fkExistente].nombre; return true; }
+          return false;
+        });
+      }
+      if (!fam) fam = "SIN FAMILIA";
       var fk = fam.toLowerCase();
       if (!grupos[fk]) grupos[fk] = { nombre: fam, ejs: {} };
       if (!grupos[fk].ejs[k]) grupos[fk].ejs[k] = nom;
@@ -1423,6 +1432,11 @@
     for (var s in c.semanal || {}) recorrerRutina(c.semanal[s]);
     for (var d in c.dias || {}) recorrerRutina(c.dias[d]);
     (c.rehab || []).forEach(recorrerRutina);
+
+    // La personalización debe ofrecer toda la biblioteca a cualquier cliente,
+    // no solo los ejercicios que ya aparecen en sus rutinas. Así el listado
+    // es estable al cambiar de cliente; la selección sigue siendo individual.
+    (DATOS.biblioteca || []).forEach(function (x) { registrar(x.nombre, x.familia); });
 
     Object.keys(pr || {}).forEach(function (kFecha) {
       var dayProg = pr[kFecha];
@@ -2897,6 +2911,22 @@
         if (u && u.k === k) u.kg = Math.max(u.kg, kg); else v.l.push({ k: k, kg: kg });
       });
     });
+
+    // En la vista del cliente también mostramos los ejercicios que tiene
+    // seleccionados aunque todavía no haya registrado ningún peso.
+    if (modo === "cliente" && Array.isArray(cliente.graficosVisibles)) {
+      var bib = biblioteca();
+      cliente.graficosVisibles.forEach(function (nombre) {
+        if (!nombre || !nombre.trim()) return;
+        var nom = nombre.trim(), vk = nom.toLowerCase();
+        var meta = bib[vk];
+        var fam = meta && meta.familia ? meta.familia.trim() : "Otros";
+        if (!fam) fam = "Otros";
+        var fk = fam.toLowerCase();
+        var f = m[fk] = m[fk] || { n: fam, v: {} };
+        if (!f.v[vk]) f.v[vk] = { n: nom, l: [], sinDatos: true };
+      });
+    }
     return m;
   }
   function abrirProgreso() {
@@ -2918,9 +2948,18 @@
       var f = pe[s.value], cont = $("pgVar"); cont.textContent = "";
       if (!f) { $("pgPeso").innerHTML = '<p class="vacio">Todavía no hay pesos registrados disponibles para mostrar.</p>'; return; }
       var vs = Object.keys(f.v).map(function (k) { return f.v[k]; }).sort(function (a, b) { return b.l.length - a.l.length; });
-      vs.forEach(function (v, i) { v.ci = i; v.on = i < 5; });
-      function pintar() { $("pgPeso").innerHTML = svgLineas(vs.filter(function (v) { return v.on; })); }
-      if (vs.length > 1) vs.forEach(function (v) {
+      var conDatos = vs.filter(function (v) { return v.l.length > 0; });
+      conDatos.forEach(function (v, i) { v.ci = i; v.on = i < 5; });
+      vs.filter(function (v) { return !v.l.length; }).forEach(function (v) {
+        var nota = el("p", "nota", v.n + " · Todavía no hay datos registrados para este ejercicio.");
+        cont.appendChild(nota);
+      });
+      function pintar() {
+        $("pgPeso").innerHTML = conDatos.length
+          ? svgLineas(conDatos.filter(function (v) { return v.on; }))
+          : '<p class="vacio">Todavía no hay datos de peso registrados para los ejercicios seleccionados. La gráfica aparecerá aquí cuando registres el primer peso.</p>';
+      }
+      if (conDatos.length > 1) conDatos.forEach(function (v) {
         var l = el("label"), c = el("input"); c.type = "checkbox"; c.checked = v.on;
         var sw = el("span", "sw"); sw.style.background = COLS[v.ci % 6];
         c.addEventListener("change", function () { v.on = c.checked; pintar(); });
