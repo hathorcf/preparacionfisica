@@ -1249,8 +1249,10 @@ var DATOS = {
         "Press militar con barra",
         "Remo pendlay",
         "Dominadas",
+        "Clean",
         "Hang power clean",
-        "Hang power snatch"
+        "Hang power snatch",
+        "Snatch"
       ]
     },
     {
@@ -2531,6 +2533,41 @@ var DATOS = {
       "nombre": "Press plano en polea",
       "familia": "ACCESORIOS",
       "video": "https://www.youtube.com/shorts/dy69RXTvY3U?feature=share"
+    },
+    {
+      "nombre": "Sentadilla trasera con pausa",
+      "familia": "SENTADILLA",
+      "video": ""
+    },
+    {
+      "nombre": "Press inclinado con mancuernas y pausa",
+      "familia": "",
+      "video": ""
+    },
+    {
+      "nombre": "Ángel boca abajo en colchoneta",
+      "familia": "",
+      "video": ""
+    },
+    {
+      "nombre": "Press inclinado con mancuernas (y pausa)",
+      "familia": "",
+      "video": ""
+    },
+    {
+      "nombre": "Push press landmine unilateral",
+      "familia": "Empuje",
+      "video": "https://youtube.com/shorts/kmAo1GxDJ6g?si=juq2hkZo3Oyc74lu"
+    },
+    {
+      "nombre": "Medicinal ball slam",
+      "familia": "Empuje",
+      "video": "https://youtube.com/shorts/reIpHeafMuc?si=UG6a3gl16q2mgFCt"
+    },
+    {
+      "nombre": "Press militar sentado mancuernas",
+      "familia": "Empuje",
+      "video": "https://youtube.com/shorts/R0f2Of6Sl2A?si=XGvGDB8t_khdj-Rx"
     }
   ]
 };
