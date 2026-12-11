@@ -575,6 +575,16 @@
 #sfProgressTabs{display:flex;gap:8px;overflow-x:auto;padding:8px 0 16px;scrollbar-width:thin}.sf-progress-tab{flex:1 0 auto;display:flex;align-items:center;justify-content:center;gap:7px;border:1px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);padding:12px;font:inherit;font-weight:700;cursor:pointer}.sf-progress-tab[aria-pressed=true]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
 #sfProgressContent .graf,#sfProgressContent .sf3-panel{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px;min-width:0}#vistaMiProgreso .graf svg{width:100%;height:auto;max-height:320px}#vistaMiProgreso .sf2-card{margin-bottom:12px}#vistaMiProgreso .sf2-grid .sf2-card{margin:0}#vistaMiProgreso h3{margin:20px 0 10px}#vistaMiProgreso .sf2-grid{margin-bottom:12px}#vistaMiProgreso .sf4-badges{grid-template-columns:repeat(auto-fit,minmax(125px,1fr))}#vistaMiProgreso .sf2-card p{overflow-wrap:anywhere}#vistaMiProgreso #pgEj{width:100%}#vistaMiProgreso .sf2:empty{display:none}
 @media(max-width:650px){#vistaMiProgreso{padding-bottom:110px!important}.sf-progress-tab{flex-direction:column;font-size:12px;padding:10px 12px}.sf-progress-head{padding-top:12px}}@media print{#vistaMiProgreso{display:none!important}}
+
+.client-ui #vistaCal .day .n{align-self:center;text-align:center;display:grid;place-items:center;min-width:24px;min-height:24px;margin-inline:auto;}
+.client-ui #vistaCal .day.today .n{border-radius:50%;padding:0;}
+.client-ui .sf4-daymark .sf-icon{width:15px;height:15px;}
+.sf-week{margin:0 0 20px;padding:12px;background:var(--chalk);border:1px solid var(--line);border-radius:18px;}
+.sf-week-head{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:10px;}
+.sf-week-head button{min-width:40px;min-height:40px;}
+.sf-week-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;}
+.sf-week-day{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;min-width:0;min-height:76px;padding:5px 1px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);font:inherit;cursor:pointer;}
+.sf-week-day small{font-size:11px;color:var(--muted);}.sf-week-day strong{font-size:17px;}.sf-week-day[aria-pressed=true]{border:2px solid var(--accent);box-shadow:inset 0 0 0 1px var(--accent);}.sf-week-day.sf-today strong{background:var(--tape);color:#17262b;border-radius:50%;min-width:25px;text-align:center;}.sf-week-day .sf-icon,.sf-rest-note .sf-icon{width:18px;height:18px;}.sf-week-day .sf-week-mark{height:20px;display:grid;place-items:center;font-size:14px;}.sf-rest-note{display:flex;align-items:center;gap:8px;}.client-hero .sf-rest-note{color:inherit;}.sf-week-day.sf4-done{color:var(--accent);}
 </style>
 </head>
 <body>
@@ -678,7 +688,7 @@
             <button type="button" id="next" aria-label="Mes siguiente">›</button>
           </div>
         </div>
-        <div class="grid" id="cal"></div><p id="clientLegend" hidden>✓ Completado · ½ Parcial · ! Pendiente · • Programado · — Descanso</p><div id="sf4Month" hidden></div>
+        <div class="grid" id="cal"></div><p id="clientLegend" hidden>✓ Completado · ½ Parcial · ! Pendiente · • Programado · ☾ Descanso / sin sesión</p><div id="sf4Month" hidden></div>
       </section>
       <aside class="panel" id="panel"></aside>
     </div>
@@ -1180,6 +1190,16 @@
   }
   var sfIcons = {"home": "<svg class=\"sf-icon\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"m3 10 9-7 9 7v10H5V10\"/><path d=\"M9 20v-7h6v7\"/></svg>", "train": "<svg class=\"sf-icon\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"m6 6 12 12M4 8l4-4M2 6l4-4m12 20 4-4m-6 2 4-4\"/></svg>", "chart": "<svg class=\"sf-icon\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M3 3v18h18M7 15l5-5 4 3 5-7\"/></svg>", "calendar": "<svg class=\"sf-icon\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"3\" y=\"5\" width=\"18\" height=\"16\" rx=\"3\"/><path d=\"M7 3v4m10-4v4M3 10h18m-13 5h2m4 0h2\"/></svg>", "check": "<svg class=\"sf-icon\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"m5 12 4 4L19 6\"/></svg>", "arrow": "<svg class=\"sf-icon\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4 12h16m-6-6 6 6-6 6\"/></svg>", "flame": "<svg class=\"sf-icon\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 3c1 5 6 7 6 12a6 6 0 0 1-12 0c0-3 2-5 3-6 0 3 2 3 3 4 2-4 0-7 0-10Z\"/></svg>", "trophy": "<svg class=\"sf-icon\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M8 3h8v7a4 4 0 0 1-8 0V3ZM8 5H4v2a4 4 0 0 0 4 4m8-6h4v2a4 4 0 0 1-4 4m-4 3v6m-5 0h10\"/></svg>", "medal": "<svg class=\"sf-icon\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"15\" r=\"5\"/><path d=\"m9 10-4-7h5l2 5 2-5h5l-4 7\"/></svg>"};
   function sfIcon(k,cls){var n=el("span",cls||"sf-metric-icon");n.innerHTML=sfIcons[k]||sfIcons.chart;return n;}
+  sfIcons.moon='<svg class="sf-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.9 13.35A9 9 0 0 1 10.65 3.1 9 9 0 1 0 20.9 13.35Z"/></svg>';
+  function sfRestNote(text){var n=el("p","sf-rest-note");n.appendChild(sfIcon("moon","nav-icon"));n.appendChild(document.createTextNode(text));return n;}
+  function sfWeekSelect(d){vista=new Date(d.getFullYear(),d.getMonth(),1);seleccionar(d);}
+  function sfWeek(){
+    var root=el("section","sf-week"), head=el("div","sf-week-head"), grid=el("div","sf-week-grid"), d=seleccionado, start=new Date(d.getFullYear(),d.getMonth(),d.getDate()-idxSemana(d)), end=new Date(start.getFullYear(),start.getMonth(),start.getDate()+6), today=clave(new Date());
+    function nav(delta,label){var b=el("button","btn ghost",delta<0?"‹":"›");b.type="button";b.setAttribute("aria-label",label);b.onclick=function(){sfWeekSelect(new Date(d.getFullYear(),d.getMonth(),d.getDate()+delta*7));};return b;}
+    head.appendChild(nav(-1,"Semana anterior"));head.appendChild(el("strong",null,start.toLocaleDateString("es-ES",{day:"numeric",month:"short"})+" – "+end.toLocaleDateString("es-ES",{day:"numeric",month:"short",year:"numeric"})));head.appendChild(nav(1,"Semana siguiente"));root.appendChild(head);
+    for(var i=0;i<7;i++){(function(f,i){var e=entrenoDe(f),k=clave(f),st=estadoDia(f,e),state=!e||e.descanso?"rest":progCargado&&st==="ok"?"done":progCargado&&st==="parcial"?"partial":k>today?"future":progCargado?"pending":"planned",labels={rest:e?"Descanso":"Sin entrenamiento",done:"Completado",partial:"Parcial",future:"Programado",pending:"Pendiente",planned:"Entrenamiento"},marks={done:"✓",partial:"½",future:"•",pending:"!",planned:"•"};var b=el("button","sf-week-day sf4-"+state+(k===today?" sf-today":""));b.type="button";b.setAttribute("aria-pressed",String(k===clave(d)));b.setAttribute("aria-label",f.toLocaleDateString("es-ES",{dateStyle:"full"})+" · "+labels[state]);b.appendChild(el("small",null,["Lun","Mar","Mié","Jue","Vie","Sáb","Dom"][i]));b.appendChild(el("strong",null,String(f.getDate())));var m=el("span","sf-week-mark");if(state==="rest")m.appendChild(sfIcon("moon","nav-icon"));else m.textContent=marks[state];b.appendChild(m);b.onclick=function(){sfWeekSelect(f);};grid.appendChild(b);})(new Date(start.getFullYear(),start.getMonth(),start.getDate()+i),i);}
+    root.appendChild(grid);var back=el("button","btn ghost","Volver a hoy");back.type="button";back.style.marginTop="10px";back.onclick=function(){sfWeekSelect(new Date());};root.appendChild(back);return root;
+  }
   function pintarInicioCliente() {
     if(modo !== "cliente" || !cliente) return;
     var root=$("vistaInicio"); root.textContent="";
@@ -1187,6 +1207,7 @@
     var hero=el("section","client-hero");
     hero.appendChild(el("div","client-kicker","Tu espacio de entrenamiento"));
     hero.appendChild(el("h2",null,"¡Hola, "+cliente.nombre+"!"));
+    var todaySession=entrenoDe(hoy);if(!todaySession||todaySession.descanso)hero.appendChild(sfRestNote(todaySession?"Hoy es día de descanso":"Hoy no tienes entrenamiento programado"));
     var next=null;
     for(var i=0;i<31;i++) { var d=new Date(hoy.getFullYear(),hoy.getMonth(),hoy.getDate()+i), e=entrenoDe(d); if(e && !e.descanso && estadoDia(d,e)!=="ok") { next={d:d,e:e}; break; } }
     hero.appendChild(el("p",null,next ? (clave(next.d)===clave(hoy)?"Tu entrenamiento de hoy: ":"Próximo entrenamiento: "+next.d.toLocaleDateString("es-ES",{weekday:"long",day:"numeric",month:"long"})+" · ")+(next.e.titulo||"Entrenamiento") : "No hay sesiones pendientes en los próximos 31 días."));
@@ -1208,7 +1229,7 @@
     if(t==="Inicio"){mostrarVista("inicio");pintarInicioCliente();return;}
     mostrarVista("cal");
     if(t==="Entreno") { if(area!=="entreno") cambiarArea("entreno"); var d=fecha||new Date();vista=new Date(d.getFullYear(),d.getMonth(),1);seleccionar(d); }
-    else if(fecha){vista=new Date(fecha.getFullYear(),fecha.getMonth(),1);seleccionar(fecha);}
+    else if(fecha){vista=new Date(fecha.getFullYear(),fecha.getMonth(),1);seleccionar(fecha);} else {pintarCalendario();pintarPanel();}
     window.scrollTo(0,0);
   }
   ["Inicio","Entreno","Progreso","Calendario"].forEach(function(t){$("cn"+t).addEventListener("click",function(){abrirSeccionCliente(t);});});
@@ -1859,9 +1880,9 @@
       var est = estadoDia(fecha, e);
       var sufijoMarca = est === "ok" ? " ✓" : (est === "parcial" ? " ½" : "");
       if(modo==="cliente"){
-        var state=e&&e.descanso?"rest":e?(progCargado&&est==="ok"?"done":progCargado&&est==="parcial"?"partial":clave(fecha)>hoyK?"future":progCargado?"pending":""):"";
+        var state=!e||e.descanso?"rest":e?(progCargado&&est==="ok"?"done":progCargado&&est==="parcial"?"partial":clave(fecha)>hoyK?"future":progCargado?"pending":""):"";
         var labels={done:"Completado",partial:"Parcial",pending:"Pendiente",future:"Programado",rest:"Descanso"}, marks={done:"✓",partial:"½",pending:"!",future:"•",rest:"—"};
-        b.appendChild(el("span","n",String(n)));if(state){counts[state]++;b.classList.add("sf4-"+state);b.appendChild(el("span","sf4-daymark",marks[state]));b.setAttribute("aria-label",b.getAttribute("aria-label")+" · "+labels[state]);}
+        b.appendChild(el("span","n",String(n)));if(state){counts[state]++;b.classList.add("sf4-"+state);if(state==="rest"){var moon=el("span","sf4-daymark");moon.appendChild(sfIcon("moon","nav-icon"));b.appendChild(moon);}else b.appendChild(el("span","sf4-daymark",marks[state]));b.setAttribute("aria-label",b.getAttribute("aria-label")+" · "+(state==="rest"&&!e?"Sin entrenamiento":labels[state]));}
       }else b.appendChild(el("span", "n", String(n) + sufijoMarca));
       b.addEventListener("click", (function (f) { return function () { seleccionar(f); }; })(fecha));
       cal.appendChild(b);
@@ -1890,11 +1911,12 @@
   function pintarVistaCliente() {
     var p = $("panel");
     p.textContent = "";
+    if($("shell").classList.contains("training-only"))p.appendChild(sfWeek());
     p.appendChild(el("p", "fecha", seleccionado.toLocaleDateString("es-ES", { weekday: "long", day: "numeric", month: "long" })));
     var e = entrenoDe(seleccionado);
     if (!e) {
       p.appendChild(el("h3", null, "Sin entrenamiento"));
-      p.appendChild(el("p", "vacio", "No tienes nada asignado este día."));
+      p.appendChild(sfRestNote("No tienes nada asignado este día."));
       return;
     }
     p.appendChild(el("h3", null, e.titulo));
@@ -1904,7 +1926,7 @@
     var pd = progDia(false);
 
     if (e.descanso && !(e.ejercicios && e.ejercicios.length)) {
-      p.appendChild(el("p", "vacio", "Hoy toca recuperar. Descansa bien y bebe agua."));
+      p.appendChild(sfRestNote("Día de descanso. Toca recuperar."));
       if (bloqueado && pd && pd.fechaGuardado) {
         p.appendChild(el("p", "notas", "Entrenamiento guardado el " + pd.fechaGuardado + " ✓"));
       }
