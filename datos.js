@@ -1589,6 +1589,14 @@ var DATOS = {
           "notas": "Calentar hombro con goma y hacer movilidad."
         }
       }
+    },
+    {
+      "id": "mxvsrxf3f8i7",
+      "usuario": "cesarftm",
+      "clave": "cesar123",
+      "nombre": "César",
+      "semanal": {},
+      "dias": {}
     }
   ],
   "firebase": {
