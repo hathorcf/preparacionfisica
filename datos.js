@@ -2012,6 +2012,15 @@ var DATOS = {
         "Press banca con barra",
         "Clean and press mancuerna",
         "Snatch con mancuerna"
+      ],
+      "objetivos26": [
+        {
+          "nombre": "Realizar todas las sesiones propuestas en la semana del 21 al 27 de diciembre",
+          "tipo": "sesiones",
+          "ejercicio": "",
+          "meta": 4,
+          "visible": true
+        }
       ]
     },
     {
