@@ -1236,6 +1236,11 @@ var DATOS = {
               "familia": "ACCESORIOS"
             }
           ]
+        },
+        "2026-12-27": {
+          "titulo": "Descanso",
+          "ejercicios": [],
+          "descanso": true
         }
       },
       "mensaje": "Semana de carga.",
