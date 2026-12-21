@@ -2224,8 +2224,46 @@ var DATOS = {
             }
           ],
           "notas": "Calentar hombro con goma y hacer movilidad."
+        },
+        "2026-12-21": {
+          "titulo": "Descanso",
+          "ejercicios": [],
+          "descanso": true
+        },
+        "2026-12-22": {
+          "titulo": "Descanso",
+          "ejercicios": [],
+          "descanso": true
+        },
+        "2026-12-23": {
+          "titulo": "Descanso",
+          "ejercicios": [],
+          "descanso": true
+        },
+        "2026-12-24": {
+          "titulo": "Nochebuena",
+          "ejercicios": [],
+          "descanso": true
+        },
+        "2026-12-31": {
+          "titulo": "Carrera San Silvestre Vallecana 10k",
+          "ejercicios": [],
+          "descanso": true
+        },
+        "2026-12-25": {
+          "titulo": "Descanso",
+          "ejercicios": [],
+          "descanso": true
         }
-      }
+      },
+      "bloques23": [
+        {
+          "nombre": "Metabólico",
+          "inicio": "2026-12-21",
+          "fin": "2026-12-31",
+          "objetivo": "Conseguir un buen tiempo en la San Silvestre"
+        }
+      ]
     },
     {
       "id": "mxvsrxf3f8i7",
