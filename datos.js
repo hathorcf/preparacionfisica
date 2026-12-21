@@ -1418,12 +1418,6 @@ var DATOS = {
                   "familia": "CORE"
                 },
                 {
-                  "nombre": "Deadbug con mancuernas",
-                  "detalle": "",
-                  "video": "https://www.youtube.com/shorts/VAVrsPX9GHY?feature=share",
-                  "familia": "CORE"
-                },
-                {
                   "nombre": "Deadbug con disco",
                   "detalle": "",
                   "video": "https://youtube.com/shorts/qwQOTaw-yoI?si=K6b7lSX3pZ-xcuzD",
@@ -1575,6 +1569,152 @@ var DATOS = {
                   "detalle": "",
                   "video": "https://www.youtube.com/shorts/iJvoZ7MnybA?feature=share",
                   "familia": "CORE"
+                }
+              ]
+            },
+            {
+              "tipo": "circuito",
+              "nombre": "Flexión",
+              "detalle": "Generar flexión activa y controlada de la columna",
+              "ejercicios": [
+                {
+                  "nombre": "ABS completos con disco",
+                  "detalle": "",
+                  "video": "https://www.youtube.com/shorts/zEuaVsqJFcA?feature=share",
+                  "familia": "CORE"
+                },
+                {
+                  "nombre": "Toes to bar",
+                  "detalle": "",
+                  "video": "https://youtube.com/shorts/0oKdbxDBbYc?si=VYOB1ihSJPG-qTwT",
+                  "familia": "CORE"
+                },
+                {
+                  "nombre": "Crunch abdominal",
+                  "detalle": "",
+                  "video": "https://www.youtube.com/shorts/dNuGXV0nXGA?feature=share",
+                  "familia": "CORE",
+                  "descripcion": "Múltiples variantes: con disco, con piernas elevadas, en banco inclinado..."
+                }
+              ]
+            },
+            {
+              "tipo": "circuito",
+              "nombre": "Extensión",
+              "detalle": "Generar una extensión activa de la columna",
+              "ejercicios": [
+                {
+                  "nombre": "Extensión torácica boca abajo",
+                  "detalle": "",
+                  "video": "https://www.youtube.com/shorts/Bcevl9hdOeQ?feature=share",
+                  "familia": "CORE"
+                },
+                {
+                  "nombre": "Extensión torácica en fitball",
+                  "detalle": "",
+                  "video": "https://www.youtube.com/shorts/oGZH0WzV194?feature=share",
+                  "familia": "CORE"
+                },
+                {
+                  "nombre": "Extensión lumbar en máquina",
+                  "detalle": "",
+                  "video": "https://www.youtube.com/shorts/5zYz96GMfAg?feature=share",
+                  "familia": "CORE"
+                },
+                {
+                  "nombre": "Superman boca abajo",
+                  "detalle": "",
+                  "video": "https://www.youtube.com/shorts/1ziI6GUQ56U?feature=share",
+                  "familia": "CORE"
+                }
+              ]
+            },
+            {
+              "tipo": "circuito",
+              "nombre": "Rotaciones",
+              "detalle": "Generar y controlar la rotación del tronco",
+              "ejercicios": [
+                {
+                  "nombre": "Russian twist",
+                  "detalle": "",
+                  "video": "https://www.youtube.com/shorts/uIGn2y3yBGI?feature=share",
+                  "familia": "CORE"
+                },
+                {
+                  "nombre": "Landmine twist",
+                  "detalle": "",
+                  "video": "https://youtube.com/shorts/-iEsKYDdi0E?si=J2N1ubfHzHU5ZQjx",
+                  "familia": "Core"
+                },
+                {
+                  "nombre": "Rotaciones en polea",
+                  "detalle": "",
+                  "video": "https://www.youtube.com/shorts/xtPaToKA7EE?feature=share",
+                  "familia": "CORE"
+                },
+                {
+                  "nombre": "Plancha lateral con rotación",
+                  "detalle": "",
+                  "video": "https://www.youtube.com/shorts/8JCZfvZKA9A?feature=share",
+                  "familia": "CORE"
+                }
+              ]
+            },
+            {
+              "tipo": "circuito",
+              "nombre": "Flexión lateral",
+              "detalle": "Generar inclinación lateral activa del tronco",
+              "ejercicios": [
+                {
+                  "nombre": "Crunch lateral",
+                  "detalle": "",
+                  "video": "https://www.youtube.com/shorts/vFT3K4QjC8c?feature=share",
+                  "familia": "CORE",
+                  "descripcion": "Se puede hacer tumbado o en fitball."
+                },
+                {
+                  "nombre": "Flexión lateral con kettlebell",
+                  "detalle": "",
+                  "video": "https://www.youtube.com/shorts/VRJf4Ctgb-c?feature=share",
+                  "familia": "CORE",
+                  "descripcion": "Se puede hacer con mancuerna, en polea, en banco... muchas variaciones."
+                }
+              ]
+            },
+            {
+              "tipo": "circuito",
+              "nombre": "CORE dinámico.",
+              "detalle": "El objetivo es integrar distintas funciones del CORE y transmitir fuerzas.",
+              "ejercicios": [
+                {
+                  "nombre": "Empuje de trineo",
+                  "detalle": "",
+                  "video": "https://www.youtube.com/shorts/i9vC-aPVRA0?feature=share",
+                  "familia": "PLIOMETRÍA"
+                },
+                {
+                  "nombre": "Bear crawl",
+                  "detalle": "",
+                  "video": "https://www.youtube.com/shorts/M1LgdyUDLsc?feature=share",
+                  "familia": "CORE"
+                },
+                {
+                  "nombre": "Chop desde polea alta o baja",
+                  "detalle": "",
+                  "video": "https://www.youtube.com/shorts/i9Dapbh0Pmg?feature=share",
+                  "familia": "CORE"
+                },
+                {
+                  "nombre": "Chop con disco ascendente o descendente",
+                  "detalle": "",
+                  "video": "https://www.youtube.com/shorts/57mPABT0j-0?feature=share",
+                  "familia": "CORE"
+                },
+                {
+                  "nombre": "Farmers walk",
+                  "detalle": "",
+                  "video": "https://www.youtube.com/shorts/1uOs1hP3u4A?feature=share",
+                  "familia": "ACCESORIOS"
                 }
               ]
             }
@@ -2786,6 +2926,60 @@ var DATOS = {
       "nombre": "Plancha lateral elevando pierna",
       "familia": "CORE",
       "video": "https://www.youtube.com/shorts/iJvoZ7MnybA?feature=share",
+      "rmHabilitado": false
+    },
+    {
+      "nombre": "Crunch abdominal",
+      "familia": "CORE",
+      "video": "https://www.youtube.com/shorts/dNuGXV0nXGA?feature=share",
+      "rmHabilitado": false
+    },
+    {
+      "nombre": "Extensión torácica boca abajo",
+      "familia": "CORE",
+      "video": "https://www.youtube.com/shorts/Bcevl9hdOeQ?feature=share",
+      "rmHabilitado": false
+    },
+    {
+      "nombre": "Extensión torácica en fitball",
+      "familia": "CORE",
+      "video": "https://www.youtube.com/shorts/oGZH0WzV194?feature=share",
+      "rmHabilitado": false
+    },
+    {
+      "nombre": "Extensión lumbar en máquina",
+      "familia": "CORE",
+      "video": "https://www.youtube.com/shorts/5zYz96GMfAg?feature=share",
+      "rmHabilitado": false
+    },
+    {
+      "nombre": "Superman boca abajo",
+      "familia": "CORE",
+      "video": "https://www.youtube.com/shorts/1ziI6GUQ56U?feature=share",
+      "rmHabilitado": false
+    },
+    {
+      "nombre": "Crunch lateral",
+      "familia": "CORE",
+      "video": "https://www.youtube.com/shorts/vFT3K4QjC8c?feature=share",
+      "rmHabilitado": false
+    },
+    {
+      "nombre": "Flexión lateral con kettlebell",
+      "familia": "CORE",
+      "video": "https://www.youtube.com/shorts/VRJf4Ctgb-c?feature=share",
+      "rmHabilitado": false
+    },
+    {
+      "nombre": "Bear crawl",
+      "familia": "CORE",
+      "video": "https://www.youtube.com/shorts/M1LgdyUDLsc?feature=share",
+      "rmHabilitado": false
+    },
+    {
+      "nombre": "Farmers walk",
+      "familia": "ACCESORIOS",
+      "video": "https://www.youtube.com/shorts/1uOs1hP3u4A?feature=share",
       "rmHabilitado": false
     }
   ]
