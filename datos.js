@@ -1409,7 +1409,7 @@ var DATOS = {
             {
               "tipo": "circuito",
               "nombre": "Antiextensión",
-              "detalle": "Sirven para resistir la extensión de la columna lumbar.",
+              "detalle": "Sirven para resistir la extensión de la columna lumbar",
               "ejercicios": [
                 {
                   "nombre": "Deadbug isométrico con fitball",
@@ -1440,6 +1440,79 @@ var DATOS = {
                   "detalle": "",
                   "video": "https://www.youtube.com/shorts/XCOq6lfsFAk?feature=share",
                   "familia": "CORE"
+                },
+                {
+                  "nombre": "Plancha con pies en fitball",
+                  "detalle": "",
+                  "video": "https://www.youtube.com/shorts/WCKulzFaoog?feature=share",
+                  "familia": "CORE"
+                },
+                {
+                  "nombre": "Plancha dinámica fitball",
+                  "detalle": "",
+                  "video": "https://www.youtube.com/shorts/_UYfhBr3JsA?feature=share",
+                  "familia": "CORE"
+                },
+                {
+                  "nombre": "Plancha escaladora",
+                  "detalle": "",
+                  "video": "https://www.youtube.com/shorts/Fb79R7IUwYE?feature=share",
+                  "familia": "CORE"
+                }
+              ]
+            },
+            {
+              "tipo": "circuito",
+              "nombre": "Antiflexión",
+              "detalle": "Sirven para resistir la flexión anterior de la columna",
+              "ejercicios": [
+                {
+                  "nombre": "Goblet squat con kettlebell/mancuerna",
+                  "detalle": "",
+                  "video": "https://www.youtube.com/shorts/yTDROg8zZsU?feature=share",
+                  "familia": "SENTADILLA"
+                },
+                {
+                  "nombre": "Front squat con barra",
+                  "detalle": "",
+                  "video": "https://www.youtube.com/shorts/QRaZFun3wW0?feature=share",
+                  "familia": "SENTADILLA"
+                },
+                {
+                  "nombre": "Landmine front squat",
+                  "detalle": "",
+                  "video": "https://youtu.be/oRVwUtJXLIQ",
+                  "familia": "SENTADILLA"
+                },
+                {
+                  "nombre": "Front squat con kettlebell/mancuernas",
+                  "detalle": "",
+                  "video": "https://www.youtube.com/shorts/m0XB3nIX8e4?feature=share",
+                  "familia": "SENTADILLA"
+                },
+                {
+                  "nombre": "Peso muerto rumano con mancuernas",
+                  "detalle": "",
+                  "video": "https://www.youtube.com/shorts/3u9M3nh0C0g?feature=share",
+                  "familia": "PESO MUERTO"
+                },
+                {
+                  "nombre": "Peso muerto rumano con barra",
+                  "detalle": "",
+                  "video": "https://www.youtube.com/shorts/9z6AYqXkBbY?feature=share",
+                  "familia": "PESO MUERTO"
+                },
+                {
+                  "nombre": "Buenos días con barra",
+                  "detalle": "",
+                  "video": "https://www.youtube.com/shorts/Gb0jbzkA2TU?feature=share",
+                  "familia": "PESO MUERTO"
+                },
+                {
+                  "nombre": "Zercher carry",
+                  "detalle": "",
+                  "video": "https://www.youtube.com/shorts/2OjGIpylVHo?feature=share",
+                  "familia": "PESO MUERTO"
                 }
               ]
             }
@@ -2554,8 +2627,9 @@ var DATOS = {
     },
     {
       "nombre": "Intervalos máximos airbike",
-      "familia": "CORE",
-      "video": ""
+      "familia": "CARDIO",
+      "video": "",
+      "rmHabilitado": false
     },
     {
       "nombre": "Press hombro boca abajo",
@@ -2626,6 +2700,18 @@ var DATOS = {
       "nombre": "Plancha frontal",
       "familia": "CORE",
       "video": "https://www.youtube.com/shorts/XCOq6lfsFAk?feature=share",
+      "rmHabilitado": false
+    },
+    {
+      "nombre": "Buenos días con barra",
+      "familia": "PESO MUERTO",
+      "video": "https://www.youtube.com/shorts/Gb0jbzkA2TU?feature=share",
+      "rmHabilitado": false
+    },
+    {
+      "nombre": "Zercher carry",
+      "familia": "PESO MUERTO",
+      "video": "https://www.youtube.com/shorts/2OjGIpylVHo?feature=share",
       "rmHabilitado": false
     }
   ]
