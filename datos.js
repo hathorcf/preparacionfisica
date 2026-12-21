@@ -2003,6 +2003,15 @@ var DATOS = {
           "fin": "2026-12-27",
           "objetivo": "Realizar todas las sesiones propuestas"
         }
+      ],
+      "graficosVisibles": [
+        "Goblet squat con kettlebell/mancuerna",
+        "Peso muerto rumano con barra",
+        "Hip thrust con barra",
+        "Floor press con mancuernas",
+        "Press banca con barra",
+        "Clean and press mancuerna",
+        "Snatch con mancuerna"
       ]
     },
     {
