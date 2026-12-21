@@ -2465,6 +2465,79 @@ var DATOS = {
               "familia": "CARDIO"
             }
           ]
+        },
+        "2026-12-29": {
+          "titulo": "MMII",
+          "ejercicios": [
+            {
+              "tipo": "circuito",
+              "nombre": "C1",
+              "detalle": "3 series",
+              "ejercicios": [
+                {
+                  "nombre": "Hip thrust con barra",
+                  "detalle": "x6",
+                  "video": "https://youtube.com/shorts/rVMsqygXtG4?si=D_8fGlzDqQrKdsr3",
+                  "familia": "HIP THRUST"
+                },
+                {
+                  "nombre": "Salto horizontal unilateral",
+                  "detalle": "x6/lado",
+                  "video": "https://youtube.com/shorts/OBmP9ZIZs7g?si=jjmFc3c0gaq9B0Gu",
+                  "familia": "PLIOMETRÍA"
+                },
+                {
+                  "nombre": "Femoral isométrico con fitball",
+                  "detalle": "x30s",
+                  "video": "https://youtu.be/IVxsq-0GqhU",
+                  "familia": "ISOMÉTRICO"
+                },
+                {
+                  "nombre": "Toes to bar",
+                  "detalle": "x10",
+                  "video": "https://youtube.com/shorts/0oKdbxDBbYc?si=VYOB1ihSJPG-qTwT",
+                  "familia": "CORE"
+                }
+              ]
+            },
+            {
+              "tipo": "circuito",
+              "nombre": "C2",
+              "detalle": "3 series",
+              "ejercicios": [
+                {
+                  "nombre": "Goblet pistol squat desde banco",
+                  "detalle": "x6/lado",
+                  "video": "https://youtube.com/shorts/TEYYLes8I78?si=wubXSJsy7dxEmFbW",
+                  "familia": "SENTADILLA"
+                },
+                {
+                  "nombre": "Hang power clean",
+                  "detalle": "x4",
+                  "video": "https://www.youtube.com/shorts/7KMYH9gyeEM?feature=share",
+                  "familia": "HALTEROFILIA"
+                },
+                {
+                  "nombre": "Máquina de cuádriceps unilateral isométrica",
+                  "detalle": "x30s/lado",
+                  "video": "https://www.youtube.com/shorts/HQwNFQENCLA?feature=share",
+                  "familia": "ISOMÉTRICO"
+                },
+                {
+                  "nombre": "Plancha copenhague",
+                  "detalle": "x30s/lado",
+                  "video": "https://www.youtube.com/shorts/kXTHTV6--Bo?feature=share",
+                  "familia": "CORE"
+                }
+              ]
+            },
+            {
+              "nombre": "Airbike",
+              "detalle": "[1 min a 300 watts / 1 min descanso ] x8",
+              "familia": "Cardio"
+            }
+          ],
+          "notas": "Calentar 5 minutos en bici + movilidad antes de comenzar."
         }
       },
       "bloques23": [
