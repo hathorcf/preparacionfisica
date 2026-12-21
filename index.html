@@ -624,6 +624,33 @@ dialog.sf23-card input[type=checkbox]{width:auto;max-width:none;display:inline-b
 @media(max-width:600px){.coach-ui header.top h1{width:100%}.coach-ui #sf3Dashboard{padding:14px}.coach-ui #sf3Dashboard .sf3-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.coach-ui #sf3Dashboard .sf2-card{padding:12px}.coach-filters{width:100%}.coach-mode dialog.sf23-card,.coach-mode dialog.sf27-dialog{padding:16px}.coach-ui .admin-nav .btn{padding:9px 10px}}
 
 .coach-period{border:1px solid var(--line);border-radius:16px;padding:16px;margin:12px 0;background:var(--card)}.coach-period h3{margin:0 0 8px}.coach-period-actions{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}.coach-period-actions button{white-space:normal}.coach-block-progress{width:100%;height:10px;accent-color:var(--accent)}.coach-ui #cal .coach-block-day{box-shadow:inset 0 -4px 0 var(--accent)}.coach-block-label{font-size:.75rem;color:var(--accent);font-weight:700}.coach-ui #listaClientes .sf271-actions{grid-template-columns:repeat(3,minmax(0,1fr))}.coach-period-row{border-left:4px solid var(--accent);padding:12px;margin:10px 0;background:var(--rest);border-radius:8px}.coach-period-row p{margin:5px 0}.coach-period label{display:block;margin-top:8px}.coach-period input{width:100%}.coach-ui #coachPlan[hidden]{display:none}
+
+/* 2.8.3: client progress */
+#vistaMiProgreso #sfProgressContent,#vistaMiProgreso #sfProgressContent *{box-sizing:border-box;min-width:0}
+#vistaMiProgreso .sf2-grid,#vistaMiProgreso .sf23-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+#vistaMiProgreso .sf2-grid .sf2-card,#vistaMiProgreso .sf23-grid .sf2-card{margin:0;padding:16px;display:flex;flex-direction:column;align-items:flex-start;gap:7px;overflow:hidden}
+#vistaMiProgreso .sf2-card strong{font-size:clamp(23px,5vw,34px);line-height:1.15;letter-spacing:-.035em;max-width:100%;overflow-wrap:anywhere;white-space:normal}
+#vistaMiProgreso .sf2-card p,#vistaMiProgreso .sf23-card p{line-height:1.45;white-space:normal;overflow-wrap:anywhere;margin:0}
+#vistaMiProgreso .sf283-stat .sf-metric-icon{margin:0;color:var(--accent)}
+#vistaMiProgreso .sf283-detail{font-size:12px;color:var(--muted);line-height:1.4;overflow-wrap:anywhere}
+#vistaMiProgreso progress{width:100%;height:8px;accent-color:var(--accent)}
+#vistaMiProgreso .sf23-card{padding:16px;margin:12px 0}
+#vistaMiProgreso .sf23-card h3{margin:0 0 14px}
+#vistaMiProgreso .sf23-card .sf23-card{background:var(--bg);margin:8px 0}
+#vistaMiProgreso .sf23-card input[type=month]{margin-bottom:14px;min-height:44px}
+#vistaMiProgreso .graf{overflow:hidden;padding:12px}
+#vistaMiProgreso #pgCump svg,#vistaMiProgreso #pgEsf svg{max-height:240px}
+#vistaMiProgreso #pgEj{min-height:46px;margin-bottom:8px}
+#vistaMiProgreso .sf24-menu{background:var(--card);padding:14px;border-radius:16px}
+#vistaMiProgreso .sf24-menu h4{margin:0 0 10px;font-size:15px;overflow-wrap:anywhere}
+#vistaMiProgreso .sf24-options{gap:8px}
+#vistaMiProgreso .sf24-option{border:1px solid var(--line);border-radius:10px;padding:12px;min-height:46px;cursor:pointer;margin:0;line-height:1.4}
+#vistaMiProgreso .sf24-option:has(input:checked){border-color:var(--accent)}
+#vistaMiProgreso .sf24-option input{flex:0 0 18px;accent-color:var(--accent)}
+#vistaMiProgreso .sf283-exname{flex:1;overflow-wrap:anywhere}
+#vistaMiProgreso .sf24-key{white-space:normal;overflow-wrap:anywhere}
+@media(min-width:850px){#vistaMiProgreso .sf2-grid{grid-template-columns:repeat(4,minmax(0,1fr))}#vistaMiProgreso .sf23-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:350px){#vistaMiProgreso .sf2-grid,#vistaMiProgreso .sf23-grid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -749,7 +776,7 @@ dialog.sf23-card input[type=checkbox]{width:auto;max-width:none;display:inline-b
   <label for="ebFamilia">Familia</label>
   <select id="ebFamilia"></select>
   <label for="ebVideo">Enlace de vídeo (opcional)</label>
-  <input id="ebVideo" placeholder="https://youtube.com/..."><label><input type="checkbox" id="ebRM"> Habilitar seguimiento del 1RM estimado</label>
+  <input id="ebVideo" placeholder="https://youtube.com/..."><label><input type="checkbox" id="ebRegistro"> Registrar peso y repeticiones</label><p class="nota">Se aplica a todos los clientes. Activar 1RM también habilita el registro.</p><label><input type="checkbox" id="ebRM"> Habilitar seguimiento del 1RM estimado</label>
   <p class="error" id="ebError" role="alert"></p>
   <div class="botones">
     <button class="btn ghost" id="ebCancelar" type="button">Cancelar</button>
@@ -1067,7 +1094,7 @@ dialog.sf23-card input[type=checkbox]{width:auto;max-width:none;display:inline-b
       return (item.nombre || "").trim().toLowerCase() === k;
     });
     if (!existente) {
-      DATOS.biblioteca.push({ nombre: nom, familia: fam, video: vid, rmHabilitado: $("ebRM").checked });
+      DATOS.biblioteca.push({ nombre: nom, familia: fam, video: vid, rmHabilitado: false, registroHabilitado: false });
     } else {
       if (fam) existente.familia = fam;
       if (vid) existente.video = vid;
@@ -1147,7 +1174,7 @@ dialog.sf23-card input[type=checkbox]{width:auto;max-width:none;display:inline-b
   }
 
   // 2.8: snapshots are stored alongside the existing progress, never inferred for legacy records.
-  function sf28Snapshot(e){var copy=clonar(e),bib=biblioteca();recorrer(copy,function(x){var m=bib[(x.nombre||'').trim().toLowerCase()]||{};['familia','imagen','video'].forEach(function(k){if(!x[k]&&m[k])x[k]=m[k];});});return copy;}
+  function sf28Snapshot(e){var copy=clonar(e),bib=biblioteca();recorrer(copy,function(x){x.registro282=sf282Enabled(x);var m=bib[(x.nombre||'').trim().toLowerCase()]||{};['familia','imagen','video'].forEach(function(k){if(!x[k]&&m[k])x[k]=m[k];});});return copy;}
   function sf28Historical(c,d,pr){var p=pr&&pr[clave(d)];return p&&p.sesion28&&Array.isArray(p.sesion28.ejercicios)?p.sesion28:entrenoCli(c,d);}
   function sf28Note(p,root){if(p&&(p.guardado||p.sesion28))root.appendChild(el('p','nota',p.sesion28?'Sesión original conservada · registro histórico':'Registro anterior a 2.8 · reconstruido desde la planificación actual; puede no coincidir con la original.'));}
   function entrenoDe(d) {
@@ -1525,7 +1552,7 @@ dialog.sf23-card input[type=checkbox]{width:auto;max-width:none;display:inline-b
     items.forEach(function (item) {
       var row = el("div", "bib-item");
       var info = el("div", "bib-item-info");
-      info.appendChild(el("span", "bib-item-nom", item.nombre + (item.rmHabilitado ? " · 1RM" : "")));
+      info.appendChild(el("span", "bib-item-nom", item.nombre + (item.rmHabilitado ? " · 1RM" : item.registroHabilitado ? " · Registro" : "")));
 
       if (item.video) {
         var id = ytId(item.video);
@@ -1603,11 +1630,14 @@ dialog.sf23-card input[type=checkbox]{width:auto;max-width:none;display:inline-b
     rellenarSelectFamilias($("ebFamilia"), item ? (item.familia || "") : "");
     $("ebVideo").value = item ? (item.video || "") : "";
     $("ebRM").checked = !!(item && item.rmHabilitado);
+    $("ebRegistro").checked = !!(item && (item.registroHabilitado || item.rmHabilitado));
     $("ebError").textContent = "";
     $("dlgEjBib").showModal();
     $("ebNombre").focus();
   }
 
+  $("ebRM").addEventListener("change",function(){if(this.checked)$("ebRegistro").checked=true;});
+  $("ebRegistro").addEventListener("change",function(){if(!this.checked)$("ebRM").checked=false;});
   $("btnNuevoEjBib").addEventListener("click", function () { abrirDialogoEjBib(null); });
   $("ebCancelar").addEventListener("click", function () { $("dlgEjBib").close(); });
   $("ebGuardar").addEventListener("click", function () {
@@ -1636,8 +1666,9 @@ dialog.sf23-card input[type=checkbox]{width:auto;max-width:none;display:inline-b
       editandoEjBib.familia = fam;
       editandoEjBib.video = vid;
       editandoEjBib.rmHabilitado = $("ebRM").checked;
+      editandoEjBib.registroHabilitado = $("ebRegistro").checked;
     } else {
-      DATOS.biblioteca.push({ nombre: nom, familia: fam, video: vid });
+      DATOS.biblioteca.push({ nombre: nom, familia: fam, video: vid, rmHabilitado: $("ebRM").checked, registroHabilitado: $("ebRegistro").checked });
     }
     marcarSucio();
     $("dlgEjBib").close();
@@ -2011,7 +2042,7 @@ dialog.sf23-card input[type=checkbox]{width:auto;max-width:none;display:inline-b
           l2.appendChild(el("span", "nom", y.nombre));
           if (y.detalle) l2.appendChild(el("span", "det", y.detalle));
           l2.appendChild(sf4Media(y,bib4));
-          if (usa) l2.appendChild(regPeso(y, i + "." + j, bloqueado));
+          if (usa && sf282Show(y,i+"."+j,pd)) l2.appendChild(regPeso(y, i + "." + j, bloqueado));
           sub.appendChild(l2);
         });
         box.appendChild(sub);
@@ -2020,7 +2051,7 @@ dialog.sf23-card input[type=checkbox]{width:auto;max-width:none;display:inline-b
         cuerpo.appendChild(el("span", "nom", x.nombre));
         if (x.detalle) cuerpo.appendChild(el("span", "det", x.detalle));
         cuerpo.appendChild(sf4Media(x,bib4));
-        if (usa) cuerpo.appendChild(regPeso(x, String(i), bloqueado));
+        if (usa && sf282Show(x,String(i),pd)) cuerpo.appendChild(regPeso(x, String(i), bloqueado));
       }
       if (usa) {
         var cb = el("input"); cb.type = "checkbox";
@@ -2067,6 +2098,8 @@ dialog.sf23-card input[type=checkbox]{width:auto;max-width:none;display:inline-b
     return res;
   }
   function sf4Media(x,bib){var m=bib[(x.nombre||"").trim().toLowerCase()]||{}, item=Object.assign({},x,{imagen:x.imagen||m.imagen,video:x.video||m.video});var f=el("details","sf4-fold");if(!item.imagen&&!item.video)return document.createDocumentFragment();f.appendChild(el("summary",null,"Ver referencia del ejercicio"));f.appendChild(mediaEj(item));return f;}
+  function sf282Enabled(x){return (DATOS.biblioteca||[]).some(function(m){return (m.nombre||"").trim().toLowerCase()===(x.nombre||"").trim().toLowerCase() && (m.registroHabilitado===true||m.rmHabilitado===true);});}
+  function sf282Show(x,path,pd){var r=pd&&pd.pesos&&pd.pesos[path];if(r&&(r.kg||r.reps))return true;if(pd&&pd.sesion28&&typeof x.registro282==="boolean")return x.registro282;return sf282Enabled(x);}
   function regPeso(x, path, bloqueado) {
     var w = el("div", "peso");
     var pd = progDia(false), r = (pd && pd.pesos && pd.pesos[path]) || {};
@@ -3204,7 +3237,7 @@ dialog.sf23-card input[type=checkbox]{width:auto;max-width:none;display:inline-b
   function numero(v) { var n = parseFloat(String(v || "").replace(",", ".")); return isNaN(n) ? null : n; }
   function svgBarras(et, val, max, suf) {
     if (val.every(function (v) { return v === null; })) return '<p class="vacio">Sin datos todavía.</p>';
-    var W = 320, H = 160, pb = 20, pt = 16, n = et.length, bw = W / n;
+    var W = modo==="cliente"?400:320, H = 160, pb = 20, pt = 16, n = et.length, bw = W / n;
     var s = '<svg viewBox="0 0 ' + W + " " + H + '" role="img"><line x1="0" y1="' + (H - pb) + '" x2="' + W + '" y2="' + (H - pb) + '" stroke="var(--line)"/>';
     for (var i = 0; i < n; i++) {
       var x = i * bw + bw / 2;
@@ -3326,8 +3359,8 @@ dialog.sf23-card input[type=checkbox]{width:auto;max-width:none;display:inline-b
   }
   function pintarFase2(root, breve){
     var r=resumenFase2(), section=el("section","sf2"), grid=el("div","sf2-grid");section.appendChild(el("h3",null,"Constancia y logros"));
-    function tile(v,t){var c=el("div","sf2-card");c.appendChild(el("strong",null,String(v)));c.appendChild(el("p",null,t));grid.appendChild(c);}
-    tile(r.plan?Math.round(r.done/r.plan*100)+" %":"—","Adherencia · últimas 4 semanas ("+r.done+"/"+r.plan+" sesiones)");tile(r.streak,"Semanas completas consecutivas");tile(r.sessions,"Sesiones guardadas");tile(r.events.length,"Mejoras de marca personal");section.appendChild(grid);
+    function tile(v,t,icon,detail,ratio){var c=el("div","sf2-card");if(modo==="cliente"){c.classList.add("sf283-stat");c.appendChild(sfIcon(icon));}c.appendChild(el("strong",null,String(v)));c.appendChild(el("p",null,t));if(modo==="cliente"&&detail)c.appendChild(el("small","sf283-detail",detail));if(modo==="cliente"&&ratio!==undefined){var bar=el("progress");bar.max=100;bar.value=ratio;bar.setAttribute("aria-label",t);c.appendChild(bar);}grid.appendChild(c);}
+    tile(r.plan?Math.round(r.done/r.plan*100)+" %":"—",modo==="cliente"?"Adherencia":"Adherencia · últimas 4 semanas ("+r.done+"/"+r.plan+" sesiones)","chart",r.done+" de "+r.plan+" sesiones · 4 semanas",r.plan?Math.round(r.done/r.plan*100):0);tile(r.streak,"Semanas completas consecutivas","flame");tile(r.sessions,"Sesiones guardadas","calendar");tile(r.events.length,"Mejoras de marca personal","trophy");section.appendChild(grid);
     section.appendChild(el("p","nota","Adherencia estimada según la planificación actual, desde el primer registro guardado; no incluye días futuros. Una sesión cuenta al guardarla."));
     var badges=[];if(r.streak>=4)badges.push("Constancia · 4 semanas");if(r.streak>=12)badges.push("Disciplina · 12 semanas");if(r.events.length>=5)badges.push("Superación · 5 mejoras");if(r.sessions>=50)badges.push("Experiencia · 50 sesiones");if(r.sessions>=100)badges.push("Veterano · 100 sesiones");
     var b=el("div","sf2-card");b.appendChild(el("h3",null,"Insignias"));b.appendChild(el("p",null,badges.length+" de 5 hitos alcanzados"));var bg=el("div","sf4-badges");[["Constancia",r.streak,4,"semanas"],["Disciplina",r.streak,12,"semanas"],["Superación",r.events.length,5,"mejoras"],["Experiencia",r.sessions,50,"sesiones"],["Veterano",r.sessions,100,"sesiones"]].forEach(function(a){var achieved=a[1]>=a[2],tile=el("div","sf4-badge"+(achieved?" unlocked":""));tile.appendChild(sfIcon(({Constancia:"flame",Disciplina:"calendar",Superación:"trophy",Experiencia:"train",Veterano:"medal"})[a[0]],"sf-medal"));tile.appendChild(el("b",null,a[0]));tile.appendChild(el("p",null,Math.min(a[1],a[2])+" / "+a[2]+" "+a[3]));var bar=el("progress");bar.max=a[2];bar.value=Math.min(a[1],a[2]);bar.setAttribute("aria-label",a[0]);tile.appendChild(bar);bg.appendChild(tile);});b.appendChild(bg);section.appendChild(b);
@@ -3372,7 +3405,7 @@ dialog.sf23-card input[type=checkbox]{width:auto;max-width:none;display:inline-b
     var section=$("sf2Progreso").firstElementChild;
     if(section){Array.from(section.children).forEach(function(n,i){n.dataset.sfProgress=i<3?"resumen":i===3?"logros":i===4?"marcas":i===5?"historial-antiguo":i===6?"marcas":"historial";});}
     Array.from(content.children).forEach(function(n){if(n.id!=="sf2Progreso")n.dataset.sfProgress="fuerza";});
-    var goals=sf26Goals(cliente,false);goals.classList.add("sf23-extra");goals.dataset.sfProgress="resumen";content.appendChild(goals);var report=el("button","btn ghost sf23-extra","Imprimir informe deportivo / PDF");report.dataset.sfProgress="resumen";report.onclick=sf26Report;content.appendChild(report);var monthly=sf23Monthly();monthly.dataset.sfProgress="resumen";content.appendChild(monthly);var search=sf23Search();search.dataset.sfProgress="fuerza";content.insertBefore(search,$("pgEj"));var history=sf23History();history.dataset.sfProgress="historial";content.appendChild(history);
+    var goals=sf26Goals(cliente,false);goals.classList.add("sf23-extra");goals.dataset.sfProgress="resumen";content.appendChild(goals);var report=el("button","btn ghost sf23-extra","Imprimir informe deportivo / PDF");report.dataset.sfProgress="resumen";report.onclick=sf26Report;content.appendChild(report);var monthly=sf23Monthly();monthly.dataset.sfProgress="resumen";content.appendChild(monthly);var history=sf23History();history.dataset.sfProgress="historial";content.appendChild(history);
     // Weekly adherence and effort charts belong to the overview.
     ["pgCump","pgEsf"].forEach(function(id){var n=$(id);n.dataset.sfProgress="resumen";var p=n.previousElementSibling;while(p&&p.id!=="pgCump"&&p.id!=="sf2Progreso"&&(p.tagName==="H3"||p.tagName==="P")){p.dataset.sfProgress="resumen";p=p.previousElementSibling;}});
     function select(k){sfProgressTab=k;content.querySelectorAll("[data-sf-progress]").forEach(function(n){n.hidden=n.dataset.sfProgress!==k;});tabs.querySelectorAll("button").forEach(function(b){b.setAttribute("aria-pressed",String(b.dataset.key===k));});}
@@ -3389,7 +3422,7 @@ dialog.sf23-card input[type=checkbox]{width:auto;max-width:none;display:inline-b
     $("pgEsf").innerHTML = svgBarras(et, sm.map(function (x) { return x.esf; }), 10, "");
     var pe = pesosPorEjercicio(), s = $("pgEj");
     function total(f) { var t = 0; Object.keys(f.v).forEach(function (k) { t += f.v[k].l.length; }); return t; }
-    var fams = Object.keys(pe).sort(function (a, b) { return total(pe[b]) - total(pe[a]); });
+    var fams = Object.keys(pe).sort(function (a, b) { return modo==="cliente"?pe[a].n.localeCompare(pe[b].n,"es"):total(pe[b]) - total(pe[a]); });
     s.textContent = "";
     fams.forEach(function (k) {
       var nv = Object.keys(pe[k].v).length;
@@ -3402,18 +3435,18 @@ dialog.sf23-card input[type=checkbox]{width:auto;max-width:none;display:inline-b
       var vs = Object.keys(f.v).map(function (k) { return f.v[k]; }).sort(function (a, b) { return b.l.length - a.l.length; });
       var conDatos = vs.filter(function (v) { return v.l.length > 0; });
       vs.forEach(function(v,i){v.ci=i;v.on=i===0;});
-      var menu=el("details","sf24-menu"), summary=el("summary"), options=el("div","sf24-options");
+      var menu=el(modo==="cliente"?"section":"details","sf24-menu"), summary=el(modo==="cliente"?"h4":"summary"), options=el("div","sf24-options");
       menu.appendChild(summary);menu.appendChild(options);cont.appendChild(menu);
-      sf27Fav(s.value,vs,cont);var checks=[], period=sf26Period();cont.insertBefore(period,menu);period.onchange=function(){pintar();};
+      var checks=[], period=sf26Period();cont.insertBefore(period,menu);period.onchange=function(){pintar();};
       function pintar(){
         var selected=vs.filter(function(v){return v.on;}), active=selected.map(function(v){return Object.assign({},v,{l:sf26Filter(v.l,period.value)});}).filter(function(v){return v.l.length;});
-        summary.textContent="Variantes · "+(selected.length===1?selected[0].n:selected.length+" seleccionadas");
+        summary.textContent=(modo==="cliente"?"Ejercicios · ":"Variantes · ")+(selected.length===1?selected[0].n:selected.length+" seleccionadas");
         var graph=$("pgPeso");graph.innerHTML=active.length?svgLineas(active):'<p class="vacio">'+(selected.length?"Todavía no hay datos registrados para los ejercicios seleccionados.":"Selecciona al menos una variante.")+'</p>';
         if(active.length){active.forEach(function(v){graph.appendChild(el("p","nota",v.n+" · Última: "+v.l[v.l.length-1].kg+" kg · Variación: "+(Math.round((v.l[v.l.length-1].kg-v.l[0].kg)*100)/100)+" kg"));});var legend=el("div","sf24-legend");legend.setAttribute("aria-label","Leyenda de cargas");active.forEach(function(v){var item=el("span","sf24-key"),line=el("span","sf24-line");line.style.borderColor=sf24Color(v.ci);item.appendChild(line);item.appendChild(document.createTextNode(v.n));legend.appendChild(item);});graph.appendChild(legend);}
         selected.filter(function(v){return !v.l.length;}).forEach(function(v){graph.appendChild(el("p","nota",v.n+" · Todavía no hay datos registrados para este ejercicio."));});
       }
       var all=el("button","btn ghost sm","Seleccionar todas"), none=el("button","btn ghost sm","Limpiar selección");all.type=none.type="button";options.appendChild(all);options.appendChild(none);
-      vs.forEach(function(v){var l=el("label","sf24-option"),c=el("input");c.type="checkbox";c.checked=v.on;checks.push(c);c.onchange=function(){v.on=c.checked;pintar();};l.appendChild(c);l.appendChild(document.createTextNode(v.n+(v.l.length?"":" · Sin datos")));options.appendChild(l);});
+      vs.forEach(function(v){var l=el("label","sf24-option"),c=el("input");c.type="checkbox";c.checked=v.on;checks.push(c);c.onchange=function(){v.on=c.checked;pintar();};l.appendChild(c);if(modo==="cliente"){var sw=el("span","sf24-line");sw.style.borderColor=sf24Color(v.ci);l.appendChild(sw);l.appendChild(el("span","sf283-exname",v.n+(v.l.length?"":" · Sin datos")));}else l.appendChild(document.createTextNode(v.n+(v.l.length?"":" · Sin datos")));options.appendChild(l);});
       all.onclick=function(){vs.forEach(function(v,i){v.on=checks[i].checked=true;});pintar();};none.onclick=function(){vs.forEach(function(v,i){v.on=checks[i].checked=false;});pintar();};
       pintar();
     }
