@@ -2326,6 +2326,110 @@ var DATOS = {
             }
           ],
           "notas": "Calentar 5 minutos en bici + movilidad antes de comenzar."
+        },
+        "2026-12-27": {
+          "titulo": "MMSS",
+          "ejercicios": [
+            {
+              "tipo": "circuito",
+              "nombre": "C1",
+              "detalle": "3 series",
+              "ejercicios": [
+                {
+                  "nombre": "Remo pendlay",
+                  "detalle": "x6",
+                  "video": "https://youtu.be/1zT1iugHBvo",
+                  "familia": "REMO"
+                },
+                {
+                  "nombre": "Remo invertido balístico",
+                  "detalle": "x8",
+                  "video": "https://www.youtube.com/shorts/2TvD67YT6To?feature=share",
+                  "familia": "PLIOMETRÍA"
+                },
+                {
+                  "nombre": "Remo-press polea",
+                  "detalle": "x6/lado",
+                  "video": "https://youtube.com/shorts/l6_bp6Bsfgs?si=k9TMtTLcrze9OKBt",
+                  "familia": "REMO"
+                },
+                {
+                  "nombre": "Press militar boca abajo isométrico",
+                  "detalle": "x30s",
+                  "video": "https://www.youtube.com/shorts/ghhvJFO9KQk?feature=share",
+                  "familia": "ISOMÉTRICO"
+                }
+              ]
+            },
+            {
+              "tipo": "circuito",
+              "nombre": "C2",
+              "detalle": "3 series",
+              "ejercicios": [
+                {
+                  "nombre": "Floor press con barra",
+                  "detalle": "x6",
+                  "video": "https://www.youtube.com/shorts/qGGf61GWXME?feature=share",
+                  "familia": "PRESS BANCA"
+                },
+                {
+                  "nombre": "Empuje balístico con barra",
+                  "detalle": "x8",
+                  "video": "https://www.youtube.com/shorts/pZ37oadcV2w?feature=share",
+                  "familia": "PLIOMETRÍA"
+                },
+                {
+                  "nombre": "Remo birddog",
+                  "detalle": "x6/lado",
+                  "video": "https://youtube.com/shorts/p7UbGdv49Vc?si=9eVnK0oBZjlVRp-M",
+                  "familia": "REMO"
+                },
+                {
+                  "nombre": "Face pull en posición de caballero",
+                  "detalle": "x12",
+                  "video": "https://www.youtube.com/shorts/I41wK3wTZlo?feature=share",
+                  "familia": "Hombro"
+                }
+              ]
+            },
+            {
+              "tipo": "circuito",
+              "nombre": "C3",
+              "detalle": "3 series",
+              "ejercicios": [
+                {
+                  "nombre": "Press militar sentado mancuernas",
+                  "detalle": "x6",
+                  "video": "https://youtube.com/shorts/R0f2Of6Sl2A?si=XGvGDB8t_khdj-Rx",
+                  "familia": "Empuje"
+                },
+                {
+                  "nombre": "Hang power snatch",
+                  "detalle": "x4",
+                  "video": "https://youtu.be/z1j2QMBJF6c",
+                  "familia": "HALTEROFILIA"
+                },
+                {
+                  "nombre": "Remo gironda",
+                  "detalle": "x6",
+                  "video": "https://www.youtube.com/shorts/P9Q5guZqhVo?feature=share",
+                  "familia": "REMO"
+                },
+                {
+                  "nombre": "Flexiones isométricas a 90º",
+                  "detalle": "x30s",
+                  "video": "https://www.youtube.com/shorts/nZ3ikpE-djc?feature=share",
+                  "familia": "ISOMÉTRICO"
+                }
+              ]
+            },
+            {
+              "nombre": "Cinta de correr",
+              "detalle": "",
+              "familia": "CARDIO"
+            }
+          ],
+          "notas": "Calentar 5 minutos en bici + movilidad + activar rotadores con goma antes de empezar."
         }
       },
       "bloques23": [
@@ -2368,7 +2472,8 @@ var DATOS = {
     "ESTIRAMIENTOS",
     "ACCESORIOS",
     "Espalda",
-    "Hombro"
+    "Hombro",
+    "Empuje"
   ],
   "biblioteca": [
     {
