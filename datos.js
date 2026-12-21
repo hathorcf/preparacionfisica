@@ -2022,8 +2022,12 @@ var DATOS = {
           "visible": true
         }
       ],
-      "rmIndividual286": [],
-      "registroIndividual285": []
+      "rmIndividual286": [
+        "goblet squat con kettlebell/mancuerna"
+      ],
+      "registroIndividual285": [
+        "goblet squat con kettlebell/mancuerna"
+      ]
     },
     {
       "id": "mwdsgvba5ycw",
@@ -3329,6 +3333,16 @@ var DATOS = {
       "familia": "",
       "video": "https://www.youtube.com/shorts/QdEY-VZcPMU?feature=share",
       "rmHabilitado": false
+    },
+    {
+      "nombre": "Sentadilla trasera con pausa",
+      "familia": "SENTADILLA",
+      "video": ""
+    },
+    {
+      "nombre": "Dominadas agarre prono",
+      "familia": "DOMINADAS",
+      "video": ""
     }
   ]
 };
