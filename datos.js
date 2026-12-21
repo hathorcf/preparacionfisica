@@ -2021,7 +2021,9 @@ var DATOS = {
           "meta": 4,
           "visible": true
         }
-      ]
+      ],
+      "rmIndividual286": [],
+      "registroIndividual285": []
     },
     {
       "id": "mwdsgvba5ycw",
@@ -2300,7 +2302,9 @@ var DATOS = {
     {
       "nombre": "Remo pendlay",
       "familia": "REMO",
-      "video": "https://youtu.be/1zT1iugHBvo"
+      "video": "https://youtu.be/1zT1iugHBvo",
+      "rmHabilitado": true,
+      "registroHabilitado": true
     },
     {
       "nombre": "Remo invertido balístico",
@@ -2315,7 +2319,9 @@ var DATOS = {
     {
       "nombre": "Hang power snatch",
       "familia": "HALTEROFILIA",
-      "video": "https://youtu.be/z1j2QMBJF6c"
+      "video": "https://youtu.be/z1j2QMBJF6c",
+      "rmHabilitado": true,
+      "registroHabilitado": true
     },
     {
       "nombre": "Elevación lateral isométrica",
@@ -2335,7 +2341,9 @@ var DATOS = {
     {
       "nombre": "Hang power clean",
       "familia": "HALTEROFILIA",
-      "video": "https://www.youtube.com/shorts/7KMYH9gyeEM?feature=share"
+      "video": "https://www.youtube.com/shorts/7KMYH9gyeEM?feature=share",
+      "rmHabilitado": true,
+      "registroHabilitado": true
     },
     {
       "nombre": "Russian twist",
@@ -2375,7 +2383,9 @@ var DATOS = {
     {
       "nombre": "Dominadas",
       "familia": "DOMINADAS",
-      "video": "https://www.youtube.com/shorts/MPbRERVWkbg?feature=share"
+      "video": "https://www.youtube.com/shorts/MPbRERVWkbg?feature=share",
+      "rmHabilitado": true,
+      "registroHabilitado": true
     },
     {
       "nombre": "Remo invertido isométrico",
@@ -2385,7 +2395,9 @@ var DATOS = {
     {
       "nombre": "Press militar con barra",
       "familia": "PRESS MILITAR",
-      "video": "https://www.youtube.com/shorts/0uye0_9wNiU?feature=share"
+      "video": "https://www.youtube.com/shorts/0uye0_9wNiU?feature=share",
+      "rmHabilitado": true,
+      "registroHabilitado": true
     },
     {
       "nombre": "Hang muscle snatch",
@@ -2410,7 +2422,9 @@ var DATOS = {
     {
       "nombre": "Peso muerto convencional con barra",
       "familia": "PESO MUERTO",
-      "video": "https://youtube.com/shorts/4He_PO_ppKI?si=bhOpXT_XcRJkTtQF"
+      "video": "https://youtube.com/shorts/4He_PO_ppKI?si=bhOpXT_XcRJkTtQF",
+      "rmHabilitado": true,
+      "registroHabilitado": true
     },
     {
       "nombre": "Salto horizontal unilateral",
@@ -2500,7 +2514,9 @@ var DATOS = {
     {
       "nombre": "Back squat con barra",
       "familia": "SENTADILLA",
-      "video": "https://www.youtube.com/shorts/goIR8GJ0QuA?feature=share"
+      "video": "https://www.youtube.com/shorts/goIR8GJ0QuA?feature=share",
+      "rmHabilitado": true,
+      "registroHabilitado": true
     },
     {
       "nombre": "Drop jump + saltos horizontales",
@@ -2510,7 +2526,9 @@ var DATOS = {
     {
       "nombre": "Hip thrust con barra",
       "familia": "HIP THRUST",
-      "video": "https://youtube.com/shorts/rVMsqygXtG4?si=D_8fGlzDqQrKdsr3"
+      "video": "https://youtube.com/shorts/rVMsqygXtG4?si=D_8fGlzDqQrKdsr3",
+      "rmHabilitado": true,
+      "registroHabilitado": true
     },
     {
       "nombre": "ABS completos con disco",
@@ -2530,7 +2548,9 @@ var DATOS = {
     {
       "nombre": "Press banca con barra",
       "familia": "PRESS BANCA",
-      "video": "https://youtube.com/shorts/HzkHpIIo4IA?si=3Mvj4CUKPKtBXTFJ"
+      "video": "https://youtube.com/shorts/HzkHpIIo4IA?si=3Mvj4CUKPKtBXTFJ",
+      "rmHabilitado": true,
+      "registroHabilitado": true
     },
     {
       "nombre": "Press militar boca abajo isométrico",
@@ -2545,7 +2565,9 @@ var DATOS = {
     {
       "nombre": "Front squat con barra",
       "familia": "SENTADILLA",
-      "video": "https://www.youtube.com/shorts/QRaZFun3wW0?feature=share"
+      "video": "https://www.youtube.com/shorts/QRaZFun3wW0?feature=share",
+      "rmHabilitado": true,
+      "registroHabilitado": true
     },
     {
       "nombre": "Squat jerk",
@@ -2625,7 +2647,9 @@ var DATOS = {
     {
       "nombre": "Peso muerto rumano con barra",
       "familia": "PESO MUERTO",
-      "video": "https://www.youtube.com/shorts/9z6AYqXkBbY?feature=share"
+      "video": "https://www.youtube.com/shorts/9z6AYqXkBbY?feature=share",
+      "rmHabilitado": true,
+      "registroHabilitado": true
     },
     {
       "nombre": "Puente glúteo drop catch",
@@ -2635,7 +2659,9 @@ var DATOS = {
     {
       "nombre": "Sentadilla en hexagonal",
       "familia": "SENTADILLA",
-      "video": "https://youtube.com/shorts/JfhNkNz59lI?si=sw2BjajrflQXCp0_"
+      "video": "https://youtube.com/shorts/JfhNkNz59lI?si=sw2BjajrflQXCp0_",
+      "rmHabilitado": true,
+      "registroHabilitado": true
     },
     {
       "nombre": "Hexagonal drop catch",
@@ -2895,12 +2921,16 @@ var DATOS = {
     {
       "nombre": "Clean",
       "familia": "HALTEROFILIA",
-      "video": "https://www.youtube.com/shorts/WVQ4XjXk3Gw?feature=share"
+      "video": "https://www.youtube.com/shorts/WVQ4XjXk3Gw?feature=share",
+      "rmHabilitado": true,
+      "registroHabilitado": true
     },
     {
       "nombre": "Power clean",
       "familia": "HALTEROFILIA",
-      "video": "https://www.youtube.com/shorts/3T58k2X7Vu8?feature=share"
+      "video": "https://www.youtube.com/shorts/3T58k2X7Vu8?feature=share",
+      "rmHabilitado": true,
+      "registroHabilitado": true
     },
     {
       "nombre": "Hang clean",
@@ -2925,12 +2955,16 @@ var DATOS = {
     {
       "nombre": "Snatch",
       "familia": "HALTEROFILIA",
-      "video": "https://youtu.be/EZYd4MMfHjE"
+      "video": "https://youtu.be/EZYd4MMfHjE",
+      "rmHabilitado": true,
+      "registroHabilitado": true
     },
     {
       "nombre": "Power snatch",
       "familia": "HALTEROFILIA",
-      "video": "https://youtu.be/Sh1PDnQf1Pw"
+      "video": "https://youtu.be/Sh1PDnQf1Pw",
+      "rmHabilitado": true,
+      "registroHabilitado": true
     },
     {
       "nombre": "Muscle snatch",
@@ -3144,11 +3178,6 @@ var DATOS = {
       "video": "https://www.youtube.com/shorts/Ie8TJwDue40?feature=share"
     },
     {
-      "nombre": "Dominadas agarre prono",
-      "familia": "DOMINADAS",
-      "video": ""
-    },
-    {
       "nombre": "Flexión-extensión cervical",
       "familia": "MOVILIDAD",
       "video": ""
@@ -3162,11 +3191,6 @@ var DATOS = {
       "nombre": "Press plano en polea",
       "familia": "ACCESORIOS",
       "video": "https://www.youtube.com/shorts/dy69RXTvY3U?feature=share"
-    },
-    {
-      "nombre": "Sentadilla trasera con pausa",
-      "familia": "SENTADILLA",
-      "video": ""
     },
     {
       "nombre": "Press inclinado con mancuernas y pausa",
