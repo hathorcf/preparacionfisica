@@ -2254,6 +2254,78 @@ var DATOS = {
           "titulo": "Descanso",
           "ejercicios": [],
           "descanso": true
+        },
+        "2026-12-26": {
+          "titulo": "MMII",
+          "ejercicios": [
+            {
+              "tipo": "circuito",
+              "nombre": "C1",
+              "detalle": "3 series",
+              "ejercicios": [
+                {
+                  "nombre": "Back squat con barra",
+                  "detalle": "x6",
+                  "video": "https://www.youtube.com/shorts/goIR8GJ0QuA?feature=share",
+                  "familia": "SENTADILLA"
+                },
+                {
+                  "nombre": "Salto al cajón",
+                  "detalle": "x6",
+                  "video": "https://www.youtube.com/shorts/Usg0DmCPxmM?feature=share",
+                  "familia": "PLIOMETRÍA"
+                },
+                {
+                  "nombre": "Hang clean",
+                  "detalle": "x4",
+                  "video": "https://youtu.be/U26hyI5gkfo",
+                  "familia": "HALTEROFILIA"
+                },
+                {
+                  "nombre": "Press pallof jerk",
+                  "detalle": "x10/lado",
+                  "video": "https://youtube.com/shorts/5B2viiO9xgg?si=fqr69tvs8GY1hnyD",
+                  "familia": "Core"
+                }
+              ]
+            },
+            {
+              "tipo": "circuito",
+              "nombre": "C2",
+              "detalle": "3 series",
+              "ejercicios": [
+                {
+                  "nombre": "Peso muerto rumano con mancuernas",
+                  "detalle": "x6",
+                  "video": "https://www.youtube.com/shorts/3u9M3nh0C0g?feature=share",
+                  "familia": "PESO MUERTO"
+                },
+                {
+                  "nombre": "Sprint en cuesta",
+                  "detalle": "x2",
+                  "familia": "PLIOMETRÍA"
+                },
+                {
+                  "nombre": "Femoral isométrico en banco",
+                  "detalle": "x30s/lado",
+                  "video": "https://www.youtube.com/shorts/ay0KSLRCvoc?feature=share",
+                  "familia": "ISOMÉTRICO"
+                },
+                {
+                  "nombre": "Deadbug isométrico con fitball",
+                  "detalle": "x30s/lado",
+                  "video": "https://youtu.be/4XDuP3L_2Q4",
+                  "familia": "CORE"
+                }
+              ]
+            },
+            {
+              "nombre": "Cinta de correr",
+              "detalle": "[3 mins 1% inclinación y nivel 13.3 + 90seg descanso] x6",
+              "familia": "CARDIO"
+            }
+          ],
+          "notas": "Calentar 5 minutos en bici + movilidad antes de comenzar."
         }
       },
       "bloques23": [
@@ -3394,6 +3466,13 @@ var DATOS = {
       "nombre": "Dominadas agarre prono",
       "familia": "DOMINADAS",
       "video": ""
+    },
+    {
+      "nombre": "Sprint en cuesta",
+      "familia": "PLIOMETRÍA",
+      "video": "",
+      "rmHabilitado": false,
+      "registroHabilitado": false
     }
   ]
 };
