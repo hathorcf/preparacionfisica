@@ -651,6 +651,65 @@ dialog.sf23-card input[type=checkbox]{width:auto;max-width:none;display:inline-b
 #vistaMiProgreso .sf24-key{white-space:normal;overflow-wrap:anywhere}
 @media(min-width:850px){#vistaMiProgreso .sf2-grid{grid-template-columns:repeat(4,minmax(0,1fr))}#vistaMiProgreso .sf23-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:350px){#vistaMiProgreso .sf2-grid,#vistaMiProgreso .sf23-grid{grid-template-columns:1fr}}
+
+/* 2.8.4: responsive layout audit */
+@media screen and (max-width: 650px) {
+  *, *::before, *::after {box-sizing:border-box}
+  main.vista, #shell, #sfProgressPage, #sfProgressContent, .cols > *, .panel, .sf23-card, .sf2-card, .sf3-panel, .graf, .client-card, .client-hero {min-width:0;max-width:100%}
+  input:not([type=checkbox]):not([type=radio]), select, textarea {min-width:0;max-width:100%;font-size:16px;box-sizing:border-box}
+  input[type=date], input[type=month], input[type=time], input[type=datetime-local] {display:block;width:100%;min-inline-size:0;max-inline-size:100%;padding-inline:10px;text-align:left;-webkit-appearance:none;appearance:none}
+  input::-webkit-date-and-time-value {min-width:0;text-align:left;white-space:normal}
+  input::-webkit-datetime-edit {min-width:0;padding:0}
+  input[type=checkbox],input[type=radio] {flex-shrink:0}
+  img, video, canvas, iframe {max-width:100%}
+  h1,h2,h3,h4,p,label,li,summary,.nom,.det,.nota,.btn,.sf24-key,.bib-item-info {overflow-wrap:anywhere;white-space:normal}
+  .btn {min-width:0;max-width:100%;line-height:1.3}
+  .cols,.cols.admin,.fila,.fila .dos {grid-template-columns:minmax(0,1fr)}
+  .cols > *, .fila > *, .dos > *, .sf2-grid > *, .sf23-grid > *, .sf3-grid > *, .client-stats > *, .sf4-badges > * {min-width:0}
+  .cal-head,.sf-week-head,.lista-head,.coach-directory-head,.resultado-card h4 {flex-wrap:wrap;gap:8px}
+  .cal-head h2 {min-width:0;margin:0;flex:1 1 130px}
+  .nav {flex-wrap:wrap;max-width:100%}
+  .client-ui .panel,.client-ui #vistaCal .ejercicios>li {padding:14px}
+  .client-ui .peso {padding:12px}
+  .peso-f {grid-template-columns:minmax(0,1fr)}
+  .client-ui .sf-week {padding:8px}
+  .sf-week-grid,.grid {gap:3px}
+  .sf-week-day {min-height:64px;border-radius:8px}
+  .sf-week-day strong {font-size:15px}
+  .client-ui #vistaCal .day {padding:2px;min-height:42px;border-radius:8px}
+  .client-ui #vistaCal .day .n {min-width:20px;min-height:20px;font-size:12px}
+  .client-ui #vistaCal .day .t {font-size:9px;overflow-wrap:anywhere}
+  #vistaMiProgreso .sf23-card,#sfProgressContent .graf,#sfProgressContent .sf3-panel {padding:12px}
+  #vistaMiProgreso .sf2-grid,#vistaMiProgreso .sf23-grid {gap:8px}
+  #vistaMiProgreso .sf2-grid .sf2-card,#vistaMiProgreso .sf23-grid .sf2-card {padding:12px;overflow:visible}
+  #vistaMiProgreso .sf2-card strong {font-size:clamp(21px,6vw,29px)}
+  #vistaMiProgreso .sf23-month input[type=month] {display:block;width:100%;max-width:100%;min-width:0;margin:0 0 14px}
+  #vistaMiProgreso .sf23-month .sf23-grid {grid-template-columns:repeat(2,minmax(0,1fr))}
+  #vistaMiProgreso .sf23-month .sf23-grid > :last-child {grid-column:1/-1}
+  #sfProgressTabs {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));overflow:visible;gap:6px}
+  .sf-progress-tab {min-width:0;padding:9px 3px;white-space:normal;overflow-wrap:anywhere;font-size:12px}
+  #vistaMiProgreso .sf24-options .sf24-option {padding:10px;min-width:0}
+  .sf24-line {flex-shrink:0}
+  .sf24-legend {gap:8px;max-width:100%}
+  .sf24-key {min-width:0;max-width:100%}
+  .coach-ui #sf3Dashboard .sf3-grid {grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .coach-filters,.coach-directory,.coach-directory-head > *,.cli,.cli .main,.bib-item-info {min-width:0;max-width:100%}
+  .coach-filters {flex-wrap:wrap}
+  .coach-filters > * {flex:1 1 140px}
+  .bib-item-btns,.acciones,.guardar,.botones {max-width:100%;flex-wrap:wrap}
+  dialog,dialog.sf23-card,dialog.sf27-dialog,#dlgProg,#dlgProg.sf4-client {width:calc(100% - 24px);max-width:calc(100% - 24px);min-width:0;max-height:88vh;max-height:88dvh;margin:auto;padding:14px;overflow:auto;overflow-wrap:anywhere}
+  dialog .botones {position:static!important}
+  dialog .botones .btn {flex:1 1 120px}
+  .client-ui #clientNav button {min-width:0;white-space:normal;overflow-wrap:normal;line-height:1.15}
+}
+@media screen and (max-width:360px) {
+  .client-ui main.vista,main.vista {padding-inline:10px}
+  #vistaMiProgreso .sf2-grid,#vistaMiProgreso .sf23-grid,.coach-ui #sf3Dashboard .sf3-grid {grid-template-columns:minmax(0,1fr)}
+  #vistaMiProgreso .sf23-month .sf23-grid {grid-template-columns:minmax(0,1fr)}
+  .client-ui .client-stats {grid-template-columns:minmax(0,1fr)}
+  .client-ui .client-hero {padding:18px}
+  .client-ui #clientNav button {font-size:9px}
+}
 </style>
 </head>
 <body>
@@ -3486,7 +3545,7 @@ dialog.sf23-card input[type=checkbox]{width:auto;max-width:none;display:inline-b
   function sf23Blocks(c){var d=sf27Dialog("Periodización · "+c.nombre),list=el("div"),form=el("section","coach-period"),editing=null;d.appendChild(el("p","nota","Organiza etapas de preparación. Crear o editar un bloque no cambia las sesiones; duplicarlo sí copia la planificación."));d.appendChild(list);d.appendChild(form);var heading=el("h3",null,"Añadir bloque");form.appendChild(heading);function field(t,type){var l=el("label",null,t),i=el("input");i.type=type;l.appendChild(i);form.appendChild(l);return i;}var n=field("Nombre","text"),a=field("Inicio","date"),b=field("Fin","date"),o=field("Objetivo deportivo","text");function reset(){editing=null;heading.textContent="Añadir bloque";n.value=o.value="";a.value=b.value=clave(new Date());}function refresh(){draw();if(cliente===c&&modo==="admin")pintarCalendario();if(!$("vistaClientes").hidden)pintarClientes();}function draw(){list.textContent="";var today=clave(new Date());var blocks=(c.bloques23||[]).slice().sort(function(x,y){return x.inicio.localeCompare(y.inicio);});if(!blocks.length)list.appendChild(el("p","nota","Todavía no hay bloques."));blocks.forEach(function(x){var r=el("section","coach-period-row");r.appendChild(el("strong",null,x.nombre));r.appendChild(el("p","coach-block-label",x.fin<today?"Finalizado":x.inicio>today?"Planificado":"En curso"));r.appendChild(el("p",null,x.inicio+" — "+x.fin));r.appendChild(el("p","nota",x.objetivo||"Sin objetivo"));var buttons=el("div","coach-period-actions");r.appendChild(buttons);buttons.appendChild(sf27Button("Editar",function(){editing=x;heading.textContent="Editar bloque";n.value=x.nombre;a.value=x.inicio;b.value=x.fin;o.value=x.objetivo||"";n.focus();}));buttons.appendChild(sf27Button("Ver calendario",function(){d.close();cliente=c;abrirCalendario();var day=sf27Date(x.inicio);vista=new Date(day.getFullYear(),day.getMonth(),1);seleccionar(day);pintarCalendario();}));buttons.appendChild(sf27Button("Eliminar",function(){if(confirm("¿Eliminar bloque? No se borrarán rutinas.")){c.bloques23.splice(c.bloques23.indexOf(x),1);marcarSucio();reset();refresh();}}));list.appendChild(r);});}form.appendChild(sf27Button("Guardar bloque",function(){if(!n.value.trim()||!a.value||!b.value||a.value>b.value)return aviso("Completa nombre y fechas válidas.",true);if((c.bloques23||[]).some(function(x){return x!==editing&&x.inicio<=b.value&&x.fin>=a.value;}))return aviso("Las fechas se solapan con otro bloque.",true);var data={nombre:n.value.trim(),inicio:a.value,fin:b.value,objetivo:o.value.trim()};if(editing)Object.assign(editing,data);else(c.bloques23||(c.bloques23=[])).push(data);marcarSucio();reset();refresh();}));form.appendChild(sf27Button("Cancelar edición",reset));d.appendChild(sf27Button("Duplicar mesociclo",function(){if(!(c.bloques23||[]).length)return aviso("Crea primero un bloque.",true);d.close();sf27Duplicate(c);}));d.appendChild(sf27Button("Cerrar",function(){d.close();}));reset();draw();d.showModal();}
 
   function sf23Comment(root,admin){var k=clave(seleccionado),c=cliente,existing=(c.comentarios23||{})[k]||"";if(!admin&&!existing)return;var box=el("section","sf23-card");box.appendChild(el("h3",null,"Comentario del entrenador"));if(admin){var ta=el("textarea");ta.value=existing;ta.maxLength=500;ta.placeholder="Comentario técnico, sin datos personales ni médicos";box.appendChild(ta);var b=el("button","btn ghost","Guardar comentario");b.onclick=function(){c.comentarios23=c.comentarios23||{};if(ta.value.trim())c.comentarios23[k]=ta.value.trim();else delete c.comentarios23[k];marcarSucio();aviso("Comentario preparado. Publica los cambios.");};box.appendChild(b);}else box.appendChild(el("p",null,existing));root.appendChild(box);}
-  function sf23Monthly(){var box=el("section","sf23-card sf23-extra");box.appendChild(el("h3",null,"Tu mes en números"));var m=el("input");m.type="month";m.value=clave(new Date()).slice(0,7);m.max=m.value;m.setAttribute("aria-label","Mes del informe");box.appendChild(m);var out=el("div","sf23-grid");box.appendChild(out);function draw(){out.textContent="";if(!/^\d{4}-\d{2}$/.test(m.value))return;var a=m.value.split("-"),year=+a[0],month=+a[1]-1,plan=0,done=0,first=Object.keys(progreso).filter(function(k){return progreso[k].guardado;}).sort()[0];for(var i=1;i<=new Date(year,month+1,0).getDate();i++){var d=new Date(year,month,i),k=clave(d),e=sf28Historical(cliente,d,progreso);if(!first||k<first||k>clave(new Date())||!e||e.descanso)continue;plan++;if(progreso[k]&&progreso[k].guardado)done++;}var r=resumenFase2();[[done+" / "+plan,"Sesiones guardadas"],[plan?Math.round(done/plan*100)+" %":"—","Adherencia"],[r.events.filter(function(v){return v.k.slice(0,7)===m.value;}).length,"Mejoras de carga"]].forEach(function(v){var t=el("div","sf2-card");t.appendChild(el("strong",null,v[0]));t.appendChild(el("p",null,v[1]));out.appendChild(t);});}m.onchange=draw;draw();box.appendChild(el("p","nota","Sesiones con copia original conservada; los días sin copia se calculan según la planificación actual."));return box;}
+  function sf23Monthly(){var box=el("section","sf23-card sf23-extra sf23-month");box.appendChild(el("h3",null,"Tu mes en números"));var m=el("input");m.type="month";m.value=clave(new Date()).slice(0,7);m.max=m.value;m.setAttribute("aria-label","Mes del informe");box.appendChild(m);var out=el("div","sf23-grid");box.appendChild(out);function draw(){out.textContent="";if(!/^\d{4}-\d{2}$/.test(m.value))return;var a=m.value.split("-"),year=+a[0],month=+a[1]-1,plan=0,done=0,first=Object.keys(progreso).filter(function(k){return progreso[k].guardado;}).sort()[0];for(var i=1;i<=new Date(year,month+1,0).getDate();i++){var d=new Date(year,month,i),k=clave(d),e=sf28Historical(cliente,d,progreso);if(!first||k<first||k>clave(new Date())||!e||e.descanso)continue;plan++;if(progreso[k]&&progreso[k].guardado)done++;}var r=resumenFase2();[[done+" / "+plan,"Sesiones guardadas"],[plan?Math.round(done/plan*100)+" %":"—","Adherencia"],[r.events.filter(function(v){return v.k.slice(0,7)===m.value;}).length,"Mejoras de carga"]].forEach(function(v){var t=el("div","sf2-card");t.appendChild(el("strong",null,v[0]));t.appendChild(el("p",null,v[1]));out.appendChild(t);});}m.onchange=draw;draw();box.appendChild(el("p","nota","Sesiones con copia original conservada; los días sin copia se calculan según la planificación actual."));return box;}
   function sf23Search(){var box=el("section","sf23-card sf23-extra");var q=el("input");q.placeholder="Buscar familia o ejercicio";q.setAttribute("aria-label","Buscar ejercicio");box.appendChild(q);var results=el("div","sf23-row");box.appendChild(results);var pe=pesosPorEjercicio();function draw(){results.textContent="";var term=q.value.trim().toLowerCase();if(!term)return;Object.keys(pe).forEach(function(k){var f=pe[k];if(f.n.toLowerCase().includes(term)||Object.keys(f.v).some(function(v){return f.v[v].n.toLowerCase().includes(term);})){var b=el("button","btn ghost",f.n);b.onclick=function(){$("pgEj").value=k;$("pgEj").onchange();};results.appendChild(b);}});if(!results.children.length)results.textContent="Sin coincidencias";}q.oninput=draw;return box;}
   function sf23History(){var box=el("section","sf23-card sf23-extra");box.appendChild(el("h3",null,"Historial completo"));var keys=Object.keys(progreso).filter(function(k){return /^\d{4}-\d{2}-\d{2}$/.test(k)&&progreso[k].guardado;}).sort().reverse();keys.forEach(function(k){var a=k.split("-"),d=new Date(+a[0],+a[1]-1,+a[2]),e=sf28Historical(cliente,d,progreso),b=el("button","btn ghost full",k+" · "+(e&&e.titulo||"Sesión guardada"));if(progreso[k].fechaReal26&&progreso[k].fechaReal26!==k)b.appendChild(el("span","nota"," · Realizado: "+progreso[k].fechaReal26));b.onclick=function(){abrirSeccionCliente("Entreno",d,true);};box.appendChild(b);});if(!keys.length)box.appendChild(el("p",null,"Sin sesiones guardadas."));return box;}
   document.addEventListener("input",function(){sf23Draft();});document.addEventListener("change",function(){sf23Draft();});
