@@ -1402,6 +1402,49 @@ var DATOS = {
             }
           ],
           "notas": "Movilidad torácica y cervical. Fortalecimiento de musculatura correspondiente y estiramientos de cadena anterior."
+        },
+        {
+          "titulo": "Ejercicios de CORE",
+          "ejercicios": [
+            {
+              "tipo": "circuito",
+              "nombre": "Antiextensión",
+              "detalle": "Sirven para resistir la extensión de la columna lumbar.",
+              "ejercicios": [
+                {
+                  "nombre": "Deadbug isométrico con fitball",
+                  "detalle": "",
+                  "video": "https://youtu.be/4XDuP3L_2Q4",
+                  "familia": "CORE"
+                },
+                {
+                  "nombre": "Deadbug con mancuernas",
+                  "detalle": "",
+                  "video": "https://www.youtube.com/shorts/VAVrsPX9GHY?feature=share",
+                  "familia": "CORE"
+                },
+                {
+                  "nombre": "Deadbug con disco",
+                  "detalle": "",
+                  "video": "https://youtube.com/shorts/qwQOTaw-yoI?si=K6b7lSX3pZ-xcuzD",
+                  "familia": "CORE"
+                },
+                {
+                  "nombre": "Rueda abdominal",
+                  "detalle": "",
+                  "video": "https://www.youtube.com/shorts/pTOsnzYMiXc?feature=share",
+                  "familia": "CORE"
+                },
+                {
+                  "nombre": "Plancha frontal",
+                  "detalle": "",
+                  "video": "https://www.youtube.com/shorts/XCOq6lfsFAk?feature=share",
+                  "familia": "CORE"
+                }
+              ]
+            }
+          ],
+          "notas": "Diferenciación de ejercicios de CORE y ejemplos."
         }
       ]
     },
@@ -2578,6 +2621,12 @@ var DATOS = {
       "nombre": "Press militar sentado mancuernas",
       "familia": "Empuje",
       "video": "https://youtube.com/shorts/R0f2Of6Sl2A?si=XGvGDB8t_khdj-Rx"
+    },
+    {
+      "nombre": "Plancha frontal",
+      "familia": "CORE",
+      "video": "https://www.youtube.com/shorts/XCOq6lfsFAk?feature=share",
+      "rmHabilitado": false
     }
   ]
 };
