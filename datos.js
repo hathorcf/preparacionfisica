@@ -2538,6 +2538,110 @@ var DATOS = {
             }
           ],
           "notas": "Calentar 5 minutos en bici + movilidad antes de comenzar."
+        },
+        "2026-12-30": {
+          "titulo": "MMSS",
+          "ejercicios": [
+            {
+              "tipo": "circuito",
+              "nombre": "C1",
+              "detalle": "3 series",
+              "ejercicios": [
+                {
+                  "nombre": "Press banca con barra",
+                  "detalle": "x6",
+                  "video": "https://youtube.com/shorts/HzkHpIIo4IA?si=3Mvj4CUKPKtBXTFJ",
+                  "familia": "PRESS BANCA"
+                },
+                {
+                  "nombre": "Flexiones asistidas con goma",
+                  "detalle": "x6",
+                  "video": "https://youtube.com/shorts/k0kdexV6wNU?si=Ot7VqcrrnD-B1nhP",
+                  "familia": "PLIOMETRÍA"
+                },
+                {
+                  "nombre": "Push jerk landmine",
+                  "detalle": "x6",
+                  "video": "https://youtube.com/shorts/Et-M3yJin7Q?si=r_bZ-NKRhlZnP1_A",
+                  "familia": "HALTEROFILIA"
+                },
+                {
+                  "nombre": "Ángel boca abajo en Y",
+                  "detalle": "x30s",
+                  "video": "https://www.youtube.com/shorts/j9xOm9B7ty0?feature=share",
+                  "familia": "ISOMÉTRICO"
+                }
+              ]
+            },
+            {
+              "tipo": "circuito",
+              "nombre": "C2",
+              "detalle": "3 series",
+              "ejercicios": [
+                {
+                  "nombre": "Dominadas",
+                  "detalle": "x6",
+                  "video": "https://www.youtube.com/shorts/MPbRERVWkbg?feature=share",
+                  "familia": "DOMINADAS"
+                },
+                {
+                  "nombre": "Remo invertido drop catch",
+                  "detalle": "x6",
+                  "video": "https://www.youtube.com/shorts/MqmxywNVDjo?feature=share",
+                  "familia": "EXCÉNTRICO"
+                },
+                {
+                  "nombre": "Push press landmine",
+                  "detalle": "x6",
+                  "video": "https://youtu.be/3oS6Ibarb8Q",
+                  "familia": "HALTEROFILIA"
+                },
+                {
+                  "nombre": "Lanzamiento de balón medicinal frontal",
+                  "detalle": "x6",
+                  "video": "https://youtube.com/shorts/PH0HKU36zpY?si=htS7o40rhulirPaA",
+                  "familia": "PLIOMETRÍA"
+                }
+              ]
+            },
+            {
+              "tipo": "circuito",
+              "nombre": "C3",
+              "detalle": "3 series",
+              "ejercicios": [
+                {
+                  "nombre": "Press militar unilateral landmine",
+                  "detalle": "x6/lado",
+                  "video": "https://youtu.be/J9rPiLnwj_E",
+                  "familia": "PRESS MILITAR"
+                },
+                {
+                  "nombre": "Muscle snatch",
+                  "detalle": "x6",
+                  "video": "https://youtu.be/hFb3l16PI4U",
+                  "familia": "HALTEROFILIA"
+                },
+                {
+                  "nombre": "Remo gorila con kettlebell",
+                  "detalle": "x6/lado",
+                  "video": "https://www.youtube.com/shorts/gBDP1Pkkp2A?feature=share",
+                  "familia": "REMO"
+                },
+                {
+                  "nombre": "Press inclinado con mancuernas",
+                  "detalle": "x6",
+                  "video": "https://www.youtube.com/shorts/LDEHmb9DpO8?feature=share",
+                  "familia": "PRESS BANCA"
+                }
+              ]
+            },
+            {
+              "nombre": "Cinta de correr",
+              "detalle": "24 mins al nivel 10, 1% de inclinación",
+              "familia": "CARDIO"
+            }
+          ],
+          "notas": "Calentar 5 minutos en bici + movilidad + activar rotadores con goma antes de empezar."
         }
       },
       "bloques23": [
