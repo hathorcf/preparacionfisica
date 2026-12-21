@@ -2461,7 +2461,7 @@ var DATOS = {
             },
             {
               "nombre": "Cinta de correr",
-              "detalle": "30-35 mins a un ritmo suave y que te permita ir hablando",
+              "detalle": "40-45 mins a un ritmo suave y que te permita ir hablando",
               "familia": "CARDIO"
             }
           ]
