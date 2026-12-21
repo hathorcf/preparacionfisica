@@ -2023,10 +2023,12 @@ var DATOS = {
         }
       ],
       "rmIndividual286": [
-        "goblet squat con kettlebell/mancuerna"
+        "goblet squat con kettlebell/mancuerna",
+        "floor press con mancuernas"
       ],
       "registroIndividual285": [
-        "goblet squat con kettlebell/mancuerna"
+        "goblet squat con kettlebell/mancuerna",
+        "floor press con mancuernas"
       ]
     },
     {
