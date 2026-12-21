@@ -1261,7 +1261,74 @@ var DATOS = {
       "clave": "chyo123",
       "nombre": "Chyolin",
       "semanal": {},
-      "dias": {},
+      "dias": {
+        "2026-12-21": {
+          "titulo": "MMII",
+          "ejercicios": [
+            {
+              "nombre": "Goblet squat con kettlebell/mancuerna",
+              "detalle": "3 series x 6 reps / 60 seg descanso entre series",
+              "video": "https://www.youtube.com/shorts/yTDROg8zZsU?feature=share",
+              "familia": "SENTADILLA"
+            },
+            {
+              "nombre": "Hip thrust con barra",
+              "detalle": "3 series x 6 reps / 60 seg descanso entre series",
+              "video": "https://youtube.com/shorts/rVMsqygXtG4?si=D_8fGlzDqQrKdsr3",
+              "familia": "HIP THRUST"
+            },
+            {
+              "nombre": "Zancada delantera con mancuernas",
+              "detalle": "3 series x 8 reps / 60 seg descanso entre series",
+              "video": "https://www.youtube.com/shorts/CEckXUGSR08?feature=share",
+              "familia": "ACCESORIOS"
+            },
+            {
+              "nombre": "Step up con barra",
+              "detalle": "3 series x 8 reps / 60 seg descanso entre series",
+              "video": "https://youtube.com/shorts/AS5A0jk9SrA?si=77bkKcypFkX7TI-J",
+              "familia": "SENTADILLA"
+            },
+            {
+              "nombre": "Prensa de pierna",
+              "detalle": "3 series x 8 reps / 60 seg descanso entre series",
+              "video": "https://www.youtube.com/shorts/-SHLaLGpQR4?feature=share",
+              "familia": "ACCESORIOS"
+            },
+            {
+              "tipo": "circuito",
+              "nombre": "Circuito de CORE",
+              "detalle": "3 series / 1 min de descanso entre seriess",
+              "ejercicios": [
+                {
+                  "nombre": "Deadbug con disco",
+                  "detalle": "x10 reps por cada pierna",
+                  "video": "https://youtube.com/shorts/qwQOTaw-yoI?si=K6b7lSX3pZ-xcuzD",
+                  "familia": "CORE"
+                },
+                {
+                  "nombre": "Russian twist",
+                  "detalle": "x10",
+                  "video": "https://www.youtube.com/shorts/uIGn2y3yBGI?feature=share",
+                  "familia": "CORE"
+                },
+                {
+                  "nombre": "Plancha moviendo kettlebell",
+                  "detalle": "x30 segundos",
+                  "video": "https://www.youtube.com/shorts/odo0h50hfwY?feature=share",
+                  "familia": "CORE"
+                }
+              ]
+            },
+            {
+              "nombre": "Elíptica",
+              "detalle": "[2 mins rápido / 1 min lento] x5 al nivel 12",
+              "familia": "CARDIO"
+            }
+          ],
+          "notas": "Calentamiento:\n1) 5 minutos en bici suave.\n2) Movilidad de tobillo, cadera, lumbar, torácica y cervical.\n3) Activación:\n- [6 sentadillas con salto + 6 puente glúteo] x3 series."
+        }
+      },
       "mensaje": "",
       "rehab": [
         {
@@ -1720,6 +1787,14 @@ var DATOS = {
             }
           ],
           "notas": "Diferenciación de ejercicios de CORE y ejemplos."
+        }
+      ],
+      "bloques23": [
+        {
+          "nombre": "Introducción",
+          "inicio": "2026-12-21",
+          "fin": "2026-12-27",
+          "objetivo": "Realizar todas las sesiones propuestas"
         }
       ]
     },
@@ -2980,6 +3055,18 @@ var DATOS = {
       "nombre": "Farmers walk",
       "familia": "ACCESORIOS",
       "video": "https://www.youtube.com/shorts/1uOs1hP3u4A?feature=share",
+      "rmHabilitado": false
+    },
+    {
+      "nombre": "Zancada delantera con mancuernas",
+      "familia": "ACCESORIOS",
+      "video": "https://www.youtube.com/shorts/CEckXUGSR08?feature=share",
+      "rmHabilitado": false
+    },
+    {
+      "nombre": "Elíptica",
+      "familia": "CARDIO",
+      "video": "",
       "rmHabilitado": false
     }
   ]
