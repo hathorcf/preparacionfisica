@@ -1253,6 +1253,12 @@ var DATOS = {
         "Hang power clean",
         "Hang power snatch",
         "Snatch"
+      ],
+      "rmIndividual286": [
+        "push press barra"
+      ],
+      "registroIndividual285": [
+        "push press barra"
       ]
     },
     {
