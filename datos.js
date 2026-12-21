@@ -1393,6 +1393,74 @@ var DATOS = {
             }
           ],
           "notas": "Calentamiento:\n1) 5 minutos en bici suave.\n2) Movilidad de tobillo, cadera, lumbar, torácica y cervical.\n3) Activación:\n- [6 sentadillas con salto + 6 puente glúteo] x3 series."
+        },
+        "2026-12-22": {
+          "titulo": "MMSS",
+          "ejercicios": [
+            {
+              "tipo": "circuito",
+              "nombre": "C1",
+              "detalle": "4 series / 60 seg descanso entre series",
+              "ejercicios": [
+                {
+                  "nombre": "Floor press con mancuernas",
+                  "detalle": "x6-8 reps",
+                  "video": "https://www.youtube.com/shorts/TvPviMnKg6s?feature=share",
+                  "familia": "PRESS BANCA"
+                },
+                {
+                  "nombre": "Ball slam",
+                  "detalle": "x6 reps",
+                  "video": "https://youtube.com/shorts/reIpHeafMuc?si=krg1ULWzmw-Cb9ZK",
+                  "familia": "PLIOMETRÍA"
+                },
+                {
+                  "nombre": "Clean and press mancuerna",
+                  "detalle": "x8 reps por brazo",
+                  "video": "https://youtube.com/shorts/Vybf1RohRlw?si=dJOUoar2VfupVS3a",
+                  "familia": "HALTEROFILIA"
+                }
+              ]
+            },
+            {
+              "tipo": "circuito",
+              "nombre": "C2",
+              "detalle": "4 series / 60 seg descanso entre series",
+              "ejercicios": [
+                {
+                  "nombre": "Remo bird dog en banco",
+                  "detalle": "x8 reps por brazo",
+                  "video": "https://www.youtube.com/shorts/Xnccgl4FaRI?feature=share",
+                  "familia": "REMO"
+                },
+                {
+                  "nombre": "Lanzamiento de balón medicinal lateral",
+                  "detalle": "x 6 reps por lado",
+                  "video": "https://youtube.com/shorts/02c2YLgF8iE?si=fpwVO8FDcqpRigDZ",
+                  "familia": "PLIOMETRÍA"
+                },
+                {
+                  "nombre": "Press militar boca abajo isométrico",
+                  "detalle": "x30 seg (mancuernas de 1 kg)",
+                  "video": "https://www.youtube.com/shorts/ghhvJFO9KQk?feature=share",
+                  "familia": "ISOMÉTRICO"
+                }
+              ]
+            },
+            {
+              "nombre": "Jalón al pecho",
+              "detalle": "3 series x 8 reps / 60 seg descanso entre series",
+              "video": "https://www.youtube.com/shorts/sAYU5EvtXSo?feature=share",
+              "familia": "DOMINADAS"
+            },
+            {
+              "nombre": "Flexiones isométricas a 90º",
+              "detalle": "3 series x 20 seg / 60 seg descanso entre series",
+              "video": "https://www.youtube.com/shorts/nZ3ikpE-djc?feature=share",
+              "familia": "ISOMÉTRICO"
+            }
+          ],
+          "notas": "Calentamiento:\n1) 5 minutos en bici suave.\n2) Movilidad de tobillo, cadera, lumbar, torácica y cervical. Movilidad de hombro utilizando una pica.\n3) Activación:\n-Rotadores de hombro con una goma o en una polea.\n-[6 tracciones con una goma + 6 empujes] x3 series."
         }
       },
       "mensaje": "",
