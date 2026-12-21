@@ -1265,7 +1265,7 @@ var DATOS = {
       "mensaje": "",
       "rehab": [
         {
-          "titulo": "Semana 1 y 2: fortalecimiento zona cervical",
+          "titulo": "Fortalecimiento zona cervical",
           "ejercicios": [
             {
               "tipo": "circuito",
@@ -1619,7 +1619,9 @@ var DATOS = {
     "CARDIO",
     "MOVILIDAD",
     "ESTIRAMIENTOS",
-    "ACCESORIOS"
+    "ACCESORIOS",
+    "Espalda",
+    "Hombro"
   ],
   "biblioteca": [
     {
@@ -2074,27 +2076,27 @@ var DATOS = {
     },
     {
       "nombre": "Remo en polea baja",
-      "familia": "REMO",
+      "familia": "Espalda",
       "video": "https://www.youtube.com/shorts/T_EChQwqWdc?feature=share"
     },
     {
       "nombre": "Rotación externa/interna con goma o en polea",
-      "familia": "ACCESORIOS",
+      "familia": "Hombro",
       "video": "https://youtu.be/wQdfeB80fqo"
     },
     {
       "nombre": "Face pull en posición de caballero",
-      "familia": "ACCESORIOS",
+      "familia": "Hombro",
       "video": "https://www.youtube.com/shorts/I41wK3wTZlo?feature=share"
     },
     {
       "nombre": "Rotador en Y-T-W",
-      "familia": "ISOMÉTRICO",
+      "familia": "Hombro",
       "video": "https://www.youtube.com/shorts/hZYrNpk-Glo?feature=share"
     },
     {
       "nombre": "Puente de cuello isométrico",
-      "familia": "ISOMÉTRICO",
+      "familia": "Espalda",
       "video": "https://www.youtube.com/shorts/ab_CyIDo1yE?feature=share"
     },
     {
@@ -2114,7 +2116,7 @@ var DATOS = {
     },
     {
       "nombre": "Estiramientos cervicales",
-      "familia": "ESTIRAMIENTOS",
+      "familia": "Estiramientos",
       "video": "https://youtu.be/stQ4yI44Law"
     },
     {
