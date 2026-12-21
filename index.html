@@ -710,6 +710,8 @@ dialog.sf23-card input[type=checkbox]{width:auto;max-width:none;display:inline-b
   .client-ui .client-hero {padding:18px}
   .client-ui #clientNav button {font-size:9px}
 }
+
+.sf285-reg{display:flex!important;align-items:center;gap:8px;grid-column:1/-1;min-width:0;white-space:normal;overflow-wrap:anywhere;font-size:.85rem}.sf285-reg input[type=checkbox]{width:20px!important;height:20px;flex:0 0 20px;margin:0}.sf285-reg span{min-width:0}
 </style>
 </head>
 <body>
@@ -1107,6 +1109,8 @@ dialog.sf23-card input[type=checkbox]{width:auto;max-width:none;display:inline-b
       Object.keys(c.dias || {}).forEach(function (fecha) { actualizarDia(c.dias[fecha]); });
     });
     (DATOS.clientes || []).forEach(function(c){
+      if(Array.isArray(c.registroIndividual285))c.registroIndividual285=Array.from(new Set(c.registroIndividual285.map(function(n){return n===anterior?nombreNuevo.trim().toLowerCase():n;})));
+      if(Array.isArray(c.rmIndividual286))c.rmIndividual286=Array.from(new Set(c.rmIndividual286.map(function(n){return n===anterior?nombreNuevo.trim().toLowerCase():n;})));
       (c.rmValoraciones || []).forEach(function(v){if(v.nombre.trim().toLowerCase()===anterior)v.nombre=nombreNuevo;});
       if(Array.isArray(c.graficosVisibles)) c.graficosVisibles=c.graficosVisibles.map(function(n){return n.trim().toLowerCase()===anterior?nombreNuevo:n;});
     });
@@ -2157,7 +2161,11 @@ dialog.sf23-card input[type=checkbox]{width:auto;max-width:none;display:inline-b
     return res;
   }
   function sf4Media(x,bib){var m=bib[(x.nombre||"").trim().toLowerCase()]||{}, item=Object.assign({},x,{imagen:x.imagen||m.imagen,video:x.video||m.video});var f=el("details","sf4-fold");if(!item.imagen&&!item.video)return document.createDocumentFragment();f.appendChild(el("summary",null,"Ver referencia del ejercicio"));f.appendChild(mediaEj(item));return f;}
-  function sf282Enabled(x){return (DATOS.biblioteca||[]).some(function(m){return (m.nombre||"").trim().toLowerCase()===(x.nombre||"").trim().toLowerCase() && (m.registroHabilitado===true||m.rmHabilitado===true);});}
+  function sf285Key(x){return (x.nombre||"").trim().toLowerCase();}
+  function sf285Global(x){return (DATOS.biblioteca||[]).some(function(m){return (m.nombre||"").trim().toLowerCase()===(x.nombre||"").trim().toLowerCase() && (m.registroHabilitado===true||m.rmHabilitado===true);});}
+  function sf286Has(c,field,k){return !!(c&&Array.isArray(c[field])&&c[field].includes(k));}
+  function sf286GlobalRM(n){return (DATOS.biblioteca||[]).some(function(x){return x.rmHabilitado===true&&sf285Key(x)===n.trim().toLowerCase();});}
+  function sf282Enabled(x){return sf285Global(x)||sf286Has(cliente,"registroIndividual285",sf285Key(x))||sf286Has(cliente,"rmIndividual286",sf285Key(x));}
   function sf282Show(x,path,pd){var r=pd&&pd.pesos&&pd.pesos[path];if(r&&(r.kg||r.reps))return true;if(pd&&pd.sesion28&&typeof x.registro282==="boolean")return x.registro282;return sf282Enabled(x);}
   function regPeso(x, path, bloqueado) {
     var w = el("div", "peso");
@@ -2542,6 +2550,17 @@ dialog.sf23-card input[type=checkbox]{width:auto;max-width:none;display:inline-b
     dos.appendChild(detInput);
     dos.appendChild(vidInput);
     dos.appendChild(selectorImagen(it));
+    if(area==="entreno" && modo==="admin" && cliente){
+      var owner=cliente, label=el("label","sf285-reg"), check=el("input"), hint=el("span"), rmLabel=el("label","sf285-reg"), rmCheck=el("input"), rmHint=el("span");
+      check.type=rmCheck.type="checkbox";label.appendChild(check);label.appendChild(hint);dos.appendChild(label);rmLabel.appendChild(rmCheck);rmLabel.appendChild(rmHint);dos.appendChild(rmLabel);
+      function refreshRegistro(){var k=sf285Key(it), global=sf285Global(it), grm=sf286GlobalRM(it.nombre||"");check.disabled=!k||global;check.checked=global||sf286Has(owner,"registroIndividual285",k)||sf286Has(owner,"rmIndividual286",k);hint.textContent=global?"Registro activado desde biblioteca":"Registrar peso y repeticiones solo para este cliente";rmCheck.disabled=!k||grm;rmCheck.checked=grm||sf286Has(owner,"rmIndividual286",k);rmHint.textContent=grm?"1RM activado desde biblioteca":"Habilitar 1RM solo para este cliente";}
+      function setFlag(field,k,on){owner[field]=(Array.isArray(owner[field])?owner[field]:[]).filter(function(n){return n!==k;});if(on)owner[field].push(k);}
+      function updateFlags(){marcarSucio();document.querySelectorAll(".sf285-reg").forEach(function(l){if(l._refreshRegistro)l._refreshRegistro();});}
+      check.addEventListener("change",function(){var k=sf285Key(it);if(!k||sf285Global(it))return;setFlag("registroIndividual285",k,check.checked);if(!check.checked)setFlag("rmIndividual286",k,false);updateFlags();});
+      rmCheck.addEventListener("change",function(){var k=sf285Key(it);if(!k||sf286GlobalRM(it.nombre||""))return;setFlag("rmIndividual286",k,rmCheck.checked);if(rmCheck.checked)setFlag("registroIndividual285",k,true);updateFlags();});
+      label._refreshRegistro=refreshRegistro;ni.addEventListener("input",refreshRegistro);ni.addEventListener("change",refreshRegistro);refreshRegistro();
+    }
+
     if (area === "rehab") dos.appendChild(areaTexto(it, "descripcion", "Descripción (cómo se hace, precauciones…)"));
     f.appendChild(dos);
     f.appendChild(controles(arr, i));
@@ -3429,26 +3448,26 @@ dialog.sf23-card input[type=checkbox]{width:auto;max-width:none;display:inline-b
       var q=el("div","sf2-card");q.appendChild(el("h3",null,"Valoraciones deportivas recientes"));r.ratings.slice(0,12).forEach(function(v){q.appendChild(el("p",null,v.k+" · RPE: "+(v.p.esfuerzo||"—")+" · Satisfacción: "+(v.p.satisfaccion||"—")+" · Dificultad: "+(v.p.dificultad||"—")));});if(!r.ratings.length)q.appendChild(el("p",null,"Sin valoraciones todavía."));section.appendChild(q);}
     root.appendChild(section);
   }
-  function rmPermitido(n){return (DATOS.biblioteca||[]).some(function(x){return x.rmHabilitado===true && x.nombre.trim().toLowerCase()===n.trim().toLowerCase();});}
+  function rmPermitido(n,c){return sf286GlobalRM(n)||sf286Has(c,"rmIndividual286",n.trim().toLowerCase());}
   function rmCalcular(kg,reps,rir){var n=reps+rir;return Math.round(kg*(n===1?1:1+n/30)*10)/10;}
   function pintarRM(root,c,pr){
     root.textContent=""; root.appendChild(el("h3",null,"Fuerza · 1RM estimado"));
     root.appendChild(el("p","nota","Estimación de Epley, no una prueba máxima. Solo valoraciones confirmadas por el entrenador (1–10 repeticiones incluyendo RIR)."));
-    var vals=(c.rmValoraciones||[]).filter(function(v){return rmPermitido(v.nombre)&& (modo!=="cliente"||!Array.isArray(c.graficosVisibles)||!c.graficosVisibles.length||c.graficosVisibles.some(function(n){return n.trim().toLowerCase()===v.nombre.trim().toLowerCase();}));});
+    var vals=(c.rmValoraciones||[]).filter(function(v){return (modo!=="cliente"||!Array.isArray(c.graficosVisibles)||!c.graficosVisibles.length||c.graficosVisibles.some(function(n){return n.trim().toLowerCase()===v.nombre.trim().toLowerCase();}));});
     if(modo==="admin"){
-      var registros=[];Object.keys(pr||{}).sort().reverse().forEach(function(k){if(!/^\d{4}-\d{2}-\d{2}$/.test(k))return;var q=k.split("-"),e=sf28Historical(c,new Date(+q[0],+q[1]-1,+q[2]),pr);if(!e||e.descanso)return;recorrer(e,function(x,path){var r=pr[k].pesos&&pr[k].pesos[path],kg=r?numero(r.kg):null;if(x.nombre&&rmPermitido(x.nombre)&&kg>0&&isFinite(kg))registros.push({k:k,path:String(path),nombre:x.nombre,kg:kg});});});
+      var registros=[];Object.keys(pr||{}).sort().reverse().forEach(function(k){if(!/^\d{4}-\d{2}-\d{2}$/.test(k))return;var q=k.split("-"),e=sf28Historical(c,new Date(+q[0],+q[1]-1,+q[2]),pr);if(!e||e.descanso)return;recorrer(e,function(x,path){var r=pr[k].pesos&&pr[k].pesos[path],kg=r?numero(r.kg):null;if(x.nombre&&rmPermitido(x.nombre,c)&&kg>0&&isFinite(kg))registros.push({k:k,path:String(path),nombre:x.nombre,kg:kg});});});
       var sel=el("select"), rep=el("input"), rir=el("input"), grid=el("div","sf3-grid");sel.setAttribute("aria-label","Registro de carga");
       registros.forEach(function(v,i){var o=el("option",null,v.k+" · "+v.nombre+" · "+v.kg+" kg · bloque "+v.path);o.value=String(i);sel.appendChild(o);});
       if(registros.length){root.appendChild(sel);function campo(t,input){var l=el("label",null,t);l.appendChild(input);grid.appendChild(l);}rep.type=rir.type="number";rep.min=1;rep.max=10;rir.min=0;rir.max=9;rep.step=rir.step=1;campo("Repeticiones realizadas",rep);campo("RIR (opcional)",rir);root.appendChild(grid);
       function existente(v){return (c.rmValoraciones||[]).find(function(a){return a.k===v.k&&a.path===v.path&&a.nombre.toLowerCase()===v.nombre.toLowerCase();});}
       function cargar(){var a=existente(registros[+sel.value]);rep.value=a?a.reps:"";rir.value=a&&a.rir!==null?a.rir:"";}sel.onchange=cargar;cargar();
       var save=el("button","btn","Guardar valoración");save.type="button";save.onclick=function(){var v=registros[+sel.value],n=Number(rep.value),r=rir.value===""?null:Number(rir.value);if(!Number.isInteger(n)||n<1||!Number.isInteger(r===null?0:r)||r<0||n+(r||0)>10){aviso("Introduce entre 1 y 10 repeticiones efectivas, incluyendo RIR.",true);return;}c.rmValoraciones=c.rmValoraciones||[];var old=existente(v);if(old)c.rmValoraciones.splice(c.rmValoraciones.indexOf(old),1);c.rmValoraciones.push(Object.assign({},v,{reps:n,rir:r,rm:rmCalcular(v.kg,n,r||0)}));marcarSucio();pintarRM(root,c,pr);aviso("Valoración guardada. Pulsa Publicar cambios.");};root.appendChild(save);
-      }else root.appendChild(el("p","nota","No hay cargas registradas en ejercicios habilitados desde la biblioteca."));
+      }else root.appendChild(el("p","nota","No hay cargas registradas en ejercicios habilitados para este cliente."));
     }
     var grupos=Object.create(null);vals.forEach(function(v){var k=v.nombre.trim().toLowerCase();(grupos[k]||(grupos[k]=[])).push(v);});
     var available=Object.create(null);
     Object.keys(grupos).forEach(function(k){available[k]=grupos[k][0].nombre;});
-    if(modo==="cliente"){var rmFamilies=pesosPorEjercicio();Object.keys(rmFamilies).forEach(function(f){var family=rmFamilies[f];Object.keys(family.v).forEach(function(k){var v=family.v[k];if(rmPermitido(v.n))available[k]=v.n;});});}
+    if(modo==="cliente"){var rmFamilies=pesosPorEjercicio();Object.keys(rmFamilies).forEach(function(f){var family=rmFamilies[f];Object.keys(family.v).forEach(function(k){var v=family.v[k];if(rmPermitido(v.n,c))available[k]=v.n;});});}
     var keys=Object.keys(available).sort(function(a,b){return available[a].localeCompare(available[b],"es");});
     var picker=el("select"),label=el("label","sf24-label","Ejercicio para 1RM estimado"),out=el("div");picker.id="sf24RMSelect";label.htmlFor=picker.id;
     keys.forEach(function(k){var o=el("option",null,available[k]+(grupos[k]?"":" · Sin valoraciones"));o.value=k;picker.appendChild(o);});
@@ -3519,7 +3538,7 @@ dialog.sf23-card input[type=checkbox]{width:auto;max-width:none;display:inline-b
 
   function sf26Period(){var s=el("select","sf26-period");s.setAttribute("aria-label","Período de gráfica");[["0","Todo el historial"],["1","Último mes"],["3","Últimos 3 meses"],["6","Últimos 6 meses"]].forEach(function(a){var o=el("option",null,a[1]);o.value=a[0];s.appendChild(o);});return s;}
   function sf26Filter(l,m){if(!+m)return l;var d=new Date();d.setDate(1);d.setMonth(d.getMonth()-Number(m)+1);return l.filter(function(v){return v.k>=clave(d)&&v.k<=clave(new Date());});}
-  function sf26Goals(c,admin){var box=el("section","sf23-card");box.appendChild(el("h3",null,"Objetivos deportivos"));var goals=c.objetivos26||[];goals.forEach(function(g,i){if(!admin&&!g.visible)return;var row=el("div","sf23-card");row.appendChild(el("strong",null,g.nombre));var v=0;if(g.tipo==="rm"){(c.rmValoraciones||[]).filter(function(r){return r.nombre===g.ejercicio&&rmPermitido(r.nombre);}).sort(function(a,b){return a.k.localeCompare(b.k);}).forEach(function(r){v=r.rm;});}else if(!admin){var month=clave(new Date()).slice(0,7);v=Object.keys(progreso).filter(function(k){return k.startsWith(month)&&progreso[k].guardado;}).length;}row.appendChild(el("p",null,admin?"Meta: "+g.meta+(g.visible?" · Visible":" · Oculto"):v+" / "+g.meta+(g.tipo==="rm"?" kg":" sesiones este mes")));if(!admin){var bar=el("progress");bar.max=g.meta;bar.value=Math.min(v,g.meta);row.appendChild(bar);}else{var del=el("button","btn ghost","Eliminar");del.onclick=function(){goals.splice(i,1);marcarSucio();row.remove();};row.appendChild(del);}box.appendChild(row);});if(admin){var n=el("input"),t=el("select"),e=el("select"),m=el("input"),vis=el("input");n.placeholder="Nombre del objetivo";m.type="number";m.min=1;m.placeholder="Meta numérica";vis.type="checkbox";vis.checked=true;[["sesiones","Sesiones mensuales"],["rm","1RM estimado"]].forEach(function(a){var o=el("option",null,a[1]);o.value=a[0];t.appendChild(o);});Object.keys(biblioteca()).forEach(function(k){var x=biblioteca()[k];if(rmPermitido(x.nombre)){var o=el("option",null,x.nombre);o.value=x.nombre;e.appendChild(o);}});e.hidden=true;t.onchange=function(){e.hidden=t.value!=="rm";};[n,t,e,m].forEach(function(x){box.appendChild(x);});var l=el("label",null,"Visible para el cliente ");l.appendChild(vis);box.appendChild(l);var add=el("button","btn","Añadir objetivo");add.onclick=function(){if(!n.value.trim()||!(+m.value>0)||!isFinite(+m.value)||(t.value==="rm"&&!e.value))return aviso("Completa el objetivo.",true);c.objetivos26=c.objetivos26||[];c.objetivos26.push({nombre:n.value.trim(),tipo:t.value,ejercicio:e.value,meta:+m.value,visible:vis.checked});marcarSucio();box.replaceWith(sf26Goals(c,true));};box.appendChild(add);}else if(!goals.some(function(g){return g.visible;}))box.appendChild(el("p","nota","Tu entrenador aún no ha establecido objetivos visibles."));return box;}
+  function sf26Goals(c,admin){var box=el("section","sf23-card");box.appendChild(el("h3",null,"Objetivos deportivos"));var goals=c.objetivos26||[];goals.forEach(function(g,i){if(!admin&&!g.visible)return;var row=el("div","sf23-card");row.appendChild(el("strong",null,g.nombre));var v=0;if(g.tipo==="rm"){(c.rmValoraciones||[]).filter(function(r){return r.nombre===g.ejercicio;}).sort(function(a,b){return a.k.localeCompare(b.k);}).forEach(function(r){v=r.rm;});}else if(!admin){var month=clave(new Date()).slice(0,7);v=Object.keys(progreso).filter(function(k){return k.startsWith(month)&&progreso[k].guardado;}).length;}row.appendChild(el("p",null,admin?"Meta: "+g.meta+(g.visible?" · Visible":" · Oculto"):v+" / "+g.meta+(g.tipo==="rm"?" kg":" sesiones este mes")));if(!admin){var bar=el("progress");bar.max=g.meta;bar.value=Math.min(v,g.meta);row.appendChild(bar);}else{var del=el("button","btn ghost","Eliminar");del.onclick=function(){goals.splice(i,1);marcarSucio();row.remove();};row.appendChild(del);}box.appendChild(row);});if(admin){var n=el("input"),t=el("select"),e=el("select"),m=el("input"),vis=el("input");n.placeholder="Nombre del objetivo";m.type="number";m.min=1;m.placeholder="Meta numérica";vis.type="checkbox";vis.checked=true;[["sesiones","Sesiones mensuales"],["rm","1RM estimado"]].forEach(function(a){var o=el("option",null,a[1]);o.value=a[0];t.appendChild(o);});Object.keys(biblioteca()).forEach(function(k){var x=biblioteca()[k];if(rmPermitido(x.nombre,c)){var o=el("option",null,x.nombre);o.value=x.nombre;e.appendChild(o);}});e.hidden=true;t.onchange=function(){e.hidden=t.value!=="rm";};[n,t,e,m].forEach(function(x){box.appendChild(x);});var l=el("label",null,"Visible para el cliente ");l.appendChild(vis);box.appendChild(l);var add=el("button","btn","Añadir objetivo");add.onclick=function(){if(!n.value.trim()||!(+m.value>0)||!isFinite(+m.value)||(t.value==="rm"&&!e.value))return aviso("Completa el objetivo.",true);c.objetivos26=c.objetivos26||[];c.objetivos26.push({nombre:n.value.trim(),tipo:t.value,ejercicio:e.value,meta:+m.value,visible:vis.checked});marcarSucio();box.replaceWith(sf26Goals(c,true));};box.appendChild(add);}else if(!goals.some(function(g){return g.visible;}))box.appendChild(el("p","nota","Tu entrenador aún no ha establecido objetivos visibles."));return box;}
   function sf26Report(){document.body.classList.add("sf26-print");try{window.print();}finally{document.body.classList.remove("sf26-print");}}
   async function sf26Backup(){if(!confirm("La copia contiene credenciales y registros privados. Guárdala en un lugar seguro. ¿Continuar?"))return;try{var rows=await Promise.all(DATOS.clientes.map(async function(c){return {id:idProg(c),progreso:await consultarProgresoCopia(c)};}));var blob=new Blob([JSON.stringify({version:26,fecha:new Date().toISOString(),datos:DATOS,registros:rows},null,2)],{type:"application/json"}),u=URL.createObjectURL(blob),a=el("a");a.href=u;a.download="StrengthFactory-copia-"+clave(new Date())+".json";a.click();setTimeout(function(){URL.revokeObjectURL(u);},1000);}catch(e){aviso("No se pudo completar la copia: "+e.message,true);}}
 
