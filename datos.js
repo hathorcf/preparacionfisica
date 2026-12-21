@@ -1327,6 +1327,72 @@ var DATOS = {
             }
           ],
           "notas": "Calentamiento:\n1) 5 minutos en bici suave.\n2) Movilidad de tobillo, cadera, lumbar, torácica y cervical.\n3) Activación:\n- [6 sentadillas con salto + 6 puente glúteo] x3 series."
+        },
+        "2026-12-23": {
+          "titulo": "MMII",
+          "ejercicios": [
+            {
+              "nombre": "Peso muerto rumano con barra",
+              "detalle": "3 series x 6 reps / 60 seg descanso entre series",
+              "video": "https://www.youtube.com/shorts/9z6AYqXkBbY?feature=share",
+              "familia": "PESO MUERTO"
+            },
+            {
+              "nombre": "Goblet pistol squat desde banco",
+              "detalle": "3 series x 6 reps / 60 seg descanso entre series",
+              "video": "https://youtube.com/shorts/TEYYLes8I78?si=wubXSJsy7dxEmFbW",
+              "familia": "SENTADILLA"
+            },
+            {
+              "nombre": "Bulgarian goblet squat con kettlebell/mancuerna",
+              "detalle": "3 series x 8 reps /  60 seg descanso entre series",
+              "video": "https://www.youtube.com/shorts/leTeZp4ljeo?feature=share",
+              "familia": "SENTADILLA"
+            },
+            {
+              "nombre": "Máquina de cuádriceps",
+              "detalle": "3 series x 8 reps /  60 seg descanso entre series",
+              "video": "https://www.youtube.com/shorts/iNvPzf15KKA?feature=share",
+              "familia": "ACCESORIOS"
+            },
+            {
+              "nombre": "Aductor en máquina isométrico",
+              "detalle": "3 series x 20 seg / 60 seg descanso entre series",
+              "video": "https://youtu.be/6o8oEQIYB-4",
+              "familia": "ACCESORIOS"
+            },
+            {
+              "tipo": "circuito",
+              "nombre": "CORE",
+              "detalle": "3 series / 60 seg descanso entre series",
+              "ejercicios": [
+                {
+                  "nombre": "Plancha escaladora",
+                  "detalle": "x30 seg",
+                  "video": "https://www.youtube.com/shorts/Fb79R7IUwYE?feature=share",
+                  "familia": "CORE"
+                },
+                {
+                  "nombre": "ABS completos con disco",
+                  "detalle": "x10 reps",
+                  "video": "https://www.youtube.com/shorts/zEuaVsqJFcA?feature=share",
+                  "familia": "CORE"
+                },
+                {
+                  "nombre": "Plancha copenhague",
+                  "detalle": "x15 seg por cada lado",
+                  "video": "https://www.youtube.com/shorts/kXTHTV6--Bo?feature=share",
+                  "familia": "CORE"
+                }
+              ]
+            },
+            {
+              "nombre": "Remoergómetro",
+              "detalle": "[400 m rápido / 100 m recuperación] x4",
+              "familia": "CARDIO"
+            }
+          ],
+          "notas": "Calentamiento:\n1) 5 minutos en bici suave.\n2) Movilidad de tobillo, cadera, lumbar, torácica y cervical.\n3) Activación:\n- [6 sentadillas con salto + 6 puente glúteo] x3 series."
         }
       },
       "mensaje": "",
@@ -3067,6 +3133,12 @@ var DATOS = {
       "nombre": "Elíptica",
       "familia": "CARDIO",
       "video": "",
+      "rmHabilitado": false
+    },
+    {
+      "nombre": "Aductor en máquina isométrico",
+      "familia": "ACCESORIOS",
+      "video": "https://youtu.be/6o8oEQIYB-4",
       "rmHabilitado": false
     }
   ]
