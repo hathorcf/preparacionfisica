@@ -1461,6 +1461,74 @@ var DATOS = {
             }
           ],
           "notas": "Calentamiento:\n1) 5 minutos en bici suave.\n2) Movilidad de tobillo, cadera, lumbar, torácica y cervical. Movilidad de hombro utilizando una pica.\n3) Activación:\n-Rotadores de hombro con una goma o en una polea.\n-[6 tracciones con una goma + 6 empujes] x3 series."
+        },
+        "2026-12-24": {
+          "titulo": "¡TARDEBUENA!",
+          "ejercicios": [],
+          "descanso": true
+        },
+        "2026-12-25": {
+          "titulo": "¡FELIZ NAVIDAD!",
+          "ejercicios": [],
+          "descanso": true
+        },
+        "2026-12-26": {
+          "titulo": "MMSS",
+          "ejercicios": [
+            {
+              "nombre": "Press banca con barra",
+              "detalle": "3 series x 6 reps / 60 seg descanso entre series",
+              "video": "https://youtube.com/shorts/HzkHpIIo4IA?si=3Mvj4CUKPKtBXTFJ",
+              "familia": "PRESS BANCA"
+            },
+            {
+              "nombre": "Remo en polea baja",
+              "detalle": "3 series x 8 reps por cada brazo / 60 seg descanso entre series",
+              "video": "https://www.youtube.com/shorts/T_EChQwqWdc?feature=share",
+              "familia": "Espalda"
+            },
+            {
+              "nombre": "Snatch con mancuerna",
+              "detalle": "3 series x 8 reps por cada brazo / 60 seg descanso entre series",
+              "video": "https://youtu.be/xA_DpewzL7c?si=-VswuGCnzrUbli1t",
+              "familia": "HALTEROFILIA"
+            },
+            {
+              "nombre": "Jalón al pecho cerrado isométrico",
+              "detalle": "3 series x 30 seg / 60 seg descanso entre series",
+              "video": "https://youtube.com/shorts/Izif88851NM?si=cU6Av6uvbC9u-HoF",
+              "familia": "DOMINADAS"
+            },
+            {
+              "nombre": "Face pull en posición de caballero",
+              "detalle": "3 series x 8 reps / 60 seg descanso entre series",
+              "video": "https://www.youtube.com/shorts/I41wK3wTZlo?feature=share",
+              "familia": "Hombro"
+            },
+            {
+              "nombre": "Press inclinado con mancuernas",
+              "detalle": "3 series x 8 reps / 60 seg descanso entre series",
+              "video": "https://www.youtube.com/shorts/LDEHmb9DpO8?feature=share",
+              "familia": "PRESS BANCA"
+            },
+            {
+              "nombre": "Bíceps martillo con mancuernas",
+              "detalle": "3 series x 8 reps / 60 seg descanso entre series",
+              "video": "https://www.youtube.com/shorts/QdEY-VZcPMU?feature=share"
+            },
+            {
+              "nombre": "Tríceps en polea con cuerdas",
+              "detalle": "3 series x 8 reps / 60 seg descanso entre series",
+              "video": "https://www.youtube.com/shorts/vqq2NowgTrk?feature=share",
+              "familia": "ACCESORIOS"
+            },
+            {
+              "nombre": "Cinta de correr",
+              "detalle": "[2 km a 6 mins el km / 2 mins de descanso] x2 veces",
+              "familia": "CARDIO"
+            }
+          ],
+          "notas": "Calentamiento:\n1) 5 minutos en bici suave.\n2) Movilidad de tobillo, cadera, lumbar, torácica y cervical. Movilidad de hombro utilizando una pica.\n3) Activación:\n-Rotadores de hombro con una goma o en una polea.\n-[6 tracciones con una goma + 6 empujes] x3 series."
         }
       },
       "mensaje": "",
@@ -3207,6 +3275,12 @@ var DATOS = {
       "nombre": "Aductor en máquina isométrico",
       "familia": "ACCESORIOS",
       "video": "https://youtu.be/6o8oEQIYB-4",
+      "rmHabilitado": false
+    },
+    {
+      "nombre": "Bíceps martillo con mancuernas",
+      "familia": "",
+      "video": "https://www.youtube.com/shorts/QdEY-VZcPMU?feature=share",
       "rmHabilitado": false
     }
   ]
