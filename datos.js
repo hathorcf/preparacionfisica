@@ -2430,6 +2430,41 @@ var DATOS = {
             }
           ],
           "notas": "Calentar 5 minutos en bici + movilidad + activar rotadores con goma antes de empezar."
+        },
+        "2026-12-28": {
+          "titulo": "Carrera en casa",
+          "ejercicios": [
+            {
+              "tipo": "circuito",
+              "nombre": "CORE",
+              "detalle": "4 series",
+              "ejercicios": [
+                {
+                  "nombre": "ABS completos con disco",
+                  "detalle": "x10",
+                  "video": "https://www.youtube.com/shorts/zEuaVsqJFcA?feature=share",
+                  "familia": "CORE"
+                },
+                {
+                  "nombre": "Russian twist",
+                  "detalle": "x10/lado",
+                  "video": "https://www.youtube.com/shorts/uIGn2y3yBGI?feature=share",
+                  "familia": "CORE"
+                },
+                {
+                  "nombre": "Plancha escaladora",
+                  "detalle": "x30s",
+                  "video": "https://www.youtube.com/shorts/Fb79R7IUwYE?feature=share",
+                  "familia": "CORE"
+                }
+              ]
+            },
+            {
+              "nombre": "Cinta de correr",
+              "detalle": "30-35 mins a un ritmo suave y que te permita ir hablando",
+              "familia": "CARDIO"
+            }
+          ]
         }
       },
       "bloques23": [
