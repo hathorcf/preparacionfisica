@@ -1515,6 +1515,68 @@ var DATOS = {
                   "familia": "PESO MUERTO"
                 }
               ]
+            },
+            {
+              "tipo": "circuito",
+              "nombre": "Antirrotación",
+              "detalle": "Para impedir la rotación no deseada del tronco",
+              "ejercicios": [
+                {
+                  "nombre": "Press pallof",
+                  "detalle": "",
+                  "video": "https://www.youtube.com/shorts/Vp-4FQ742eU?feature=share",
+                  "familia": "CORE"
+                },
+                {
+                  "nombre": "Remo bird dog en banco",
+                  "detalle": "",
+                  "video": "https://www.youtube.com/shorts/Xnccgl4FaRI?feature=share",
+                  "familia": "REMO"
+                },
+                {
+                  "nombre": "Plancha shoulder tap",
+                  "detalle": "",
+                  "video": "https://www.youtube.com/shorts/sleParFUUpo?feature=share",
+                  "familia": "CORE"
+                },
+                {
+                  "nombre": "Plancha moviendo kettlebell",
+                  "detalle": "",
+                  "video": "https://www.youtube.com/shorts/odo0h50hfwY?feature=share",
+                  "familia": "CORE"
+                }
+              ]
+            },
+            {
+              "tipo": "circuito",
+              "nombre": "Antiflexión lateral",
+              "detalle": "Tienen como objetivo resistir la inclinación lateral del tronco",
+              "ejercicios": [
+                {
+                  "nombre": "Plancha lateral",
+                  "detalle": "",
+                  "video": "https://www.youtube.com/shorts/sLazig0sm8Q?feature=share",
+                  "familia": "CORE"
+                },
+                {
+                  "nombre": "Plancha lateral elevando mancuerna",
+                  "detalle": "",
+                  "video": "https://www.youtube.com/shorts/6FtI253o1rs?feature=share",
+                  "familia": "CORE"
+                },
+                {
+                  "nombre": "Plancha copenhague",
+                  "detalle": "",
+                  "video": "https://www.youtube.com/shorts/kXTHTV6--Bo?feature=share",
+                  "familia": "CORE"
+                },
+                {
+                  "nombre": "Plancha lateral elevando pierna",
+                  "detalle": "",
+                  "video": "https://www.youtube.com/shorts/iJvoZ7MnybA?feature=share",
+                  "familia": "CORE"
+                }
+              ]
             }
           ],
           "notas": "Diferenciación de ejercicios de CORE y ejemplos."
@@ -2712,6 +2774,18 @@ var DATOS = {
       "nombre": "Zercher carry",
       "familia": "PESO MUERTO",
       "video": "https://www.youtube.com/shorts/2OjGIpylVHo?feature=share",
+      "rmHabilitado": false
+    },
+    {
+      "nombre": "Plancha copenhague",
+      "familia": "CORE",
+      "video": "https://www.youtube.com/shorts/kXTHTV6--Bo?feature=share",
+      "rmHabilitado": false
+    },
+    {
+      "nombre": "Plancha lateral elevando pierna",
+      "familia": "CORE",
+      "video": "https://www.youtube.com/shorts/iJvoZ7MnybA?feature=share",
       "rmHabilitado": false
     }
   ]
