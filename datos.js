@@ -2425,7 +2425,7 @@ var DATOS = {
             },
             {
               "nombre": "Cinta de correr",
-              "detalle": "",
+              "detalle": "30 mins de carrera continua, nivel 12 a 1% de inclinación",
               "familia": "CARDIO"
             }
           ],
