@@ -1529,6 +1529,11 @@ var DATOS = {
             }
           ],
           "notas": "Calentamiento:\n1) 5 minutos en bici suave.\n2) Movilidad de tobillo, cadera, lumbar, torácica y cervical. Movilidad de hombro utilizando una pica.\n3) Activación:\n-Rotadores de hombro con una goma o en una polea.\n-[6 tracciones con una goma + 6 empujes] x3 series."
+        },
+        "2026-12-27": {
+          "titulo": "Día del señor.",
+          "ejercicios": [],
+          "descanso": true
         }
       },
       "mensaje": "",
