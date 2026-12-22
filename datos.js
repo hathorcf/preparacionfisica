@@ -2667,7 +2667,18 @@ var DATOS = {
       "clave": "aaron123",
       "nombre": "Aarón",
       "semanal": {},
-      "dias": {},
+      "dias": {
+        "2026-12-21": {
+          "titulo": "Carrera en cinta",
+          "ejercicios": [
+            {
+              "nombre": "Cinta de correr",
+              "detalle": "22 mins a 4:30",
+              "familia": "CARDIO"
+            }
+          ]
+        }
+      },
       "graficosVisibles": [
         "Back squat con barra",
         "Front squat con barra",
