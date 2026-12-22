@@ -2667,7 +2667,22 @@ var DATOS = {
       "clave": "aaron123",
       "nombre": "Aarón",
       "semanal": {},
-      "dias": {}
+      "dias": {},
+      "graficosVisibles": [
+        "Back squat con barra",
+        "Front squat con barra",
+        "Peso muerto convencional con barra",
+        "Peso muerto rumano con barra",
+        "Hip thrust con barra",
+        "Press banca con barra",
+        "Press militar con barra",
+        "Remo pendlay",
+        "Dominadas",
+        "Hang clean",
+        "Hang power clean",
+        "Hang power snatch",
+        "Hang snatch"
+      ]
     }
   ],
   "firebase": {
