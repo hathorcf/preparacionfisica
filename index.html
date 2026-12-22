@@ -1197,20 +1197,51 @@ dialog.sf23-card input[type=checkbox]{width:auto;max-width:none;display:inline-b
       .catch(function (e) { aviso("No pude cargar el progreso (" + e.message + ").", true); cb(); });
   }
   
-  function guardarProgresoDirecto(cbError, cbOk) {
-    if (!fbConf() || !progCargado || !cliente || sf23Saving) { if(cbError)cbError(Error("No hay conexión o hay otro guardado en curso")); return; }
-    sf23Saving=true; var saveClient=cliente, saveData=progreso;
-    fetch(urlProg(cliente) + "?key=" + encodeURIComponent(DATOS.firebase.apiKey) + "&updateMask.fieldPaths=datos"+(sf23Version?"&currentDocument.updateTime="+encodeURIComponent(sf23Version):"&currentDocument.exists=false"), {
-      method: "PATCH",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ fields: { datos: { stringValue: JSON.stringify(progreso) } } })
-    }).then(function (r) {
-      if (!r.ok) throw new Error("error " + r.status);
-      return r.json();
-    }).then(function(j){sf23Saving=false;if(cliente!==saveClient||progreso!==saveData)return;sf23Version=j.updateTime||null;if(modo==="cliente")sf23Draft();if(cbOk)cbOk();
-    }).catch(function (e) {sf23Saving=false;if(cliente!==saveClient||progreso!==saveData)return;
-      if (cbError) cbError(e);
-    });
+  // 2.8.7: una escritura confirmada no debe confundirse con un fallo al actualizar la interfaz.
+  async function guardarProgresoDirecto(cbError, cbOk, datosGuardar) {
+    if (!fbConf() || !progCargado || !cliente || sf23Saving) {
+      if(cbError)cbError(Error("No hay conexión o hay otro guardado en curso"));
+      return;
+    }
+    sf23Saving=true;
+    var saveClient=cliente, saveData=progreso, timer, controller, result, error;
+    try {
+      var url=urlProg(saveClient) + "?key=" + encodeURIComponent(DATOS.firebase.apiKey) + "&updateMask.fieldPaths=datos"+(sf23Version?"&currentDocument.updateTime="+encodeURIComponent(sf23Version):"&currentDocument.exists=false");
+      var options={
+        method:"PATCH", headers:{"Content-Type":"application/json"},
+        body:JSON.stringify({fields:{datos:{stringValue:JSON.stringify(datosGuardar || saveData)}}})
+      };
+      if(typeof AbortController==="function"){controller=new AbortController();options.signal=controller.signal;}
+      var request=fetch(url,options).then(function(r){
+        if(!r.ok) {
+          if(r.status===409||r.status===412)throw Error("El progreso del servidor ha cambiado. Conserva tus datos y comprueba la sesión antes de actualizar la página");
+          throw Error("Error del servidor "+r.status);
+        }
+        return r.json();
+      }).then(function(j){
+        if(!j||!j.updateTime)throw Error("No se pudo confirmar la respuesta del servidor");
+        return j;
+      });
+      var timeout=new Promise(function(_,reject){
+        timer=setTimeout(function(){
+          reject(Error("El servidor tardó demasiado en responder. Comprueba la conexión y si la sesión se ha guardado"));
+          if(controller)controller.abort();
+        },20000);
+      });
+      result=await Promise.race([request,timeout]);
+    } catch(e) { error=e; }
+    finally { clearTimeout(timer); sf23Saving=false; }
+    if(cliente!==saveClient||progreso!==saveData)return;
+    if(error){if(cbError)cbError(error);return;}
+    sf23Version=result.updateTime;
+    // La confirmación del servidor ya llegó. Un error de renderizado no debe deshacerla.
+    try {if(cbOk)cbOk();}
+    catch(e){console.error("Error al actualizar la vista tras guardar",e);aviso("Registro guardado en el servidor. No se pudo actualizar la vista; vuelve a abrirla.",true);}
+  }
+
+  function sf287ClienteGuardando(){
+    if(modo==="cliente"&&sf23Saving){aviso("Espera a que termine el guardado de tu sesión.");return true;}
+    return false;
   }
 
   function progDia(crear) {
@@ -1268,7 +1299,7 @@ dialog.sf23-card input[type=checkbox]{width:auto;max-width:none;display:inline-b
     b.textContent = "Publicar cambios";
   }
   window.addEventListener("beforeunload", function (e) {
-    if (sucio) { e.preventDefault(); e.returnValue = ""; }
+    if (sucio || (modo==="cliente" && sf23Saving)) { e.preventDefault(); e.returnValue = ""; }
   });
 
   /* ================= Login ================= */
@@ -1307,6 +1338,7 @@ dialog.sf23-card input[type=checkbox]{width:auto;max-width:none;display:inline-b
   });
 
   $("btnSalir").addEventListener("click", function () {
+    if(sf287ClienteGuardando())return;
     if(modo==="cliente"&&cliente){try{sessionStorage.removeItem(sf23Key(cliente));}catch(e){}}
     if (sucio && !confirm("Tienes cambios sin publicar. Si sales, se perderán. ¿Salir igualmente?")) return;
     sucio = false;
@@ -1364,7 +1396,7 @@ dialog.sf23-card input[type=checkbox]{width:auto;max-width:none;display:inline-b
 
   }
   function abrirSeccionCliente(t, fecha, desdeHistorial) {
-    if(modo!=="cliente")return;
+    if(modo!=="cliente"||sf287ClienteGuardando())return;
     if(t==="Progreso"){marcarTab(t);mostrarVista("miProgreso");abrirProgreso();window.scrollTo(0,0);return;}
     marcarTab(t);
     if(t==="Inicio"){mostrarVista("inicio");pintarInicioCliente();return;}
@@ -1988,6 +2020,7 @@ dialog.sf23-card input[type=checkbox]{width:auto;max-width:none;display:inline-b
   }
 
   function seleccionar(f) {
+    if(sf287ClienteGuardando())return;
     seleccionado = f;
     if (modo === "admin") {
       var e = entrenoDe(f);
@@ -2042,12 +2075,14 @@ dialog.sf23-card input[type=checkbox]{width:auto;max-width:none;display:inline-b
   }
 
   function moverMes(delta) {
+    if(sf287ClienteGuardando())return;
     vista = new Date(vista.getFullYear(), vista.getMonth() + delta, 1);
     pintarCalendario();
   }
   $("prev").addEventListener("click", function () { moverMes(-1); });
   $("next").addEventListener("click", function () { moverMes(1); });
   $("hoy").addEventListener("click", function () {
+    if(sf287ClienteGuardando())return;
     var h = new Date();
     vista = new Date(h.getFullYear(), h.getMonth(), 1);
     seleccionar(new Date(h.getFullYear(), h.getMonth(), h.getDate()));
@@ -2136,7 +2171,7 @@ dialog.sf23-card input[type=checkbox]{width:auto;max-width:none;display:inline-b
       ul.appendChild(li);
     });
     p.appendChild(ul);
-    if (usa) pintarSeguimiento(p, pd, bloqueado);
+    if (usa) pintarSeguimiento(p, pd, bloqueado, e);
     if(bloqueado&&pd){p.appendChild(sf23Finish(e,pd));}else if(usa){p.appendChild(el("p","nota","Borrador deportivo temporal en esta pestaña; solo se sincroniza al guardar."));}sf23Comment(p,false);
   }
 
@@ -2193,7 +2228,7 @@ dialog.sf23-card input[type=checkbox]{width:auto;max-width:none;display:inline-b
     return w;
   }
 
-  function pintarSeguimiento(p, pd, bloqueado) {
+  function pintarSeguimiento(p, pd, bloqueado, sesion) {
     p.appendChild(el("hr", "sep"));
     p.appendChild(el("p", "editor-h", "Esfuerzo percibido"));
     p.appendChild(el("p", "vacio", "1 = muy fácil · 10 = esfuerzo máximo"));
@@ -2241,33 +2276,58 @@ dialog.sf23-card input[type=checkbox]{width:auto;max-width:none;display:inline-b
       var btnGuardarEntreno = el("button", "btn full", "Guardar entrenamiento");
       btnGuardarEntreno.type = "button"; btnGuardarEntreno.disabled=!progCargado;
       btnGuardarEntreno.style.marginTop = "16px";
+      var estadoGuardar=el("p","nota");
+      estadoGuardar.setAttribute("role","status");
       btnGuardarEntreno.addEventListener("click", function () {
+        if (!progCargado || sf287ClienteGuardando()) return;
         if (!confirm("¿Guardar entrenamiento? Después no podrás editarlo.")) return;
-        btnGuardarEntreno.disabled = true;
-        btnGuardarEntreno.textContent = "Guardando en servidor...";
-        
-        var d = progDia(true);
-        var oldSnapshot=d.sesion28;
-        if(!oldSnapshot)d.sesion28=sf28Snapshot(e);
-        d.guardado = true;
-        d.fechaReal26=clave(new Date());
-        var ahora = new Date();
-        d.fechaGuardado = pad(ahora.getDate()) + "/" + pad(ahora.getMonth() + 1) + " a las " + pad(ahora.getHours()) + ":" + pad(ahora.getMinutes());
-        
-        guardarProgresoDirecto(function (err) {
-          d.guardado = false;
-          if(!oldSnapshot)delete d.sesion28;
-          delete d.fechaGuardado; delete d.fechaReal26; sf23Draft();
-          btnGuardarEntreno.disabled = false;
-          btnGuardarEntreno.textContent = "Guardar entrenamiento";
-          aviso("No se pudo guardar (" + err.message + "). Inténtalo de nuevo.", true);
-        }, function () {
+
+        var d=progDia(true), k=clave(seleccionado), payload, copia;
+        // La sesión y los datos originales permanecen editables hasta que Firebase confirme.
+        sf23Draft();
+        try {
+          payload=clonar(progreso);
+          copia=payload[k];
+          if(!copia.sesion28)copia.sesion28=sf28Snapshot(sesion);
+          copia.guardado=true;
+          var ahora=new Date();
+          copia.fechaReal26=clave(ahora);
+          copia.fechaGuardado=pad(ahora.getDate())+"/"+pad(ahora.getMonth()+1)+" a las "+pad(ahora.getHours())+":"+pad(ahora.getMinutes());
+        } catch(err) {
+          estadoGuardar.textContent="No se pudo preparar la sesión. Tus datos siguen en pantalla.";
+          aviso(estadoGuardar.textContent,true);
+          console.error("Error al preparar el entrenamiento",err);
+          return;
+        }
+
+        // Evita cambios de pesos, RPE o fecha mientras se envía la copia.
+        var controles=Array.from(p.querySelectorAll("input, select, textarea, button")).filter(function(b){return !b.disabled;});
+        controles.forEach(function(b){b.disabled=true;});
+        btnGuardarEntreno.disabled=true;
+        btnGuardarEntreno.textContent="Guardando en servidor...";
+        estadoGuardar.textContent="No cierres esta página hasta recibir la confirmación.";
+
+        guardarProgresoDirecto(function(err){
+          sf23Draft();
+          controles.forEach(function(b){b.disabled=false;});
+          btnGuardarEntreno.disabled=false;
+          btnGuardarEntreno.textContent="Guardar entrenamiento";
+          estadoGuardar.textContent="No se ha podido confirmar el guardado. "+err.message+". Tus datos siguen en pantalla.";
+          aviso(estadoGuardar.textContent,true);
+        },function(){
+          // Se confirma únicamente la copia enviada; los registros históricos previos se conservan.
+          Object.assign(d,copia);
+          sf23Draft();
+          btnGuardarEntreno.textContent="Entrenamiento guardado ✓";
+          estadoGuardar.textContent="Entrenamiento guardado correctamente.";
           aviso("¡Entrenamiento guardado correctamente!");
           pintarCalendario();
           pintarPanel();
-        });
+          pintarInicioCliente();
+        },payload);
       });
       p.appendChild(btnGuardarEntreno);
+      p.appendChild(estadoGuardar);
     }
   }
 
@@ -2999,7 +3059,7 @@ dialog.sf23-card input[type=checkbox]{width:auto;max-width:none;display:inline-b
     $("vistaCal").classList.toggle("rehab", area === "rehab");
   }
   function cambiarArea(a) {
-    if (a === area) return;
+    if (a === area || sf287ClienteGuardando()) return;
     if(modo === "cliente" && a === "rehab") marcarTab("Calendario");
     area = a; borrador = null; selR = -1;
     pintarAreas();
