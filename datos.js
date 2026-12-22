@@ -3127,8 +3127,8 @@ var DATOS = {
       "nombre": "Sentadilla en hexagonal",
       "familia": "SENTADILLA",
       "video": "https://youtube.com/shorts/JfhNkNz59lI?si=sw2BjajrflQXCp0_",
-      "rmHabilitado": true,
-      "registroHabilitado": true
+      "rmHabilitado": false,
+      "registroHabilitado": false
     },
     {
       "nombre": "Hexagonal drop catch",
@@ -3389,8 +3389,8 @@ var DATOS = {
       "nombre": "Clean",
       "familia": "HALTEROFILIA",
       "video": "https://www.youtube.com/shorts/WVQ4XjXk3Gw?feature=share",
-      "rmHabilitado": true,
-      "registroHabilitado": true
+      "rmHabilitado": false,
+      "registroHabilitado": false
     },
     {
       "nombre": "Power clean",
