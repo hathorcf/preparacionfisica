@@ -2677,6 +2677,101 @@ var DATOS = {
               "familia": "CARDIO"
             }
           ]
+        },
+        "2026-12-22": {
+          "titulo": "MMSS",
+          "ejercicios": [
+            {
+              "tipo": "circuito",
+              "nombre": "C1",
+              "detalle": "3 series",
+              "ejercicios": [
+                {
+                  "nombre": "Press banca con barra",
+                  "detalle": "x4",
+                  "video": "https://youtube.com/shorts/HzkHpIIo4IA?si=3Mvj4CUKPKtBXTFJ",
+                  "familia": "PRESS BANCA"
+                },
+                {
+                  "nombre": "Flexiones drop",
+                  "detalle": "x6",
+                  "video": "https://youtube.com/shorts/vzNdwxM_REA?si=0K4Ftus0hDsVvftK",
+                  "familia": "Excéntrico"
+                },
+                {
+                  "nombre": "Press plano en polea",
+                  "detalle": "x6",
+                  "video": "https://www.youtube.com/shorts/dy69RXTvY3U?feature=share",
+                  "familia": "ACCESORIOS"
+                },
+                {
+                  "nombre": "Airbike",
+                  "detalle": "[1 min a 500 watts / 30 s descanso] x2",
+                  "familia": "Cardio"
+                }
+              ]
+            },
+            {
+              "tipo": "circuito",
+              "nombre": "C2",
+              "detalle": "3 series",
+              "ejercicios": [
+                {
+                  "nombre": "Dominadas",
+                  "detalle": "x4",
+                  "video": "https://www.youtube.com/shorts/MPbRERVWkbg?feature=share",
+                  "familia": "DOMINADAS"
+                },
+                {
+                  "nombre": "Remo invertido drop catch",
+                  "detalle": "x6",
+                  "video": "https://www.youtube.com/shorts/MqmxywNVDjo?feature=share",
+                  "familia": "EXCÉNTRICO"
+                },
+                {
+                  "nombre": "Pullover en polea",
+                  "detalle": "x6",
+                  "video": "https://www.youtube.com/shorts/5cqIDziQ5Ko?feature=share",
+                  "familia": "ACCESORIOS"
+                },
+                {
+                  "nombre": "Airbike",
+                  "detalle": "[1 min a 500 watts / 30s descanso] x2",
+                  "familia": "Cardio"
+                }
+              ]
+            },
+            {
+              "tipo": "circuito",
+              "nombre": "C3",
+              "detalle": "3 series",
+              "ejercicios": [
+                {
+                  "nombre": "Press militar con barra",
+                  "detalle": "x6",
+                  "video": "https://www.youtube.com/shorts/0uye0_9wNiU?feature=share",
+                  "familia": "PRESS MILITAR"
+                },
+                {
+                  "nombre": "Hang snatch",
+                  "detalle": "x4",
+                  "video": "https://youtu.be/Bo9dza4AD9Q",
+                  "familia": "HALTEROFILIA"
+                },
+                {
+                  "nombre": "Elevación lateral drop catch",
+                  "detalle": "x6/lado",
+                  "video": "https://www.youtube.com/shorts/2SkNx79UIVQ?feature=share",
+                  "familia": "EXCÉNTRICO"
+                },
+                {
+                  "nombre": "Airbike",
+                  "detalle": "[1 min a 500 watts / 30s descanso] x2",
+                  "familia": "Cardio"
+                }
+              ]
+            }
+          ]
         }
       },
       "graficosVisibles": [
@@ -2693,6 +2788,12 @@ var DATOS = {
         "Hang power clean",
         "Hang power snatch",
         "Hang snatch"
+      ],
+      "registroIndividual285": [
+        "hang snatch"
+      ],
+      "rmIndividual286": [
+        "hang snatch"
       ]
     }
   ],
@@ -3822,6 +3923,13 @@ var DATOS = {
       "nombre": "Sprint en cuesta",
       "familia": "PLIOMETRÍA",
       "video": "",
+      "rmHabilitado": false,
+      "registroHabilitado": false
+    },
+    {
+      "nombre": "Elevación lateral drop catch",
+      "familia": "EXCÉNTRICO",
+      "video": "https://www.youtube.com/shorts/2SkNx79UIVQ?feature=share",
       "rmHabilitado": false,
       "registroHabilitado": false
     }
