@@ -2660,6 +2660,14 @@ var DATOS = {
       "nombre": "César",
       "semanal": {},
       "dias": {}
+    },
+    {
+      "id": "mxytp9zndaf8",
+      "usuario": "aaronftm",
+      "clave": "aaron123",
+      "nombre": "Aarón",
+      "semanal": {},
+      "dias": {}
     }
   ],
   "firebase": {
