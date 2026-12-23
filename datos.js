@@ -2777,10 +2777,71 @@ var DATOS = {
           "titulo": "MMII",
           "ejercicios": [
             {
-              "nombre": "Sentadilla en hexagonal",
-              "detalle": "",
-              "video": "https://youtube.com/shorts/JfhNkNz59lI?si=sw2BjajrflQXCp0_",
-              "familia": "SENTADILLA"
+              "tipo": "circuito",
+              "nombre": "C1",
+              "detalle": "3 series",
+              "ejercicios": [
+                {
+                  "nombre": "Back squat con barra",
+                  "detalle": "x4",
+                  "video": "https://www.youtube.com/shorts/goIR8GJ0QuA?feature=share",
+                  "familia": "SENTADILLA"
+                },
+                {
+                  "nombre": "Salto al cajón desde sentado",
+                  "detalle": "x6",
+                  "video": "https://youtu.be/64OAo8kINPQ",
+                  "familia": "PLIOMETRÍA"
+                },
+                {
+                  "nombre": "Hang power clean",
+                  "detalle": "x4",
+                  "video": "https://www.youtube.com/shorts/7KMYH9gyeEM?feature=share",
+                  "familia": "HALTEROFILIA"
+                },
+                {
+                  "nombre": "Toes to bar",
+                  "detalle": "x10",
+                  "video": "https://youtube.com/shorts/0oKdbxDBbYc?si=VYOB1ihSJPG-qTwT",
+                  "familia": "CORE"
+                }
+              ]
+            },
+            {
+              "tipo": "circuito",
+              "nombre": "C2",
+              "detalle": "3 series",
+              "ejercicios": [
+                {
+                  "nombre": "Peso muerto convencional con barra",
+                  "detalle": "x4",
+                  "video": "https://youtube.com/shorts/4He_PO_ppKI?si=bhOpXT_XcRJkTtQF",
+                  "familia": "PESO MUERTO"
+                },
+                {
+                  "nombre": "Drop jump + saltos horizontales",
+                  "detalle": "3x2",
+                  "video": "https://youtube.com/shorts/oTzM1xerX8Q?si=nkbjWq1GEX-x6gT3",
+                  "familia": "Pliometría"
+                },
+                {
+                  "nombre": "Femoral isométrico con fitball",
+                  "detalle": "x30s/lado",
+                  "video": "https://youtu.be/IVxsq-0GqhU",
+                  "familia": "ISOMÉTRICO"
+                },
+                {
+                  "nombre": "Dragon flag",
+                  "detalle": "x10",
+                  "video": "https://youtu.be/U5pviWt7sMo",
+                  "familia": "CORE"
+                }
+              ]
+            },
+            {
+              "nombre": "Elíptica",
+              "detalle": "20 mins nivel 16",
+              "familia": "CARDIO"
             }
           ]
         }
@@ -3941,6 +4002,13 @@ var DATOS = {
       "nombre": "Elevación lateral drop catch",
       "familia": "EXCÉNTRICO",
       "video": "https://www.youtube.com/shorts/2SkNx79UIVQ?feature=share",
+      "rmHabilitado": false,
+      "registroHabilitado": false
+    },
+    {
+      "nombre": "Dragon flag",
+      "familia": "CORE",
+      "video": "https://youtu.be/U5pviWt7sMo",
       "rmHabilitado": false,
       "registroHabilitado": false
     }
