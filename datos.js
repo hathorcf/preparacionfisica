@@ -2871,6 +2871,26 @@ var DATOS = {
       ],
       "rmIndividual286": [
         "hang snatch"
+      ],
+      "rmValoraciones": [
+        {
+          "k": "2026-12-22",
+          "path": "1.0",
+          "nombre": "Dominadas",
+          "kg": 15,
+          "reps": 4,
+          "rir": 0,
+          "rm": 17
+        },
+        {
+          "k": "2026-12-22",
+          "path": "0.0",
+          "nombre": "Press banca con barra",
+          "kg": 82.5,
+          "reps": 4,
+          "rir": 1,
+          "rm": 96.3
+        }
       ]
     }
   ],
