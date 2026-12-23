@@ -2887,9 +2887,9 @@ var DATOS = {
           "path": "0.0",
           "nombre": "Press banca con barra",
           "kg": 82.5,
-          "reps": 4,
-          "rir": 1,
-          "rm": 96.3
+          "reps": 3,
+          "rir": 0,
+          "rm": 90.8
         }
       ]
     }
