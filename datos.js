@@ -2844,6 +2844,11 @@ var DATOS = {
               "familia": "CARDIO"
             }
           ]
+        },
+        "2026-12-25": {
+          "titulo": "Navidad",
+          "ejercicios": [],
+          "descanso": true
         }
       },
       "graficosVisibles": [
