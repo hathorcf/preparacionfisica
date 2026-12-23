@@ -2772,6 +2772,17 @@ var DATOS = {
               ]
             }
           ]
+        },
+        "2026-12-23": {
+          "titulo": "MMII",
+          "ejercicios": [
+            {
+              "nombre": "Sentadilla en hexagonal",
+              "detalle": "",
+              "video": "https://youtube.com/shorts/JfhNkNz59lI?si=sw2BjajrflQXCp0_",
+              "familia": "SENTADILLA"
+            }
+          ]
         }
       },
       "graficosVisibles": [
