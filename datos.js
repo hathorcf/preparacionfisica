@@ -2859,16 +2859,16 @@ var DATOS = {
           "titulo": "MMII",
           "ejercicios": [
             {
-              "nombre": "Peso muerto asimétrico con mancuern",
-              "detalle": "",
-              "video": "https://youtu.be/k_cxW4175P0",
-              "familia": "PESO MUERTO"
-            },
-            {
               "nombre": "Peso muerto convencional con barra",
               "detalle": "3x4",
               "video": "https://youtube.com/shorts/4He_PO_ppKI?si=bhOpXT_XcRJkTtQF",
               "familia": "PESO MUERTO"
+            },
+            {
+              "nombre": "Back squat con barra",
+              "detalle": "3x4",
+              "video": "https://www.youtube.com/shorts/goIR8GJ0QuA?feature=share",
+              "familia": "SENTADILLA"
             },
             {
               "tipo": "circuito",
