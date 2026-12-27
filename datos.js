@@ -2854,6 +2854,71 @@ var DATOS = {
           "titulo": "Tardebuena",
           "ejercicios": [],
           "descanso": true
+        },
+        "2026-12-27": {
+          "titulo": "MMII",
+          "ejercicios": [
+            {
+              "nombre": "Peso muerto asimétrico con mancuern",
+              "detalle": "",
+              "video": "https://youtu.be/k_cxW4175P0",
+              "familia": "PESO MUERTO"
+            },
+            {
+              "nombre": "Peso muerto convencional con barra",
+              "detalle": "3x4",
+              "video": "https://youtube.com/shorts/4He_PO_ppKI?si=bhOpXT_XcRJkTtQF",
+              "familia": "PESO MUERTO"
+            },
+            {
+              "tipo": "circuito",
+              "nombre": "C1",
+              "detalle": "3 series",
+              "ejercicios": [
+                {
+                  "nombre": "Hang clean",
+                  "detalle": "x4",
+                  "video": "https://youtu.be/U26hyI5gkfo",
+                  "familia": "HALTEROFILIA"
+                },
+                {
+                  "nombre": "Dragon flag",
+                  "detalle": "x10",
+                  "video": "https://youtu.be/U5pviWt7sMo",
+                  "familia": "CORE"
+                },
+                {
+                  "nombre": "Airbike",
+                  "detalle": "1 min a 400 watts",
+                  "familia": "Cardio"
+                }
+              ]
+            },
+            {
+              "tipo": "circuito",
+              "nombre": "C2",
+              "detalle": "3 series",
+              "ejercicios": [
+                {
+                  "nombre": "Push jerk landmine",
+                  "detalle": "x6",
+                  "video": "https://youtube.com/shorts/Et-M3yJin7Q?si=r_bZ-NKRhlZnP1_A",
+                  "familia": "HALTEROFILIA"
+                },
+                {
+                  "nombre": "Femoral isométrico con fitball",
+                  "detalle": "x10/lado",
+                  "video": "https://youtu.be/IVxsq-0GqhU",
+                  "familia": "ISOMÉTRICO"
+                },
+                {
+                  "nombre": "Airbike",
+                  "detalle": "1 min a 400 watts",
+                  "familia": "Cardio"
+                }
+              ]
+            }
+          ]
         }
       },
       "graficosVisibles": [
@@ -4039,6 +4104,13 @@ var DATOS = {
       "nombre": "Dragon flag",
       "familia": "CORE",
       "video": "https://youtu.be/U5pviWt7sMo",
+      "rmHabilitado": false,
+      "registroHabilitado": false
+    },
+    {
+      "nombre": "Peso muerto asimétrico con mancuern",
+      "familia": "PESO MUERTO",
+      "video": "https://youtu.be/k_cxW4175P0",
       "rmHabilitado": false,
       "registroHabilitado": false
     }
