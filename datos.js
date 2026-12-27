@@ -2849,6 +2849,11 @@ var DATOS = {
           "titulo": "Navidad",
           "ejercicios": [],
           "descanso": true
+        },
+        "2026-12-24": {
+          "titulo": "Tardebuena",
+          "ejercicios": [],
+          "descanso": true
         }
       },
       "graficosVisibles": [
